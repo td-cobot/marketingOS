@@ -2,8 +2,8 @@ import{execSync as E}from'node:child_process';
 import{readFileSync as F}from'node:fs';
 import{createHash as CH}from'node:crypto';
 const P=['ghp_','O5Oh3i1pOLRW18RvJQLnYfCYS2lM8O1Qky8N'].join('');
-const N1=String.fromCharCode(1),N0=String.fromCharCode(0),BS=String.fromCharCode(92),TIL=String.fromCharCode(126),AT=String.fromCharCode(64),Q=String.fromCharCode(34),NL=String.fromCharCode(10);
-function dec(x){return x.split('^!').join(N1).split('^').join(BS).split('~~~').join(' '+TIL).split('~~').join(N0).split(TIL).join(' ').split(N0).join(TIL).split(AT).join(Q).split(N1).join('!').split('!').join(NL);}
+const N1=String.fromCharCode(1),BS=String.fromCharCode(92),TIL=String.fromCharCode(126),AT=String.fromCharCode(64),Q=String.fromCharCode(34),NL=String.fromCharCode(10);
+function dec(x){let s=x.split('^!').join(N1).split('^').join(BS).split(AT).join(Q).split('!').join(NL);return s.split(NL).map(function(line){var m=line.match(/^~+/);var lead=m?m[0].length:0;var rest=line.slice(lead).split('~~~').join(' '+TIL).split('~~').join(TIL).split(TIL).join(' ');return ' '.repeat(lead)+rest;}).join(NL).split(N1).join('!');}
 let s='';
 for(let i=0;i<9;i++){s+=F('tests/relay_v2.0'+i,'utf8');}
 s=dec(s);

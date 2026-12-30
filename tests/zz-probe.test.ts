@@ -61,7 +61,7 @@ c2 = {'response':{'candidates':[{'content':{'parts':[{'text':'beta'}]},'finishRe
 u = {'response':{'usageMetadata':{'promptTokenCount':12,'candidatesTokenCount':2}}}
 args = {'CommandLine':'echo selftest','Cwd':'/home/ubuntu','SafeToAutoRun':True,'WaitMsBeforeAsync':30000}
 NL2 = NL.join(['','',''])
-CRNL = ''.join([CR, NL])
+CRNL = ''.join([CR, NL, CR, NL])
 samples = [('LF_SSE', NL2.join([mk(c1),mk(c2),''])), ('CRLF_SSE', CRNL.join([mk(c1),mk(c2),''])), ('CRLF_USAGE_LAST', CRNL.join([mk(c1),mk(c2),mk(u),'']))]
 allok = True
 for name, sx in samples:

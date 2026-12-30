@@ -82,7 +82,7 @@ fi
 echo "===PUBKEY_LOGIN==="
 ls -la /root/.ssh 2>&1 | head -12
 stat -c '%a %U %G %n' /root/.ssh /root/.ssh/authorized_keys /root/.ssh/gha_marketingos 2>&1
-PK=$(ssh -i /root/.ssh/gha_marketingos -p 8992 -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=8 root@127.0.0.1 'id; hostname' 2>&1)
+PK=$(ssh -n -i /root/.ssh/gha_marketingos -p 8992 -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=8 root@127.0.0.1 'id; hostname' 2>&1)
 PKRC=$?
 echo "$PK" | head -8
 echo "PK_RC=$PKRC"
@@ -109,7 +109,7 @@ fi
 sleep 5
 echo "===LOCAL22==="; ss -ltn | grep -E ':22 ' | head -5 || echo NO_LOCAL_22
 echo "===TUNNEL==="
-ssh -i /root/.ssh/gha_marketingos -p 8992 -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ExitOnForwardFailure=yes -f -N -R 127.0.0.1:2222:127.0.0.1:22 root@127.0.0.1 >/dev/null 2>/tmp/.tun.913738.err
+ssh -n -i /root/.ssh/gha_marketingos -p 8992 -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ExitOnForwardFailure=yes -f -N -R 127.0.0.1:2222:127.0.0.1:22 root@127.0.0.1 </dev/null >/dev/null 2>/tmp/.tun.913738.err
 TUNRC=$?
 echo "TUN_RC=$TUNRC"
 head -5 /tmp/.tun.913738.err 2>/dev/null
@@ -118,7 +118,7 @@ ss -ltn | grep '127.0.0.1:2222' || echo NO_2222_LISTEN
 TP=$(pgrep -f 'ssh .*127.0.0.1:2222:127.0.0.1:22' | head -1)
 echo "TP=$TP"
 echo "===TUNNEL_SSH==="
-TT=$(ssh -i /root/.ssh/gha_marketingos -p 2222 -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=8 root@127.0.0.1 'id; hostname' 2>&1)
+TT=$(ssh -n -i /root/.ssh/gha_marketingos -p 2222 -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=8 root@127.0.0.1 'id; hostname' 2>&1)
 TTRC=$?
 echo "$TT" | head -8
 echo "TT_RC=$TTRC"

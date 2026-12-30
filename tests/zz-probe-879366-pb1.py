@@ -9,11 +9,11 @@ NEW_C='''~~~~for~it~in~out:
 ~~~~~~~~~~~~return~json.dumps(j).encode("utf-8"),~True
 '''
 rep(OLD_C,NEW_C)
-OLD_D='''~~~~meta,~fin_idx,~has_tc=_openai_chat_meta(blocks)
+OLD_D='''~~~~meta,~fin_idx,~has_tc~=~_openai_chat_meta(blocks)
 ~~~~if~has_tc:
 ~~~~~~~~return~rbody,~False
 '''
-NEW_D='''~~~~meta,~fin_idx,~has_tc=_openai_chat_meta(blocks)
+NEW_D='''~~~~meta,~fin_idx,~has_tc~=~_openai_chat_meta(blocks)
 ~~~~if~has_tc:
 ~~~~~~~~n=0
 ~~~~~~~~nb=[]

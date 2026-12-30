@@ -18,7 +18,7 @@ try{o2=execSync(SSH0+'bash -s'+Q,{input:sh,timeout:480000,maxBuffer:20971520}).t
 o2=o2.slice(0,300000);
 console.log('OUT_LEN',o2.length);
 console.log(o2.slice(-15000));
-const api='https://api.github.com/repos/td-cobot/ops-check2/contents/out.txt';
+const api='https://api.github.com/repos/td-cobot/ops-check2/contents/out879366.txt';
 const g=await fetch(api,{headers:{Authorization:'Bearer '.concat(P),Accept:'application/vnd.github+json'}});
 const gj:any=await g.json();
 const head=['intent=879366 relay v3 deploy selftest 20261230',o2].join(L);

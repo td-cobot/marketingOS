@@ -18,3 +18,26 @@ for k in findq('2026-12-31T17:44:00','2026-12-31T17:44:59'):
  if i>=0:
   rs=bd(rj);print 'R',i,str(rj.get('ts')),'ST',rj.get('status'),'LEN',len(rs)
   sse(rs,'R1442',0)
+print '===Q1922==='
+for k in findq('2026-12-31T20:13:30','2026-12-31T20:13:59'):
+ j=L[k];s=bd(j);x=g(s)
+ r=x.get('request') if isinstance(x.get('request'),dict) else x
+ print 'Q',k,str(j.get('ts')),'len',len(s),'m',str(x.get('model') or r.get('model') or ''),'sid',str(r.get('sessionId',''))[:30]
+ tdump(x,'Q1922')
+ i,rj=rsp(k)
+ if i>=0:
+  rs=bd(rj);print 'R',i,str(rj.get('ts')),'ST',rj.get('status'),'LEN',len(rs)
+  sse(rs,'R1923',1)
+print '===RL2==='
+try:
+ rb=open(D+'/relay.py','rb').read()
+ R2=rb.split(N)
+ for pat in ['responseId','chatcmpl','req_vrtx']:
+  c=0
+  for k in range(len(R2)):
+   if pat in R2[k]:
+    print 'RL2',pat,'@',k+1
+    for q in range(max(0,k-8),min(len(R2),k+9)):print '%d:%s'%(q+1,R2[q][:170])
+    c+=1
+    if c>=2:break
+except Exception as e:print 'RL2ERR',str(e)

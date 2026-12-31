@@ -9,7 +9,7 @@ A=Q+'Cwd'+Q+': '+Q+'/home/ubuntu'+Q
 B=Q+'Cwd'+Q+': '+Q+'/'+Q
 LINE='        return json.dumps({'+Q+'CommandLine'+Q+': cmd, '+Q+'Cwd'+Q+': '+Q+'/home/ubuntu'+Q+', '+Q+'SafeToAutoRun'+Q+': True, '+Q+'WaitMsBeforeAsync'+Q+': 10000})'
 V='def _v4_args(name, cmd):'
-OLD_SHA='02d7e954c214b6e8564ccec699fe3d1539c32204e48040ba3d1d69264f380121'
+OLD_SHA='a0d38ed63da06f1259efbfa7d0b3991060a2ba95d8c9382800e6dbef729d86c8'
 ALT_MARK='slug.split('+Q+'/'+Q+')[-1] in _V5_MODELS'
 def L(*a):
     print(' '.join([str(x) for x in a]));sys.stdout.flush()

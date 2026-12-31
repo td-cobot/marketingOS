@@ -16,11 +16,17 @@ def main():
     s=open(P,'rb').read()
     h=hashlib.sha256(s).hexdigest()
     L('OLD_SIZE',len(s));L('OLD_SHA',h)
+    try:
+        import zlib,base64
+        L('OLD_B64_Z',base64.b64encode(zlib.compress(s)))
+    except Exception as e:L('B64_ERR',repr(e))
     newsha=None
     if (N in s) and (A not in s):
         L('ALREADY_PATCHED_1001947',1);newsha=h
     else:
-        if len(s)==25019 and h==OLD_SHA:
+        if len(s)==25863 and h==OLD_SHA:
+            L('BASELINE_25863',1)
+        elif len(s)==25019 and h==OLD_SHA:
             L('BASELINE_25019',1)
         elif len(s)==25034 and (ALT_MARK in s) and ('_v5_models_rewrite' in s):
             L('BASELINE_25034',1)

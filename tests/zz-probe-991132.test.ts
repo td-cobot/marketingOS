@@ -8,6 +8,12 @@ import json,os,codecs,sys
 sys.stdout=codecs.getwriter('utf-8')(sys.stdout)
 NL=chr(10)
 q=chr(34)
+def S(x):
+ try:
+  if isinstance(x,unicode): return x.encode('ascii','replace')
+  if isinstance(x,str): return x.decode('utf-8','replace').encode('ascii','replace')
+  return str(x)
+ except: return '?'
 P1='/tmp/.tmp/.cache-9rprov-relay/captures.jsonl'
 P2='/root/captures-9rprov-20261231.jsonl'
 def rl(p):
@@ -50,22 +56,22 @@ for i in range(len(L)):
 print 'AG_Q_N',len(qi)
 for i in qi:
  j=g(L[i]);s=bd(j)
- print 'QIDX',i,'TS',j.get('ts'),'PEER',j.get('peer'),'PATH',j.get('path'),'LEN',len(s),'UA',ua(j)[:60]
+ print 'QIDX',i,'TS',j.get('ts'),'PEER',j.get('peer'),'PATH',S(j.get('path')),'LEN',len(s),'UA',S(ua(j)[:60])
  print 'Q_CNT fr',s.count('functionResponse'),'fr2',s.count('function_response'),'fc',s.count('functionCall'),'exec',s.count('exec_command'),'tools',s.count(qq('tools')),'FD',s.count('functionDeclarations'),'TC',s.count('toolConfig'),'s4g',s.count('stage-4g')
  try:x=json.loads(s)
  except Exception as e:
   print 'Q_PARSE_ERR',repr(e);continue
- print 'Q_MODEL',x.get('model')
+ print 'Q_MODEL',S(x.get('model'))
  r=x.get('request')
  if not isinstance(r,dict):
   print 'Q_NO_REQUEST';continue
- print 'Q_SESSION',r.get('sessionId')
+ print 'Q_SESSION',S(r.get('sessionId'))
  print 'Q_REQKEYS',','.join(sorted(r.keys()))
  print 'Q_TOOLCFG',json.dumps(r.get('toolConfig'))[:100]
  tl=r.get('tools')
  print 'Q_TOOLS_N',len(tl) if isinstance(tl,list) else str(tl)
  try:
-  print 'Q_TOOLNAMES',','.join([str(d.get('name')) for t in (tl or []) for d in (t.get('functionDeclarations') or [])])[:160]
+  print 'Q_TOOLNAMES',','.join([S(d.get('name')) for t in (tl or []) for d in (t.get('functionDeclarations') or [])])[:160]
  except:pass
  cs=r.get('contents')
  if isinstance(cs,list):
@@ -77,13 +83,13 @@ for i in qi:
    pt=[]
    for p in parts:
     if not isinstance(p,dict):continue
-    if 'text' in p: pt.append(''.join(['text:',str(len(str(p.get('text'))))]))
+    if 'text' in p: pt.append(''.join(['text:',str(len(p.get('text')))]))
     elif 'functionCall' in p:
      fc=p.get('functionCall');fc=fc if isinstance(fc,dict) else {}
-     pt.append(''.join(['fc:',str(fc.get('name')),':',str(len(json.dumps(fc)))]))
+     pt.append(''.join(['fc:',S(fc.get('name')),':',str(len(json.dumps(fc)))]))
     elif 'functionResponse' in p:
      fr=p.get('functionResponse');fr=fr if isinstance(fr,dict) else {}
-     pt.append(''.join(['fr:',str(fr.get('name')),':',str(len(json.dumps(fr)))]))
+     pt.append(''.join(['fr:',S(fr.get('name')),':',str(len(json.dumps(fr)))]))
     else: pt.append(','.join(sorted(p.keys())))
    seq.append(''.join([role,'[',','.join(pt),']']))
   print 'Q_SEQ',' | '.join(seq)[:700]
@@ -92,7 +98,7 @@ for i in qi:
  for pat in ['functionResponse','function_response']:
   p=s.find(pat)
   if p>=0:
-   print 'FR_SNIP',pat,p,s[max(0,p-160):p+520].replace(NL,' ')[:700]
+   print 'FR_SNIP',pat,p,S(s[max(0,p-160):p+520].replace(NL,' '))[:700]
 print '===AG_RESP==='
 for i in qi:
  for k in range(i+1,min(i+8,len(L))):
@@ -102,7 +108,7 @@ for i in qi:
    print 'RIDX',k,'QIDX',i,'TS',jj.get('ts'),'ST',jj.get('status'),'LEN',len(rb)
    print 'R_CNT functionCall',rb.count('functionCall'),'function_call',rb.count('function_call'),'exec_command',rb.count('exec_command'),'hostname',rb.count('hostname'),'uname',rb.count('uname'),'webhookinbox',rb.count('webhookinbox'),'obs9c4e2b',rb.count('obs9c4e2b')
    p=rb.find('functionCall')
-   if p>=0: print 'R_FC',p,rb[max(0,p-120):p+420].replace(NL,' ')[:560]
+   if p>=0: print 'R_FC',p,S(rb[max(0,p-120):p+420].replace(NL,' '))[:560]
    break
 print '===FR_SCAN==='
 for i in range(len(L)):
@@ -126,7 +132,7 @@ for i in range(len(L)):
   print 'OUT',i,ts,j.get('path'),'c',c
   p=s.find('uid=')
   if p<0: p=s.find('Linux ')
-  if p>=0: print 'OUT_SNIP',s[max(0,p-100):p+200].replace(NL,' ')[:300]
+  if p>=0: print 'OUT_SNIP',S(s[max(0,p-100):p+200].replace(NL,' '))[:300]
 print '===OUT_END==='
 print '===END==='
 PYEOF`

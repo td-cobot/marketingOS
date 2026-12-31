@@ -1,0 +1,37 @@
+ cnt=[0]*256
+ for ch in ov[:262144]: cnt[ord(ch)]=cnt[ord(ch)]+1
+ top=sorted(range(256),key=lambda x:-cnt[x])[:8]
+ L('HIST',','.join([hex(x)+':'+str(cnt[x]) for x in top]))
+ L('ZERO',round(ov[:262144].count(chr(0))/262144.0,4))
+ S=ov[:131072]
+ best=[]
+ for k in range(1,65):
+  eq=0;lo=0;m=0
+  for i in range(0,len(S)-k,7):
+   x=ord(S[i])^ord(S[i+k]);m=m+1
+   if x==0: eq=eq+1
+   if x<0x20: lo=lo+1
+  best.append((round(float(lo)/m,4),round(float(eq)/m,4),k))
+ best.sort(reverse=True)
+ L('PERIOD',' '.join([str(k)+':'+str(lo)+'/'+str(eq) for lo,eq,k in best[:10]]))
+ for nm,wb in [('zlib',15),('gzip',31),('raw',-15)]:
+  try:
+   d=zlib.decompressobj(wb).decompress(ov[:65536])
+   L('ZTRY',nm,len(d),d[:32].encode('hex'))
+  except Exception as e:
+   L('ZTRY',nm,'ERR',str(e)[:50])
+ bs=[]
+ for k in range(256):
+  s4=ov[:4096];pr=0
+  for ch in s4:
+   if 32<=(ord(ch)^k)<127: pr=pr+1
+  bs.append((pr,k))
+ bs.sort(reverse=True)
+ L('XOR1',','.join([str(k)+':'+str(pr) for pr,k in bs[:4]]))
+ for mgn in [chr(127)+'ELF',chr(31)+chr(139)+chr(8),'PK'+chr(3)+chr(4),chr(253)+'7zXZ',chr(40)+chr(181)+chr(47)+chr(253)]:
+  pos=[];st=0
+  while True:
+   p=ov.find(mgn,st)
+   if p<0 or len(pos)>=6: break
+   pos.append(p);st=p+1
+  L('EMB',repr(mgn),pos)

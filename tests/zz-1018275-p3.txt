@@ -1,0 +1,16 @@
+ds=[];s=''
+for i in range(0x5000,min(0x5647,len(data))):
+ c=ord(data[i])
+ if 32<=c<127: s=s+data[i]
+ else:
+  if len(s)>=3: ds.append((i-len(s),s))
+  s=''
+L('DS_N',len(ds))
+for o,s in ds[:60]: L('DS',hex(o),repr(s[:64]))
+dyn=data[0x5ee8:0x5ee8+0x110]
+de=[]
+for i in range(0,len(dyn)-15,16):
+ tg,vl=struct.unpack('<QQ',dyn[i:i+16])
+ de.append(hex(tg)+':'+hex(vl))
+L('DYN',len(de),' '.join(de[:20])[:600])
+L('NOTE',data[0x6368:0x6368+0x68].encode('hex')[:220])

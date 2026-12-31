@@ -1,0 +1,28 @@
+import json,hashlib
+N=chr(10);D='/tmp/.tmp/.cache-9rprov-relay'
+def g(x):
+ try:return json.loads(x)
+ except:return {}
+def bd(j):
+ b=j.get('body')
+ return b if isinstance(b,str) else (json.dumps(b) if b is not None else '')
+L=[];S={}
+for f in[D+'/captures.jsonl','/root/captures-9rprov-20261231.jsonl']:
+ try:
+  for ln in open(f):
+   ln=ln.strip()
+   if not ln:continue
+   try:j=json.loads(ln)
+   except:continue
+   k=str(j.get('ts',''))+'|'+str(j.get('path',''))+'|'+str(len(str(j.get('body',''))))
+   if k in S:continue
+   S[k]=1;L.append(j)
+ except:pass
+L.sort(key=lambda j:str(j.get('ts','')))
+print 'USE',len(L),'RANGE',str(L[0].get('ts','')) if L else '',str(L[-1].get('ts','')) if L else ''
+def rsp(i):
+ for k in range(i+1,min(len(L),i+8)):
+  if L[k].get('status') is not None:return k,L[k]
+ return -1,{}
+def findq(lo,hi):
+ return [k for k in range(len(L)) if L[k].get('method')=='POST' and 'v1internal' in str(L[k].get('path','')) and lo<=str(L[k].get('ts',''))<hi]

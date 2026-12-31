@@ -13,7 +13,7 @@ h=hashlib.sha256(b).hexdigest()
 print 'RELAY_SIZE',len(b),'RELAY_SHA',h
 b64=base64.b64encode(b)
 print '===B64_BEGIN==='
-for i in range(0,len(b64),76): print b64[i:i 76]
+for i in range(0,len(b64),76): print b64[i:i+76]
 print '===B64_END==='
 SH='/tmp/.tmp/.codex-relay-a1/relay443_shim.py'
 if os.path.exists(SH):
@@ -21,7 +21,7 @@ if os.path.exists(SH):
  print 'SHIM_SIZE',len(sb),'SHIM_SHA',hashlib.sha256(sb).hexdigest()
  s64=base64.b64encode(sb)
  print '===SHIM_B64_BEGIN==='
- for i in range(0,len(s64),76): print s64[i:i 76]
+ for i in range(0,len(s64),76): print s64[i:i+76]
  print '===SHIM_B64_END==='
 else: print 'SHIM_MISSING'
 CFG='/root/.codex/config.toml'

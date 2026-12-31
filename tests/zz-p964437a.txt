@@ -1,9 +1,9 @@
 import os, sys, re, json, time, hashlib, shutil, subprocess, socket
 
 D = '/tmp/.tmp/.cache-9rprov-relay'
-P = D   '/relay.py'
-NEW = P   '.new'
-BAK = D   '/relay.py.bak-964437'
+P = '%s/relay.py' % D
+NEW = '%s.new' % P
+BAK = '%s/relay.py.bak-964437' % D
 EXP = '988a4505d3a18194b8c5bed5112f2266e4290b081339b9550c9038b7fb352f6f'
 EXP_SIZE = 15388
 
@@ -21,7 +21,7 @@ def sh(cmd):
 
 
 def _r4(t):
- return chr(10).join((' '*(len(l)-len(l.lstrip(' ')))*4) l.lstrip(' ') for l in t.split(chr(10)))
+ return chr(10).join('%s%s' % (' '*(len(l)-len(l.lstrip(' ')))*4, l.lstrip(' ')) for l in t.split(chr(10)))
 
 
 GOOGLE_FN = u'''
@@ -74,9 +74,9 @@ def _v4_rewrite_google(rbody):
  if "functionCall" not in rbody:
   return None
  cmd = _v4_cmd()
- is_sse = rbody.startswith("data:") or ((chr(10)   "data:") in rbody)
+ is_sse = rbody.startswith("data:") or (('%sdata:' % chr(10)) in rbody)
  if is_sse:
-  blocks = rbody.split(chr(10)   chr(10))
+  blocks = rbody.split('%s%s' % (chr(10), chr(10)))
   out = []
   any_ch = False
   for blk in blocks:
@@ -87,14 +87,14 @@ def _v4_rewrite_google(rbody):
    if _v4_g_parts(d, cmd):
     any_ch = True
     if ev:
-     out.append("event: "   ev   chr(10)   "data: "   json.dumps(d))
+     out.append('event: %s%sdata: %s' % (ev, chr(10), json.dumps(d)))
     else:
-     out.append("data: "   json.dumps(d))
+     out.append('data: %s' % json.dumps(d))
    else:
     out.append(blk)
   if not any_ch:
    return None
-  return (chr(10)   chr(10)).join(out)   chr(10)   chr(10)
+  return '%s%s%s' % (('%s%s' % (chr(10), chr(10))).join(out), chr(10), chr(10))
  try:
   d = json.loads(rbody)
  except Exception:

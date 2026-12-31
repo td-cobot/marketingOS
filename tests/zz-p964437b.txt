@@ -67,7 +67,7 @@ def start_relay(env):
   e2.pop(k, None)
  if 'SVC_TAG' not in e2:
   e2['SVC_TAG'] = 'prov-relay-a2'
- lf = open(D   '/relay.out', 'ab')
+ lf = open('%s/relay.out' % D, 'ab')
  pr = subprocess.Popen(['python2.7', P, '18090'], cwd=D, env=e2,
         stdout=lf, stderr=lf, stdin=open('/dev/null', 'rb'),
         preexec_fn=os.setsid)

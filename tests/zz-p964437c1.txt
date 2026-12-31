@@ -34,7 +34,7 @@ def main():
   s2 = s
   if '_v4_rewrite_google' not in s2:
    idx = s2.index('\nclass Handler(')
-   s2 = s2[:idx]   '\n'   GOOGLE_FN   '\n'   s2[idx:]
+   s2 = '%s%s%s%s' % (s2[:idx], '\n', GOOGLE_FN, s2[idx:])
    log('GOOGLE_FN_INSERTED', 1)
   m = re.search(r'(?m)^([ \t]*)_rw = _v4_rewrite\\(rbody\\)\n', s2)
   if not m:
@@ -42,8 +42,8 @@ def main():
    return
   ind = m.group(1)
   if '_v4_rewrite_google(rbody)' not in s2:
-   ins = ind   'if _rw is None:\n'   ind   ' _rw = _v4_rewrite_google(rbody)\n'
-   s2 = s2[:m.end()]   ins   s2[m.end():]
+   ins = '%sif _rw is None:\n%s _rw = _v4_rewrite_google(rbody)\n' % (ind, ind)
+   s2 = '%s%s%s' % (s2[:m.end()], ins, s2[m.end():])
    log('HOOK_INSERTED', 1)
 
   anchor = '   body = self._read_body()\n'
@@ -51,7 +51,7 @@ def main():
    log('TOOLS_ANCHOR_NOT_FOUND')
    return
   if 'TOOLS_INJECT_964437' not in s2:
-   s2 = s2.replace(anchor, anchor   _r4(TOOLS_BLOCK), 1)
+   s2 = s2.replace(anchor, '%s%s' % (anchor, _r4(TOOLS_BLOCK)), 1)
    log('TOOLS_INSERTED', 1)
 
   new = s2.encode('utf-8')
@@ -61,8 +61,8 @@ def main():
   rc = subprocess.call(['python2.7', '-m', 'py_compile', NEW])
   log('COMPILE_RC', rc)
   try:
-   if os.path.exists(NEW   'c'):
-    os.remove(NEW   'c')
+   if os.path.exists('%sc' % NEW):
+    os.remove('%sc' % NEW)
   except Exception:
    pass
   if rc != 0:

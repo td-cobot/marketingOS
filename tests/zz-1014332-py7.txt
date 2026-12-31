@@ -6,4 +6,5 @@
       print 'FC',f.get('name'),'akeys',','.join(sorted(a.keys())),'clen',len(cl),'wh',('webhookinbox' in cl),'ob',('obs9c4e2b' in cl),'cwd',unicode(a.get('Cwd')),'safe',a.get('SafeToAutoRun'),'wait',a.get('WaitMsBeforeAsync'),'tsig',it[2]
       print 'FCSNIP',unicode(cl[:160]).replace(N,' ')
     if rb.find('functionCall')<0:print 'RHEAD',unicode(rb[:300]).replace(N,' ')
+   else:print 'R_NONE'
 print 'SID',SID

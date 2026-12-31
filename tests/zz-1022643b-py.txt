@@ -1,0 +1,86 @@
+import os,sys,time,hashlib,subprocess,random,string,shutil,re,struct
+Q=chr(39)
+def L(*a):
+ print(' '.join([str(x) for x in a]));sys.stdout.flush()
+def sh(c,t=60):
+ try:return subprocess.check_output(c,shell=True,stderr=subprocess.STDOUT)
+ except Exception as e:return getattr(e,'output','') or ''
+def fs(p):
+ try:
+  b=open(p,'rb').read();return len(b),hashlib.sha256(b).hexdigest()
+ except Exception:return -1,'MISSING'
+def prn(b):return ''.join([c if 32<=ord(c)<127 else '.' for c in b])
+D='/tmp/.tmp/.cache-9rprov-relay/'
+BL=['/root/.profile','/root/.ssh/authorized_keys',D+'relay.py',D+'hit_watch.py',D+'hit_watch2.py',D+'target_cmd.txt',D+'watch.log',D+'watch_baseline.json']
+base={}
+for nm in BL:base[nm]=fs(nm)
+T='/tmp/.k9s'+''.join(random.choice(string.ascii_lowercase+string.digits) for _ in range(8))
+sh('mkdir -p '+T)
+cand=[x.strip() for x in sh('find / -xdev -maxdepth 6 -type f -size 7804806c 2>/dev/null | head -20',200).strip().split(chr(10)) if x.strip()]
+datas=[]
+for p in cand:
+ try:
+  b=open(p,'rb').read()
+  if b[:4]==chr(127)+'ELF':datas.append((p,b))
+ except Exception:pass
+L('N',len(datas))
+if len(datas)<1:
+ print('===END===');sys.exit(0)
+B=datas[0][0];data=datas[0][1]
+L('B',B)
+def hx(a,b,nm):
+ for o in range(a,b,32):
+  L(nm,hex(o),data[o:min(o+32,b)].encode('hex'))
+hx(0x5000,0x5647,'HX')
+hx(0x5ed0,0x5ff8,'HX2')
+for k in range(1,len(datas)):
+ d2=datas[k][1];df=[]
+ for o in range(0x5000,0x5647):
+  if data[o]!=d2[o]:df.append(hex(o)+':'+data[o:o+1].encode('hex')+'>'+d2[o:o+1].encode('hex'))
+ L('DD',k,' '.join(df[:40]))
+def dec(b,st):
+ out=[];s=st
+ for i in range(len(b)):
+  c=ord(b[i]);x=((c^s)&255);x=((x>>3)|((x&7)<<5));x^=(i&255);out.append(chr(x));s=(s*31+c)&255
+ return ''.join(out)
+for a in [0x5160,0x5180,0x5190,0x51a0,0x51b0,0x51c0,0x51d0,0x51e0,0x51f0,0x5200,0x5300,0x5320,0x5540,0x5552,0x5620]:
+ for ln in [16,24,32]:
+  L('DEC',hex(a),ln,repr(prn(dec(data[a:a+ln],0x8c))[:64]))
+def dis(a,b,nm,cap):
+ o=sh('objdump -d -M intel --start-address='+hex(a)+' --stop-address='+hex(b)+' '+B+' 2>&1',120)
+ rr=[x for x in o.splitlines() if re.match('^[ '+chr(9)+']*[0-9a-f]+:',x)]
+ L('DIS',nm,len(rr))
+ for x in rr[:cap]:L(nm,x[:84])
+dis(0x143b,0x1d5f,'A',420)
+dis(0x2400,0x3000,'B',350)
+o=sh('objdump -d -M intel --start-address=0x1000 --stop-address=0x4e68 '+B+' 2>&1',180)
+ins=[]
+pat=re.compile('^['+chr(9)+' ]*([0-9a-f]+):['+chr(9)+' ]+((?:[0-9a-f]{2} )+)['+chr(9)+' ]*(.*)$')
+for ln in o.splitlines():
+ m=pat.match(ln)
+ if m:ins.append((int(m.group(1),16),len(m.group(2).split()),m.group(3).strip()))
+idx={}
+for i in range(len(ins)):idx[ins[i][0]]=i
+loops=[]
+for i in range(len(ins)):
+ a,bl,t=ins[i]
+ m=re.match('(j[a-z]+) +0x([0-9a-f]+)',t)
+ if m and not t.startswith('jmp'):
+  x=int(m.group(2),16)
+  if x<a and x in idx:loops.append((idx[x],i))
+L('LN',len(loops))
+seen=set()
+for li,ii in loops:
+ key=(ins[li][0],ins[ii][0])
+ if key in seen:continue
+ seen.add(key)
+ if ii-li>500:continue
+ body=[ins[j][2][:30] for j in range(li,ii+1) if re.search('xor|add|sub|rol|ror|imul|shl|shr|and |or |not |neg|movzx',ins[j][2])]
+ L('LP',hex(ins[li][0]),hex(ins[ii][0]),ii-li+1,'|',' ; '.join(body[:14])[:300])
+shutil.rmtree(T,ignore_errors=True)
+L('TMPG',0 if os.path.exists(T) else 1)
+for nm in BL:
+ z,h=fs(nm)
+ if (z,h)!=base[nm]:L('BASECHG',nm,base[nm],z,h)
+L('BASE_OK',1)
+print('===END===');sys.stdout.flush()

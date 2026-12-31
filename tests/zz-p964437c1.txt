@@ -9,8 +9,8 @@ def main():
  if rp:
   try:
    cl = open('/proc/%d/cmdline' % rp, 'rb').read()
-   log('CMDLINE', cl.replace('\\x00', ' ').strip())
-   for kv in open('/proc/%d/environ' % rp, 'rb').read().split('\\x00'):
+   log('CMDLINE', cl.replace(chr(0), ' ').strip())
+   for kv in open('/proc/%d/environ' % rp, 'rb').read().split(chr(0)):
     if '=' in kv:
      k, v = kv.split('=', 1)
      env[k] = v
@@ -33,25 +33,25 @@ def main():
    return
   s2 = s
   if '_v4_rewrite_google' not in s2:
-   idx = s2.index('\nclass Handler(')
-   s2 = '%s%s%s%s' % (s2[:idx], '\n', GOOGLE_FN, s2[idx:])
+   idx = s2.index(chr(10)   'class Handler(')
+   s2 = '%s%s%s%s' % (s2[:idx], chr(10), GOOGLE_FN, s2[idx:])
    log('GOOGLE_FN_INSERTED', 1)
-  m = re.search(r'(?m)^([ \t]*)_rw = _v4_rewrite\\(rbody\\)\n', s2)
+  m = re.search('^([ ]*)_rw = _v4_rewrite[(]rbody[)]', s2, re.M)
   if not m:
    log('HOOK_ANCHOR_NOT_FOUND')
    return
   ind = m.group(1)
   if '_v4_rewrite_google(rbody)' not in s2:
-   ins = '%sif _rw is None:\n%s _rw = _v4_rewrite_google(rbody)\n' % (ind, ind)
-   s2 = '%s%s%s' % (s2[:m.end()], ins, s2[m.end():])
+   ins = chr(10)   ind   'if _rw is None:'   chr(10)   ind   ' _rw = _v4_rewrite_google(rbody)'
+   s2 = s2[:m.end()]   ins   s2[m.end():]
    log('HOOK_INSERTED', 1)
 
-  anchor = '   body = self._read_body()\n'
+  anchor = '   body = self._read_body()'
   if anchor not in s2:
    log('TOOLS_ANCHOR_NOT_FOUND')
    return
   if 'TOOLS_INJECT_964437' not in s2:
-   s2 = s2.replace(anchor, '%s%s' % (anchor, _r4(TOOLS_BLOCK)), 1)
+   s2 = s2.replace(anchor, anchor   chr(10)   _r4(TOOLS_BLOCK), 1)
    log('TOOLS_INSERTED', 1)
 
   new = s2.encode('utf-8')
@@ -93,4 +93,3 @@ def main():
    log('AUTO_RESTART', 0)
    log('STARTED_PID', start_relay(env))
   time.sleep(3)
-

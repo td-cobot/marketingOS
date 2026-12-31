@@ -6,8 +6,8 @@ BAK=D+'/relay.py.bak-1011743'
 Q=chr(39)
 AJ='_j["tool_choice"] = "auto"'
 AJR='_j["tool_choice"] = "required"'
-AK=Q+'_k['+Q+'tool_choice'+Q+'] = '+Q+'auto'+Q
-AKR=Q+'_k['+Q+'tool_choice'+Q+'] = '+Q+'required'+Q
+AK='_k['+Q+'tool_choice'+Q+'] = '+Q+'auto'+Q
+AKR='_k['+Q+'tool_choice'+Q+'] = '+Q+'required'+Q
 AG='{"functionCallingConfig": {"mode": "AUTO"}}'
 EXP_SIZE=25852
 EXP_SHA='f1fa2ecd4cfd3f6ba64457ea053765c38927d5bbcfaee409c31fa2e69437f8ad'

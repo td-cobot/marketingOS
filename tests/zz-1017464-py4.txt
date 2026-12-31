@@ -32,12 +32,12 @@ print '===RL2==='
 try:
  rb=open(D+'/relay.py','rb').read()
  R2=rb.split(N)
- for pat in ['responseId','chatcmpl','req_vrtx']:
-  c=0
-  for k in range(len(R2)):
-   if pat in R2[k]:
-    print 'RL2',pat,'@',k+1
-    for q in range(max(0,k-8),min(len(R2),k+9)):print '%d:%s'%(q+1,R2[q][:170])
-    c+=1
-    if c>=2:break
+ for q in range(424,min(len(R2),530)):print '%d:%s'%(q+1,R2[q][:200])
+ print '===CAP==='
+ c=0
+ for k in range(len(R2)):
+  if 'captures' in R2[k]:
+   for q in range(max(0,k-2),min(len(R2),k+3)):print '%d:%s'%(q+1,R2[q][:160])
+   c+=1
+   if c>=2:break
 except Exception as e:print 'RL2ERR',str(e)

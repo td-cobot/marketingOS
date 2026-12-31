@@ -95,7 +95,7 @@ for i in qi:
    print 'FR_SNIP',pat,p,s[max(0,p-160):p+520].replace(NL,' ')[:700]
 print '===AG_RESP==='
 for i in qi:
- for k in range(i 1,min(i 8,len(L))):
+ for k in range(i+1,min(i+8,len(L))):
   jj=g(L,k)
   if jj.get('status') is not None:
    rb=bd(jj)

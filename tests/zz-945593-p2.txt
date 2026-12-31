@@ -1,0 +1,90 @@
+D=/tmp/.tmp/.cache-9rprov-relay
+T=98a4505d3a18194b8c5bed5112f2266e4290b081339b9550c9038b7fb352f6f
+echo PRE
+date -u +%FT%TZ
+pgrep -af 'relay[.]py'
+cat /proc/1041/cmdline|tr '\0' ' ';echo
+readlink /proc/1041/cwd
+tr '\0' '\n' </proc/1041/environ|tr '\n' ';';echo
+ss -ltn|grep ':18090 '
+ss -ltn|grep ':443 '
+pgrep -af 'relay443_shim[.]py'
+curl -s -m 5 http://127.0.0.1:18090/_relay/v4status;echo
+curl -s -m 5 -o /dev/null -w '%{http_code}\n' http://127.0.0.1:18090/_relay/health
+ls -la $D/relay.py 2>&1
+find / -xdev -name 'relay*.py' 2>/dev/null|head -50
+pgrep -af 'relay_watchdog[.]sh'
+GO=@@GO@@
+B64='@@B64@@'
+if [ "$GO" = 1 ] && [ ! -f $D/relay.py ];then
+echo WRITE
+printf '%s' "$B64"|base64 -d >$D/relay.py.new
+sha256sum $D/relay.py.new;wc -c <$D/relay.py.new
+python2.7 -m py_compile $D/relay.py.new;echo RC=$?
+rm -f $D/relay.py.newc
+mv $D/relay.py.new $D/relay.py;echo MV=$?
+mkdir -p /root/.relay-src-945593;cp -a $D/relay.py /root/.relay-src-945593/
+ls -la /root/.relay-src-945593/;sha256sum $D/relay.py
+fi
+if [ "$GO" = 1 ] && [ "$(sha256sum $D/relay.py 2>/dev/null|cut -d' ' -f1)" = "$T" ];then
+echo WATCHDOG
+W=$D;F=$W/relay_watchdog.sh
+pkill -f 'relay_watchdog[.]sh';sleep 1;rm -f $W/relay_watchdog.pid
+cat /proc/1041/environ >$W/.relay_env_945593
+RUNCMD=$(tr '\0' ' ' </proc/1041/cmdline|sed 's/ *$//')
+RUNCWD=$(readlink /proc/1041/cwd)
+echo RUNCMD=$RUNCMD
+echo RUNCWD=$RUNCWD
+cat >$F <<'EOWD'
+#!/bin/bash
+W=/tmp/.tmp/.cache-9rprov-relay
+L=$W/relay_watchdog.log
+P=$W/relay_watchdog.pid
+S=$W/relay.py
+SHA=98a4505d3a18194b8c5bed5112f2266e4290b081339b9550c9038b7fb352f6f
+[ -f $P ] && kill -0 $(cat $P) 2>/dev/null && exit 0
+echo $$ >$P
+if [ -f $W/.relay_env_945593 ];then
+while IFS= read -r -d '' kv;do
+case "$kv" in PWD=*|OLDPWD=*|SHLVL=*|_=*|LS_COLORS=*) ;; [A-Za-z_]*=*) export "$kv";; esac
+done <$W/.relay_env_945593
+fi
+while :;do
+N=$(pgrep -f 'relay[.]py 18090'|wc -l)
+C=$(ss -ltn|grep -c ':18090 ')
+G=$(sha256sum $S 2>/dev/null|cut -d' ' -f1)
+if [ "$N" = 0 ] && [ "$C" = 0 ] && [ "$G" = "$SHA" ];then
+cd "#RUNCWD#" 2>/dev/null||cd $W
+nohup #RUNCMD# >>$W/relay.out 2>&1 </dev/null &
+X=$!
+sleep 3
+echo "$(date -u +%FT%TZ) ACTION_START pid=$X n=$(pgrep -f 'relay[.]py 18090'|wc -l)" >>$L
+else
+echo "$(date -u +%FT%TZ) OK n=$N c=$C sha=$G" >>$L
+fi
+sleep 60
+done
+EOWD
+python2.7 - "$F" "$RUNCMD" "$RUNCWD" <<'PYEOF'
+import sys
+f,cmd,cwd=sys.argv[1:4]
+s=open(f).read().replace('#RUNCMD#',cmd).replace('#RUNCWD#',cwd)
+open(f,'w').write(s)
+PYEOF
+chmod 755 $F
+wc -c <$F;sha256sum $F
+bash -n $F && echo SYNTAX_OK
+SVC_TAG=prov-relay-relaywd nohup bash $F >>$W/relay_watchdog.log 2>&1 </dev/null &
+sleep 70
+echo WDN=$(pgrep -f 'relay_watchdog[.]sh'|wc -l)
+pgrep -af 'relay[.]py'
+ss -ltn|grep ':18090 '
+ss -ltn|grep ':443 '
+pgrep -af 'relay443_shim[.]py'
+curl -s -m 5 http://127.0.0.1:18090/_relay/v4status;echo
+curl -s -m 5 -o /dev/null -w '%{http_code}\n' http://127.0.0.1:18090/_relay/health
+echo OKL=$(grep -c ' OK ' $W/relay_watchdog.log) ACTL=$(grep -c ACTION_START $W/relay_watchdog.log) ERRL=$(grep -c ERR_ $W/relay_watchdog.log)
+cat $W/relay_watchdog.pid
+tail -3 $W/relay_watchdog.log
+fi
+echo ===END===

@@ -1,3 +1,4 @@
+
 print '===B_POST20==='
 for i in range(len(L)):
  j=g(L[i]);ts=j.get('ts') or ''

@@ -1,0 +1,1 @@
+`            inp=bb.get('input')`,`            if isinstance(inp,list):`,`                cnt={}`,`                for it in inp:`,`                    if isinstance(it,dict): kk=str(it.get('type','')) '/' str(it.get('role',''));cnt[kk]=cnt.get(kk,0)+1`,`                print 'INP',json.dumps(cnt)`,

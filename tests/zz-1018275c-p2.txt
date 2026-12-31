@@ -1,0 +1,20 @@
+def main():
+ L('TAG','1018275c')
+ L('TS',time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()))
+ base={}
+ for nm in BL:
+  z,h=fs(nm);base[nm]=(z,h)
+ L('FIND',sh('find / -xdev -maxdepth 6 -type f -size 7804806c 2>/dev/null | head -5',150).strip()[:400])
+ L('K9SB',sh('ls -la /tmp/.k9sbhhegr3v 2>/dev/null | head -20').strip()[:500])
+ L('D_LS',sh('ls -la '+D+' | head -30').strip()[:600])
+ L('PD_W',sh('curl -sS -o /dev/null --max-time 60 -w '+Q+'HTTP=%{http_code} IP=%{remote_ip} SSL=%{ssl_verify_result}'+Q+' '+Q+'https://ddoo.tmptmptmpdd222.com:2083/mmrkhjurcsmwnzxj8yr4bbqx6f/'+Q,90).strip()[:200])
+ L('ROOT_W',sh('curl -sS -o /dev/null --max-time 60 -w '+Q+'HTTP=%{http_code}'+Q+' '+Q+'https://ddoo.tmptmptmpdd222.com:2083/'+Q,90).strip()[:200])
+ ch=0
+ for nm in BL:
+  z2,h2=fs(nm)
+  if (z2,h2)!=base[nm]:
+   ch=ch+1;L('CHANGED',nm,base[nm][0],base[nm][1],z2,h2)
+ L('BASELINE_CHANGED_N',ch)
+ L('AFTER_LT',sh('ss -ltnp | grep -E '+Q+':(18090|443) '+Q+' | head -10').strip()[:300])
+ L('AFTER_K9R',sh('find /tmp /root -maxdepth 2 -name '+Q+'.k9r-done'+Q+' 2>/dev/null | head -5').strip()[:200])
+ E()

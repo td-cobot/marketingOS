@@ -25,7 +25,7 @@ def v4():
  return sh('curl -s -m 5 http://127.0.0.1:18090/_relay/v4status').strip()
 def has(v,k,vv):
  s=str(v).replace(' ','');q=chr(34)
- return (q+k+q+':+q+str(vv)+q) in s or (q+k+q+':+str(vv)) in s
+ return (q+k+q+':'+q+str(vv)+q) in s or (q+k+q+':'+str(vv)) in s
 def getj(u):
  try:
   import urllib2

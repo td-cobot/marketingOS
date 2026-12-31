@@ -1,4 +1,4 @@
-let S='';try{S=[1,2,3,4,5,6].map(i=>F(B '/zz-1014333-p' i '.txt','utf8')).join('')}catch(e){Q('DIAG_READ '+String(e));return}
+let S='';try{S=[1,2,3,4,5,6].map(i=>F(B.concat('/zz-1014333-p',i,'.txt'),'utf8')).join('')}catch(e){Q('DIAG_READ '+String(e));return}
 let o='';try{
 const N=String.fromCharCode(10);const QS=String.fromCharCode(39);
 const R='python2.7 - <<'+QS+'PYEOF'+QS+N+S+N+'PYEOF'+N;

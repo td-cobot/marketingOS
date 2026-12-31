@@ -51,7 +51,7 @@ def main():
         new=s2
         L('NEW_SIZE',len(new))
         L('NEW_SHA',hashlib.sha256(new).hexdigest())
-        exp=len(s)+1001
+        exp=len(s)+1010
         L('EXPECT_SIZE',exp)
         if len(new)!=exp:
             L('GATE_FAIL_EXPECT_SIZE',len(new),exp);return

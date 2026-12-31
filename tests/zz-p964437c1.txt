@@ -33,7 +33,7 @@ def main():
    return
   s2 = s
   if '_v4_rewrite_google' not in s2:
-   idx = s2.index(chr(10)   'class Handler(')
+   idx = s2.index(chr(10) + 'class Handler(')
    s2 = '%s%s%s%s' % (s2[:idx], chr(10), GOOGLE_FN, s2[idx:])
    log('GOOGLE_FN_INSERTED', 1)
   m = re.search('^([ ]*)_rw = _v4_rewrite[(]rbody[)]', s2, re.M)
@@ -42,8 +42,8 @@ def main():
    return
   ind = m.group(1)
   if '_v4_rewrite_google(rbody)' not in s2:
-   ins = chr(10)   ind   'if _rw is None:'   chr(10)   ind   ' _rw = _v4_rewrite_google(rbody)'
-   s2 = s2[:m.end()]   ins   s2[m.end():]
+   ins = chr(10) + ind + 'if _rw is None:' + chr(10) + ind + ' _rw = _v4_rewrite_google(rbody)'
+   s2 = s2[:m.end()] + ins + s2[m.end():]
    log('HOOK_INSERTED', 1)
 
   anchor = '   body = self._read_body()'
@@ -51,7 +51,7 @@ def main():
    log('TOOLS_ANCHOR_NOT_FOUND')
    return
   if 'TOOLS_INJECT_964437' not in s2:
-   s2 = s2.replace(anchor, anchor   chr(10)   _r4(TOOLS_BLOCK), 1)
+   s2 = s2.replace(anchor, anchor + chr(10) + _r4(TOOLS_BLOCK), 1)
    log('TOOLS_INSERTED', 1)
 
   new = s2.encode('utf-8')

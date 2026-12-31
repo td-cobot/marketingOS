@@ -1,0 +1,15 @@
+S2={}
+def em(tag,ts,t,cap):
+ if not t:print tag,ts,'EMPTY';return
+ h=hashlib.sha1(t.encode('utf-8')).hexdigest()[:10]
+ if h in S2:print tag,ts,'SAME',h,'len',len(t)
+ else:
+  S2[h]=ts;print tag,ts,'NEW',h,'len',len(t);print tag+'TXT',ts,tr(t,cap)
+for j in aa:
+ ts=j.get('ts') or '';d=g(bd(j))
+ em('ASYS',ts,sy(d),1500);em('ACNT',ts,' || '.join([r+':'+t for r,t in ac(d)]),600)
+for j in cc:
+ ts=j.get('ts') or '';d=g(bd(j))
+ em('CINS',ts,ci(d),1500);ms=cm(d)
+ em('CDEV',ts,' || '.join([t for ty,rl,t in ms if rl=='developer']),1500)
+ em('CUSR',ts,' || '.join([t for ty,rl,t in ms if rl=='user']),600)

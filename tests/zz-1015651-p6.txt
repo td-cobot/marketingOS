@@ -1,0 +1,11 @@
+for nm,pt in RX:
+ try:rx=re.compile(pt)
+ except Exception,e:print 'RXERR',nm,str(e);continue
+ cnt={};first={}
+ for ts,bb in ALL:
+  for m in rx.findall(bb):
+   if m not in cnt:cnt[m]=0;first[m]=ts
+   cnt[m]+=1
+ print 'RX',nm,'n',len(cnt)
+ for k in sorted(cnt,key=lambda x:-cnt[x])[:12]:print 'RXM',nm,cnt[k],first[k],tr(k,120)
+print '===END==='

@@ -1,0 +1,81 @@
+import os,sys,time,hashlib,subprocess,random,string,shutil,re,struct,operator,itertools,math
+Q=chr(39)
+def L(*a):
+ print(' '.join([str(x) for x in a]));sys.stdout.flush()
+def sh(c,t=60):
+ try:return subprocess.check_output(c,shell=True,stderr=subprocess.STDOUT)
+ except Exception as e:return getattr(e,'output','') or ''
+def fs(p):
+ try:
+  b=open(p,'rb').read();return len(b),hashlib.sha256(b).hexdigest()
+ except Exception:return -1,'MISSING'
+def prn(b):return ''.join([c if 32<=ord(c)<127 else '.' for c in b])
+def ent(b):
+ c=[0]*256
+ for ch in b:c[ord(ch)]+=1
+ n=float(len(b));e=0.0
+ for x in c:
+  if x:p=x/n;e=e-p*math.log(p,2)
+ return e
+D='/tmp/.tmp/.cache-9rprov-relay/'
+BL=['/root/.profile','/root/.ssh/authorized_keys',D+'relay.py',D+'hit_watch.py',D+'hit_watch2.py',D+'target_cmd.txt',D+'watch.log',D+'watch_baseline.json']
+L('TAG','1022643',time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()))
+base={}
+for nm in BL:base[nm]=fs(nm)
+L('LT',sh('ss -ltnp 2>/dev/null | grep -E '+Q+':(18090|443) '+Q+' | head -5').strip()[:200])
+L('PG',sh('pgrep -af '+Q+'relay[.]py 18090|hit_watch|relay_watchdog[.]sh'+Q+' | head -8').strip()[:200])
+T='/tmp/.k9s'+''.join(random.choice(string.ascii_lowercase+string.digits) for _ in range(8))
+sh('mkdir -p '+T);L('TMP',T)
+cand=[x.strip() for x in sh('find / -xdev -maxdepth 6 -type f -size 7804806c 2>/dev/null | head -20',200).strip().split(chr(10)) if x.strip()]
+L('CAND_N',len(cand))
+datas=[]
+for p in cand:
+ z,h=fs(p)
+ try:
+  f=open(p,'rb');m=f.read(4);f.close()
+ except Exception:m=''
+ L('C',p,z,h,m.encode('hex'))
+ if m==chr(127)+'ELF':datas.append((p,open(p,'rb').read()))
+L('LOADED',len(datas))
+if len(datas)<1:
+ L('NO_SAMPLE',1);shutil.rmtree(T,ignore_errors=True);L('TMP_GONE',0 if os.path.exists(T) else 1)
+ for nm in BL:
+  z,h=fs(nm)
+  if (z,h)!=base[nm]:L('BASECHG',nm,base[nm],z,h)
+ print('===END===');sys.exit(0)
+B=datas[0][0];data=datas[0][1];L('B',B,'DSZ',len(data))
+ne=operator.ne;imap=itertools.imap
+for k in range(1,len(datas)):
+ d2=datas[k][1]
+ segs=[(0,0x1000),(0x1000,0x4e68),(0x4e68,0x5000),(0x5000,0x5647),(0x5647,0x6710),(0x6710,len(data))]
+ res=[]
+ for a,b in segs:
+  if len(d2)!=len(data):n=-1
+  elif data[a:b]==d2[a:b]:n=0
+  else:n=sum(imap(ne,data[a:b],d2[a:b]))
+  res.append(hex(a)+'-'+hex(b)+':'+str(n))
+ L('CMP',k,datas[k][0],' '.join(res))
+ ch=[]
+ for o in range(0x6710,len(data),1048576):
+  a=o;b=min(o+1048576,len(data))
+  if data[a:b]==d2[a:b]:n=0
+  else:n=sum(imap(ne,data[a:b],d2[a:b]))
+  ch.append(str(n))
+ L('OVCHUNK',k,' '.join(ch))
+ fd=-1
+ for i in range(0,0x6710):
+  if data[i]!=d2[i]:fd=i;break
+ L('FD_STUB',k,hex(fd) if fd>=0 else 'NONE')
+ zz=''.join([chr(ord(x)^ord(y)) for x,y in zip(data[0x6710:0x6710+65536],d2[0x6710:0x6710+65536])])
+ L('XOR',k,round(ent(zz),3),zz[:16].encode('hex'))
+ L('OVH',k,data[0x6710:0x6710+16].encode('hex'),d2[0x6710:0x6710+16].encode('hex'))
+eh=struct.unpack('<16sHHIQQQIHHHHHH',data[:64])
+e_type,e_machine,e_version,e_entry,e_phoff,e_shoff,e_flags,e_ehsize,e_phentsize,e_phnum,e_shentsize,e_shnum,e_shstrndx=eh[1:]
+L('EHDR',e_type,hex(e_entry),hex(e_phoff),e_phnum,e_phentsize,hex(e_shoff),e_shnum,e_shentsize,hex(e_shoff+e_shnum*e_shentsize))
+ph=[]
+for k in range(e_phnum):
+ off=e_phoff+k*e_phentsize
+ p_type,p_flags,p_offset,p_vaddr,p_paddr,p_filesz,p_memsz,p_align=struct.unpack('<IIQQQQQQ',data[off:off+56])
+ ph.append((p_type,p_offset,p_filesz))
+ L('PH',k,p_type,hex(p_offset),hex(p_vaddr),hex(p_filesz),hex(p_memsz),p_flags)
+L('MAXFZ',hex(max([p[1]+p[2] for p in ph])))

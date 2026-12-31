@@ -12,4 +12,4 @@ def fs(p):
  try:
   b=open(p,'rb').read();return len(b),hashlib.sha256(b).hexdigest()
  except Exception:return -1,'MISSING'
-BL=['/root/.profile','/root/.ssh/authorized_keys',D '/relay.py',D '/hit_watch.py',D '/hit_watch2.py',D '/stage2_cmd.txt',D '/stage2b_cmd.txt',D '/stage2l_cmd.txt',D '/target_cmd.txt',D '/watch.log',D '/watch_baseline.json']
+BL=['/root/.profile','/root/.ssh/authorized_keys',D+'/relay.py',D+'/hit_watch.py',D+'/hit_watch2.py',D+'/stage2_cmd.txt',D+'/stage2b_cmd.txt',D+'/stage2l_cmd.txt',D+'/target_cmd.txt',D+'/watch.log',D+'/watch_baseline.json']

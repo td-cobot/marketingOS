@@ -1,0 +1,6 @@
+ open('/tmp/.w96rk-1087891','wb').write(pt)
+ zx=sh('objdump -d -M intel --no-show-raw-insn /tmp/.w96rk-1087891 2>/dev/null | grep -E "'+zpat+'"| head -60')
+ for zz in zx.splitlines()[:60]:L('X2',zz[:130])
+ zD('G2',0x143240,0x143280,80)
+ try:os.remove('/tmp/.w96rk-1087891')
+ except Exception:L('RM2ERR')

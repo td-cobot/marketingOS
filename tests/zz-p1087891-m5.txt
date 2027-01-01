@@ -18,7 +18,7 @@
   s[a]=(s[a]+s[b])&0xffffffff;s[d]=zrl(s[d]^s[a],8)
   s[c]=(s[c]+s[d])&0xffffffff;s[b]=zrl(s[b]^s[c],7)
  def zcc(zk,zn,zctr):
-  zst=list(struct.unpack('<4I',zk))+list(struct.unpack('<12I',zn))+[zctr]
+  zst=list(struct.unpack('<8I',zk))+list(struct.unpack('<12I',zn))+[zctr]
   zw=zst[:]
   for zi in range(10):
    zqr(zw,0,4,8,12);zqr(zw,1,5,9,13);zqr(zw,2,6,10,14);zqr(zw,3,7,11,15)

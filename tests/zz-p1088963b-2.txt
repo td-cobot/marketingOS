@@ -1,6 +1,10 @@
-print('CTX',[(a,hex(p.find(a)),repr(p[max(0,p.find(a)-100):p.find(a)+220])) for a in ['cookie_key','server_pub','embedded','psk'] if p.find(a)>=0])
-print('V96',binascii.hexlify(p[0x5acc70:0x5accb0]),binascii.hexlify(p[0x30e800:0x30e830]))
+import hmac,hashlib
+print('CTXD',[(a,p.count(a),hex(p.find(a)),repr(p[max(0,p.find(a)-150):p.find(a)+400])) for a in ['DEFAULT','RUNTIME_KEY','cookie_key','server_pub'] if p.find(a)>=0])
+print('STR4E2',repr(p[0x4e2600:0x4e2d00]))
+print('STR5107',repr(p[0x510700:0x510900]))
 tl=b[off+fc:ho]
-print('TAIL',len(tl),binascii.hexlify(tl[:160]))
-print('TAILA',repr(tl[:160]))
+print('TLFIND',p.find(tl[:32]),p.find(tl[16:48]))
+print('HM1',binascii.hexlify(hmac.new(key,b[off:off+fc],hashlib.sha256).digest()))
+print('SHA',binascii.hexlify(hashlib.sha256(b[off:off+fc]).digest()))
+print('TAILHEX',binascii.hexlify(tl))
 print('===END===');sys.exit(0)

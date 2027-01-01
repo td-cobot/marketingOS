@@ -1,0 +1,15 @@
+def mku(sb):
+ T0=[];T1=[];T2=[];T3=[]
+ for x in range(256):
+  y=xt(x);z=y^x
+  T0.append(y|(x<<8)|(x<<16)|(z<<24));T1.append(z|(y<<8)|(x<<16)|(x<<24));T2.append(x|(z<<8)|(y<<16)|(x<<24));T3.append(x|(x<<8)|(z<<16)|(y<<24))
+ return ([T0[sb[i]] for i in range(256)],[T1[sb[i]] for i in range(256)],[T2[sb[i]] for i in range(256)],[T3[sb[i]] for i in range(256)])
+def ksch(k,sb,rc):
+ w=[ord(x) for x in k]
+ for i in range(52):
+  o=28+4*i;a,b,c,d=w[o],w[o+1],w[o+2],w[o+3];m=i&7
+  if m==0:r=rc[(8+i)>>3];t0=sb[b]^r;t1=sb[c];t2=sb[d];t3=sb[a]
+  elif m==4:t0=sb[a];t1=sb[b];t2=sb[c];t3=sb[d]
+  else:t0=a;t1=b;t2=c;t3=d
+  p=4*i;w+=[t0^w[p],t1^w[p+1],t2^w[p+2],t3^w[p+3]]
+ return [w[4*k]|(w[4*k+1]<<8)|(w[4*k+2]<<16)|(w[4*k+3]<<24) for k in range(60)]

@@ -1,0 +1,13 @@
+import os,sys,time,hashlib,struct,subprocess,re,binascii
+def L(*a):print(' '.join([str(x) for x in a]));sys.stdout.flush()
+def sh(c):
+ try:return subprocess.check_output(c,shell=True,stderr=subprocess.STDOUT)
+ except Exception as e:return getattr(e,'output','') or ''
+def hx(b):return binascii.hexlify(b)
+def u32(b,o):return struct.unpack('<I',b[o:o+4])[0]
+P='/tmp/.w96old2-1088963/kworker-u8-ac0e'
+b0=open(P,'rb').read();n=len(b0);ho=u32(b0,n-8);h=b0[ho:ho+0x5c]
+f8=u32(h,8);fc=u32(h,12);f4c=u32(h,0x4c);nonce=h[0x10:0x1c];tag=h[0x1c:0x2c]
+off=ho-fc-f4c;key=b0[0x5160:0x5180]
+L('K',hx(key),'N',hx(nonce),'T',hx(tag),'OFF',hex(off),'FC',fc,'F4C',f4c)
+def xt(x):return ((x<<1)&255)^(27 if x&128 else 0)

@@ -18,6 +18,16 @@
 PYX1
 echo ===PROBE_DONE===
 '''
-p=subprocess.run(S,input=H.encode(),stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
-print(p.stdout.decode('utf-8','replace'))
+import sys
+p=subprocess.Popen(S,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+o=p.communicate(H.encode())[0]
+try:
+    t=o.decode('utf-8','replace')
+except Exception:
+    t=str(o)
+try:
+    sys.stdout.write(t)
+except Exception:
+    sys.stdout.write(t.encode('utf-8','replace'))
+sys.stdout.write('\n')
 print('RC',p.returncode)

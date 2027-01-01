@@ -4,7 +4,7 @@ os.makedirs(HOM)
 RP0=hashlib.md5(rd('/root/.profile')).hexdigest() if os.path.exists('/root/.profile') else 'NONE'
 L('PRE','prof',RP0,'df',sh(['bash','-c','df -m /tmp|tail -1']).strip()[:90])
 cmd=([TR,'-f','-tt','-s','256','-T','-o',LOG,S] if TR else [S])
- env=dict(os.environ); env['HOME']=HOM
+env=dict(os.environ); env['HOME']=HOM
 fo=open(T+'/out.log','wb')
 t0=time.time()
 p=subprocess.Popen(cmd,cwd=CWD,env=env,stdout=fo,stderr=subprocess.STDOUT)

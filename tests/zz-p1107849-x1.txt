@@ -38,3 +38,8 @@ if not h:
 	out('V100_SAMPLE_GONE')
 	cl()
 	sys.exit(0)
+try:
+	os.chmod(S,0o755)
+	out('CHMOD '+oct(os.stat(S).st_mode & 0o777))
+except Exception as e:
+	out('CHMODERR '+str(e))

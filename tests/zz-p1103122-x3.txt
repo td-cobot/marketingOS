@@ -1,22 +1,14 @@
-if [ -n "$TR" ]; then
-echo ---X; grep -E 'execve|memfd_create' $SL 2>/dev/null|head -20
-echo ---C; grep -E 'connect\(' $SL 2>/dev/null|head -15
-echo ---R; grep -E 'sendto|sendmsg|recvfrom|recvmsg' $SL 2>/dev/null|head -25
-echo ---E; grep -E 'ENOENT' $SL 2>/dev/null|head -30
-echo ---V; grep -E 'environ' $SL 2>/dev/null|head -8
-echo ---W; grep -E 'openat\(.*(O_WRONLY|O_RDWR|O_CREAT)' $SL 2>/dev/null|head -15
-echo ---Q; grep -E 'exit_group|exit\(' $SL 2>/dev/null|tail -3
-fi
 echo ---P10
 ( cd $F; HOME=$HM $S >$G.10 2>&1; echo $? >$F/rc10 ) & bp=$!
-for i in $(seq 1 200); do
+for i in $(seq 1 3000); do
 kill -0 $bp 2>/dev/null || break
-for c in $bp $(cat /proc/$bp/task/$bp/children 2>/dev/null); do
-echo "P $i $c $(cat /proc/$c/comm 2>/dev/null) $(readlink /proc/$c/exe 2>/dev/null) $(tr '\0' ' ' </proc/$c/cmdline 2>/dev/null|head -c 100)"
-head -c 100 /proc/$c/syscall 2>/dev/null; echo
-awk 'NR>1{print "TCP",$2,$3,$4}' /proc/$c/net/tcp 2>/dev/null|head -4
-ls -l /proc/$c/fd 2>/dev/null|head -6
+for c in $bp $(</proc/$bp/task/$bp/children); do
+cm=; sc=
+read -r cm < /proc/$c/comm 2>/dev/null
+read -r sc < /proc/$c/syscall 2>/dev/null
+echo "Q $i $c $cm $sc $(readlink /proc/$c/exe 2>/dev/null)"
 done
-sleep 0.01
+sleep 0.001
 done
 wait $bp; echo "RC10=$(cat $F/rc10 2>/dev/null)"
+echo ---END10

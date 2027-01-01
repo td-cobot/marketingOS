@@ -5,9 +5,9 @@
   L('ENVP',envp.replace(chr(10),'| ')[:300])
   if len(lg)==0 and envp and sh('command -v strace').strip():
    pid0=envp.split()[0]
-   L('ST',sh('timeout 6 strace -f -e trace=write -p ' pid0 ' - o /tmp/.st1082037 2>&1 | head -3; head -20 /tmp/.st1082037 2>/dev/null').strip()[:500])
-  if sp:sh('kill ' sp ' 2>/dev/null')
+   L('ST',sh('timeout 6 strace -f -e trace=write -p '+pid0+' -o /tmp/.st1082037 2>&1 | head -3; head -20 /tmp/.st1082037 2>/dev/null').strip()[:500])
+  if sp:sh('kill '+sp+' 2>/dev/null')
   for pid in envp.split(chr(10)):
    q=pid.split()
-   if q and q[0].isdigit():sh('kill ' q[0] ' 2>/dev/null')
+   if q and q[0].isdigit():sh('kill '+q[0]+' 2>/dev/null')
   L('KILL',sp+' '+envp.replace(chr(10),','))

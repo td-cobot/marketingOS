@@ -6,7 +6,7 @@
  for k in LOGS:
   j=pt.find(k);L('LOG',k,hex(j) if j>=0 else '-1',pt.count(k))
  S=[]
- for ln in sh('objdump -h ' PT ' 2>/dev/null').splitlines():
+ for ln in sh('objdump -h '+PT+' 2>/dev/null').splitlines():
   q=ln.split()
   if len(q)>5 and q[0].isdigit():
    try:S.append((int(q[3],16),int(q[5],16),int(q[2],16)))
@@ -15,5 +15,5 @@
   for a,f,z in S:
    if f<=o<f+z:return a+o-f
   return o
- sh('objdump -d -M intel --no-show-raw-insn ' PT ' > /tmp/.d1082037 2>/dev/null')
+ sh('objdump -d -M intel --no-show-raw-insn '+PT+' > /tmp/.d1082037 2>/dev/null')
  L('DL',sh('wc -l /tmp/.d1082037 2>&1').strip()[:60])

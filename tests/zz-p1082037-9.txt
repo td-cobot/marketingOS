@@ -1,12 +1,12 @@
  def xr(a,ctx=12,lim=3):
   v=va(a);h=format(v,'x');pat=re.compile('(^|[^0-9a-f])'+h+'([^0-9a-f]|$)');c2=0
-  for ln in sh('grep -n -F ' h ' /tmp/.d1082037 | head -40').splitlines():
+  for ln in sh('grep -n -F '+h+' /tmp/.d1082037 | head -40').splitlines():
    q=ln.split(':',1)
    if len(q)<2:continue
    i=int(q[0]);tx=q[1]
    if not pat.search(tx):continue
    L('XR',hex(a),hex(v),i,tx[:120])
-   for x in sh('sed -n ' str(max(1,i-ctx))+','+str(i+8)+'p /tmp/.d1082037').splitlines():L('C',x[:100])
+   for x in sh('sed -n '+str(max(1,i-ctx))+','+str(i+8)+'p /tmp/.d1082037').splitlines():L('C',x[:100])
    c2+=1
    if c2>=lim:break
  for k in ['RUST_LOG','env_logger','tracing_subscriber','log_level','SL_LOG','LOG_LEVEL']:

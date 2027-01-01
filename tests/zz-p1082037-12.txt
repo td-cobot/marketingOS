@@ -1,7 +1,7 @@
  else:
   L('SKIPRUN','no env')
  for f in ['/tmp/.w96le-1082037','/tmp/.d1082037',LGF,'/tmp/.st1082037']:
-  try:sh('rm -f ' f);L('RM',f)
+  try:sh('rm -f '+f);L('RM',f)
   except Exception as e:L('RMERR',f,repr(e))
 else:
  L('NOELF')

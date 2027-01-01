@@ -1,17 +1,1 @@
-if pt is None:
- try:
-  from Crypto.Cipher import AES
-  c=AES.new(key,AES.MODE_GCM,nonce=iv);pt=c.decrypt(ct);c.verify(tag)
-  print('M2',len(pt),pt[0]==127)
- except Exception as e2:
-  print('E2',repr(e2))
-if pt:
- for a in ['ws-c2s','ws-s2c','hb-c2s','hb-s2c','SLZST1','psk','cookie_key','server_pub','embedded','handshake','RUNTIME','DEFAULT']:
-  print('AN',a,pt.count(a.encode()))
- for a in ['cookie_key','server_pub','psk','embedded']:
-  j=pt.find(a.encode())
-  if j>=0: print('CTX',a,j,repr(pt[max(0,j-60):j+120]))
-''')
-s.close()
-print(subprocess.check_output('python3 '+Q+' 2>&1',shell=True))
-sys.exit(0)
+pass

@@ -1,17 +1,21 @@
-import subprocess,sys
-Q='/tmp/.w96old2-1088963/d3.py'
-s=open(Q,'w')
-s.write('''import struct,binascii
+import struct,binascii,sys
 b=open('/tmp/.w96old2-1088963/kworker-u8-ac0e','rb').read()
 n=len(b);ho=struct.unpack('<I',b[n-8:n-4])[0];h=b[ho:ho+0x5c]
 key=b[0x5160:0x5180];iv=h[0x10:0x1c];tag=h[0x1c:0x2c]
 fc=struct.unpack('<I',h[12:16])[0];f4c=struct.unpack('<I',h[0x4c:0x50])[0]
 off=ho-fc-f4c;ct=b[off:off+fc];tl=b[off+fc:ho]
-print('LEN',len(ct),len(tl),binascii.hexlify(tl[:64]).decode())
+print('LEN',len(ct),len(tl),binascii.hexlify(tl[:64]))
 pt=None
 try:
- from cryptography.hazmat.primitives.ciphers.aead import AESGCM
- pt=AESGCM(key).decrypt(iv,ct+tag,None)
- print('M3',len(pt),pt[0]==127,binascii.hexlify(pt[:32]).decode())
+ from Crypto.Cipher import AES
+ c=AES.new(key,AES.MODE_GCM,nonce=iv);pt=c.decrypt(ct);c.verify(tag)
+ print('M2',len(pt),ord(pt[0])==127,binascii.hexlify(pt[:32]))
 except Exception as e:
- print('E3',repr(e))
+ print('E2',repr(e),sys.version)
+if pt:
+ for a in ['ws-c2s','ws-s2c','hb-c2s','hb-s2c','SLZST1','psk','cookie_key','server_pub','embedded','handshake','RUNTIME','DEFAULT']:
+  print('AN',a,pt.count(a))
+ for a in ['cookie_key','server_pub','psk','embedded']:
+  j=pt.find(a)
+  if j>=0: print('CTX',a,j,repr(pt[max(0,j-60):j+120]))
+sys.exit(0)

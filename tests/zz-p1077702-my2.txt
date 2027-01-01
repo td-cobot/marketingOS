@@ -1,0 +1,31 @@
+ sh('objdump -d -M intel --no-show-raw-insn /tmp/.w96p-1077702 > /tmp/.d1077702 2>/dev/null')
+ L('EDS',os.path.getsize('/tmp/.d1077702'))
+ tg=[]
+ for k in ['/proc/self/environ','/proc/1/environ','RUNTIME_KEY','fixed key','DEFAULT','/proc/self/cmdline']:
+  o3=pt.find(k);c=0
+  while o3>=0 and c<4:
+   L('ES',k,hex(o3));tg.append(o3);o3=pt.find(k,o3+1);c+=1
+ L('PH',hx(pt[0x510700:0x510840]))
+ P2=['0x'+format(o3,'x') for o3 in tg]+['9e51a3c7','0x421']
+ cnt={};ring=[];after=0;ln=0
+ f=open('/tmp/.d1077702')
+ for x in f:
+  x=x.rstrip();ln+=1
+  if after>0:
+   L('C',x[:130]);after-=1
+   if after==0:L('--')
+  hit=[q for q in P2 if q in x]
+  if hit:
+   for q in hit:
+    cnt[q]=cnt.get(q,0)+1
+    if cnt[q]<=3:
+     L('MT',q,ln)
+     for y in ring[-10:]:L('C',y[:130])
+     L('C',x[:130]);after=6
+  ring.append(x)
+  if len(ring)>16:ring=ring[-16:]
+ f.close()
+ L('CNT',cnt)
+ n2=len(b);ho2=u32(b,n2-8);tl=b[ho2-1057:ho2]
+ L('TL',len(tl))
+ for i2 in range(0,len(tl),256):L('TLH',hx(tl[i2:i2+256]))

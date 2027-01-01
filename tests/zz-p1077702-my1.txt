@@ -1,0 +1,21 @@
+ L('A2',len(pt))
+ open('/tmp/.w96p-1077702','wb').write(pt)
+ ss=[];i=0
+ while i<0x6710:
+  j=i
+  while j<0x6710 and 32<=ord(b[j])<127:j+=1
+  if j-i>=4:ss.append((i,j-i,b[i:j]))
+  i=max(j+1,i+1)
+ for o2,l2,s2 in ss:L('SS',hex(o2),l2,s2[:90])
+ d2=sh('objdump -d -M intel --no-show-raw-insn --start-address=0x1000 --stop-address=0x6710 ' CP[0]+' 2>/dev/null')
+ sl=d2.splitlines();L('SD',len(sl))
+ for i2,x in enumerate(sl):
+  if 'syscall' in x:L('SY',x.split(':')[0].strip(),','.join([y.split(':')[-1].strip() for y in sl[max(0,i2-3):i2]]))
+ for t in ['5072','5560','55a0','502d','5037','51a0','51c0','51d0','51f0']:
+  c=0
+  for i2,x in enumerate(sl):
+   if '0x'+t in x:
+    c+=1
+    if c<=2:
+     L('XR',t)
+     for y in sl[max(0,i2-6):i2+4]:L('X',y[:110])

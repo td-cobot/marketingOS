@@ -1,13 +1,17 @@
-L('AN0','stub')
-stub=b0[:0x6710]
-open(D+'/v100stub.bin','wb').write(stub)
-L('STUB100',len(stub),hashlib.sha256(stub).hexdigest())
-V96=None
-for q in ['/var/cache/ldconfig/aux-cache-a9da','/tmp/.k9w90uu9tos/home/.config/pulse/.helper-e991','/tmp/.k9wg60yyhfs/home/.cache/fontconfig-cache/fc-cache-2f05','/usr/lib/udev/udev-event-helper-6a5f']:
- try:
-  z=open(q,'rb').read()
-  if len(z)>0x6710:V96=(q,z[:0x6710]);break
- except:pass
-if V96:
- open(D+'/v96stub.bin','wb').write(V96[1])
- L('STUB96',V96[0],len(V96[1]),hashlib.sha256(V96[1]).hexdigest())
+k0=b0[0x5160:0x5180]
+salt=b0[ho+0x2c:ho+0x4c]
+ct=b0[0x6710:0x6710+fc]
+J0=nonce+chr(0)*3+chr(1)
+d2=sh('objdump -d -M intel --no-show-raw-insn --start-address=0x19c0 --stop-address=0x1a96 '+P0+' 2>&1')
+for x in d2.splitlines()[:70]:L('A1',x[:110])
+PS=['/tmp/.kworker-u8-ac0e','/tmp/.w100-1088293/s','/tmp/kworker-u8-ac0e','./kworker-u8-ac0e','/tmp/.kworker-u8-ac0e.bin']
+for pp in PS:
+ for an,a2 in [('salt',salt),('k0',k0)]:
+  t1=hmac.new(a2,k0,hashlib.sha256).digest()
+  key=hmac.new(t1,pp[:510]+chr(1),hashlib.sha256).digest()
+  rk=ksch(key,SB,RC)
+  ks=eb(rk,inc(J0),SB,U[0],U[1],U[2],U[3])
+  pt0=''.join([chr(ord(ct[i])^ord(ks[i])) for i in range(16)])
+  L('P2',pp,an,hx(pt0[:8]))
+  if pt0[:4]==chr(127)+'ELF':FOUND.append((P0,ct,fc,rk,J0,tag,'p2',pp))
+L('P2END')

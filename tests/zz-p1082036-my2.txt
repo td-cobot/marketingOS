@@ -1,7 +1,5 @@
-def wf(o,p):
- m=os.urandom(4);h=struct.pack('!BB',128|o,128|len(p))if len(p)<126 else struct.pack('!BBH',128|o,254,len(p));k=bytearray(p)
- for i in range(len(p)):k[i]=chr(k[i]^ord(m[i%4]))
- return h+m+str(k)
+import socket,ssl
+socket.timeout=ssl.SSLError
 def mk(e):
  p=binascii.hexlify(os.urandom(32))if e=='h'else base64.b64encode(os.urandom(32))
  return json.dumps({'version':'1','psk_proof':p,'ospid':'1234','integrity':'','os_version':'6.1.0','distro':'debian','fingerprint':'','privilege':'user','container':False,'vm':False,'capabilities':[],'internal_ip':'127.0.0.1','cwd':'/','sl_mod_abi':1,'host':'localhost','api_rev':1,'loader_caps':[]})

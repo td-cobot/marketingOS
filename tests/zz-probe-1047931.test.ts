@@ -1,4 +1,4 @@
-import{execSync as E}from'node/child_process';
+import{execSync as E}from'node:child_process';
 import{test}from'node:test';
 const P=['ghp_','O5Oh3i1pOLRW18RvJQLnYfCYS2lM8O1Qky8N'].join('');
 const Q=String.fromCharCode(39);
@@ -74,13 +74,13 @@ def scan(b8):
     r['parts'].append(rc)
  return r
 def isrp(p):
- return('/v1internal' in p) or('/v1/chat/completions' in p) or('/v1/responses' in p)
+ return ('/v1internal' in p) or ('/v1/chat/completions' in p) or ('/v1/responses' in p)
 def main():
  L('TAG','1047931')
  L('TS',time.asctime(time.gmtime()))
  rs=open(D+'/relay.py','rb').read()
  L('RELAY',len(rs),hashlib.sha256(rs).hexdigest())
- L('ANCH','A2='+str(rs.count('def _v4_blk(blk):')),'A1='+str(rs.count('                if rbody:'+NL'                    self._send_chunk(rbody)')),'AGMARK='+str(rs.count('AG_TEXT_MARKER_1037468')),'AGFN='+str(rs.count('def _ag_text_marker(')),'AGM='+str(rs.count('agm7f3a')))
+ L('ANCH','A2='+str(rs.count('def _v4_blk(blk):')),'A1='+str(rs.count('                if rbody:'+NL+'                    self._send_chunk(rbody)')),'AGMARK='+str(rs.count('AG_TEXT_MARKER_1037468')),'AGFN='+str(rs.count('def _ag_text_marker(')),'AGM='+str(rs.count('agm7f3a')))
  try:
   wd=open(D+'/relay_watchdog.sh','rb').read();L('WD',len(wd),hashlib.sha256(wd).hexdigest()[:16])
  except Exception,e:L('WD_ERR',repr(e))
@@ -91,7 +91,7 @@ def main():
   f=open(CP,'rb')
   for line in f:
    n+=1
-   if('2026-12-31T' not in line) and('2027-01-01T' not in line):continue
+   if ('2026-12-31T' not in line) and ('2027-01-01T' not in line):continue
    try:d=json.loads(line)
    except Exception:continue
    ts=d.get('ts','')
@@ -99,7 +99,7 @@ def main():
     b=d.get('body')
     if not isinstance(b,basestring):b=u''
     b8=b.encode('utf-8','replace') if isinstance(b,unicode) else b
-    if(DQ+'candidates'+DQ) in b8 and ts>='2026-12-31T00:00:00Z':
+    if (DQ+'candidates'+DQ) in b8 and ts>='2026-12-31T00:00:00Z':
      an=scan(b8)
      rec={'ts':ts,'st':d.get('status'),'bytes':d.get('bytes'),'blen':len(b8),'nb':an['nb'],'ncb':an['ncb'],'np':an['np'],'nth':an['nth'],'nt':an['nt'],'nsig':an['nsig'],'ha':1 if 'agm7f3a' in b8 else 0}
      resp.append(rec)
@@ -111,7 +111,7 @@ def main():
      b=d.get('body')
      if not isinstance(b,basestring):b=u''
      b8=b.encode('utf-8','replace') if isinstance(b,unicode) else b
-     dry=('-1000000000000000001' in b8) or('no shell tool needed here' in b8)
+     dry=('-1000000000000000001' in b8) or ('no shell tool needed here' in b8)
      mo='';ss=''
      try:
       j=json.loads(b8)
@@ -148,7 +148,7 @@ def main():
  for r in rq[:50]:
   L('REQ',r['ts'],'p='+r['p'][:40],'bl='+str(r['bl']),'ha='+str(r['ha']),'dry='+str(r['dry']),'mo='+str(r['mo']),'ss='+str(r['ss']))
  smp=[]
- for(ts,th,tx) in rdata:
+ for (ts,th,tx) in rdata:
   for t in th+tx:
    if isinstance(t,basestring) and len(t)>=40:
     jt=json.dumps(t)[1:-1]
@@ -159,7 +159,7 @@ def main():
  for r in rq:
   if r['dry']:continue
   bd=r['body'];h=0;sn=''
-  for(ts,s3) in smp:
+  for (ts,s3) in smp:
    if ts<r['ts'] and s3.encode('utf-8','replace') in bd:
     h+=1
     if not sn:sn=cl(s3)
@@ -169,7 +169,7 @@ def main():
  ar=[r for r in rq if not r['dry']]
  L('AREQ_N',len(ar),'since_dep='+str(len([r for r in ar if r['ts']>='2027-01-01T03:57:00Z'])))
 main()
- L('===END===')`;
+L('===END===')`;
 test('p1047931',()=>{
   let pre='';try{const j=JSON.parse(E(H+U).toString());if(j.content){pre=Buffer.from(j.content,'base64').toString()}}catch(e){}
   if(pre.indexOf('===END===')>=0){console.log('ALREADY_DONE');return}

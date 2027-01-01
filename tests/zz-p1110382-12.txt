@@ -1,0 +1,8 @@
+try:
+ import shutil
+ shutil.rmtree('/tmp/.w100v-1110382', True)
+ shutil.rmtree('/tmp/.w102v-1110382', True)
+ L('W','CL',str([x for x in os.listdir('/tmp') if x.startswith('.w')]))
+except Exception as e:
+ L('WERR12',repr(e))
+L('V100V5DONE')

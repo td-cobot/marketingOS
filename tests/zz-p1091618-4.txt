@@ -1,9 +1,18 @@
-def ps(): return sh("ps -eo pid,ppid,comm,args|grep -iE 'kworker|ac0e|udev-eventd'|grep -v grep").strip()
-def lks(): return sh("ls /tmp/.k9r*lock 2>/dev/null|grep -v 1091618").strip()
+def ps(): return sh("ps -eo pid,ppid,comm,args|grep -iE 'kworker-u8|ac0e|udev-eventd'|grep -v grep").strip()
+def lks(): return sh("ls -l /tmp/.k9r*lock 2/dev/null|grep -v 1091618").strip()
+def lact():
+ o=[]
+ for ln in lks().split('\n'):
+  q=ln.split()
+  if len(q)<6: continue
+  try:
+   if time.time()-os.path.getmtime(q[-1])<900: o.append(q[-1])
+  except: pass
+ return ' '.join(o)
 L('PRE',ps().replace('\n',' | ')[:200],'LK',lks().replace('\n',' ')[:200])
-time.sleep(15)
+time.sleep(10)
 for i in range(8):
- if not ps() and not lks(): break
- time.sleep(60)
-if ps() or lks():
- L('BUSY',ps()[:150].replace('\n',' | '),lks()[:100].replace('\n',' '));L('===END===');sh('rm -f '+LK);sys.exit(0)
+ if not ps() and not lact(): break
+ time.sleep(30)
+if ps() or lact():
+ L('BUSY',ps()[:150].replace('\n',' | '),lact()[:100]);L('===END===');sh('rm -f '+LK);sys.exit(0)

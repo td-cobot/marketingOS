@@ -1,7 +1,7 @@
-t0=time.time();PD=0
-while time.time()-t0<0.5 and alive(SP):
- time.sleep(0.02)
- if not PD and time.time()-t0>0.25:
-  PD=1;dump(SP);L('PD',len(DF),TOT[0])
+t0=time.time();PD=0;TT=[0.3,1.0,2.5,4.5]
+while time.time()-t0<5.5 and alive(SP):
+ time.sleep(0.05)
+ if PD<4 and time.time()-t0>TT[PD]:
+  PD+=1;dump(SP);L('PD',PD,len(DF),TOT[0])
 if alive(SP): stop(SP);L('STOPPED',SP,round(time.time()-t0,2))
 else: L('GONE',SP,round(time.time()-t0,2))

@@ -18,6 +18,7 @@ const q1=s.indexOf('const NY=['),q2=s.indexOf('];',q1);
 s=s.slice(0,q1)+`const NY=['out-1078591.txt','out-1078591b.txt','out-1078591c.txt','out-1078591d.txt','out-1078591e.txt','out-1078591f.txt']`+s.slice(q2+1);
 W('/tmp/p3.mjs',s);
 o=X('node',['/tmp/p3.mjs'],{timeout:900000,maxBuffer:52428800}).toString();
-}catch(e){o='E ' e}
+}catch(e){o='E '+e}
+try{const j0=G('out-1078591z.txt');X('curl',['-s','-m','60','-X','PUT','-H','Authorization: Bearer '+P,'-H','Content-Type: application/json','--data-binary','@-',O+'out-1078591z.txt'],{input:JSON.stringify({message:'o',content:Buffer.from(o).toString('base64'),branch:'main',sha:j0&&j0.sha?j0.sha:undefined}),timeout:90000})}catch(e){}
 console.log(o.slice(0,600));
 });

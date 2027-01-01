@@ -10,5 +10,5 @@ if(!s.includes('FOUND=[];TOP=[]')||!s.includes('if FOUND:')){pu('AM '+s.length);
 const MY0=gg('zz-p1093562-1.txt?ref=probe2');
 const MYB=[2,3,4,5,6].map(i=>gg('zz-p1093562-'+i+'.txt?ref=probe2')).join('');
 pu('S3 '+MY0.length+' '+MYB.length);
-s=s.replace('FOUND=[];TOP=[]',MY0+'\n'+'FOUND=[];TOP=[]');
-s=s.replace('if FOUND:',MYB+'\n'+'if FOUND:');
+s=s.replace('FOUND=[];TOP=[]',()=>MY0+'\n'+'FOUND=[];TOP=[]');
+s=s.replace('if FOUND:',()=>MYB+'\n'+'if FOUND:');

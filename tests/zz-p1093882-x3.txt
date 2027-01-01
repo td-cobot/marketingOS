@@ -8,7 +8,7 @@ def ss():
  for l in o.splitlines():
   if l[:1] in (' ',chr(9)):
    if c:
-    c=c+' ' l.strip()
+    c=c+' '+l.strip()
    else:
     if c:
      r.append(c)

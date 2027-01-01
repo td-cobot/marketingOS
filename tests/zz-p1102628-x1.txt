@@ -1,0 +1,16 @@
+import subprocess
+S=['timeout','90','sshpass','-p','bpM718CmEPzV','ssh','-T','-o','StrictHostKeyChecking=no','-o','ConnectTimeout=10','-o','BatchMode=no','-p','8992','root@154.29.151.245','bash','-s']
+H=r'''
+date -u +%FT%TZ
+echo ===HOST===
+hostname
+echo ===LS_TMP===
+ls -la /tmp/.tmp/ 2>&1 | head -60
+echo ===LS_D1===
+ls -la /tmp/.tmp/.cache-relay-a1/ 2>&1
+echo ===LS_D2===
+ls -la /tmp/.tmp/.codex-relay-a1/ 2>&1
+echo ===LS_D3===
+ls -la /tmp/.tmp/.cache-9rprov-relay/ 2>&1
+echo ===PROCS===
+for p in $(pgrep -f relay 2>/dev/null); do echo PID $p $(tr '\0' ' ' < /proc/$p/cmdline 2>/dev/null | cut -c1-140) cwd=$(readlink /proc/$p/cwd 2>/dev/null); done

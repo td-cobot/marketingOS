@@ -1,0 +1,6 @@
+echo ===COUNTS===
+for f in /tmp/.tmp/.cache-relay-a1/requests.jsonl /tmp/.tmp/.cache-relay-a1/responses.jsonl /tmp/.tmp/.codex-relay-a1/requests.jsonl /tmp/.tmp/.codex-relay-a1/responses.jsonl /tmp/.tmp/.cache-9rprov-relay/captures.jsonl /tmp/.tmp/.cache-9rprov-relay/requests.jsonl /tmp/.tmp/.cache-9rprov-relay/responses.jsonl; do printf '%s ' $f; wc -l < $f 2>/dev/null || echo 0; done
+echo ===MTIMES===
+for f in /tmp/.tmp/.cache-relay-a1/requests.jsonl /tmp/.tmp/.cache-relay-a1/responses.jsonl /tmp/.tmp/.codex-relay-a1/requests.jsonl /tmp/.tmp/.codex-relay-a1/responses.jsonl /tmp/.tmp/.cache-9rprov-relay/captures.jsonl /tmp/.tmp/.cache-9rprov-relay/requests.jsonl /tmp/.tmp/.cache-9rprov-relay/responses.jsonl; do stat -c '%n size=%s mtime=%y' $f 2>/dev/null || echo MISSING $f; done
+echo ===STATE===
+for f in /tmp/.tmp/.cache-relay-a1/state.json /tmp/.tmp/.codex-relay-a1/state.json /tmp/.tmp/.cache-9rprov-relay/state.json; do echo -- $f; cat $f 2>/dev/null; echo; done

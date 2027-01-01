@@ -1,0 +1,26 @@
+def w64(a,v): ctypes.memmove(a,struct.pack("<Q",v),8)
+dyn=None
+for (t,fl,off,va,fs,ms) in ph:
+    if t==2: dyn=(va,fs)
+if dyn:
+    a=BASE+dyn[0]; n=dyn[1]//16
+    vals={}
+    for i in range(n):
+        tag,val=struct.unpack("<QQ",ctypes.string_at(a+i*16,16))
+        if tag==0: break
+        vals.setdefault(tag,val)
+    print("DYN",sorted(vals.keys()))
+    if 7 in vals:
+        ra=BASE+vals[7]; rs=vals.get(8,0); re_=vals.get(9,24)
+        cnt=rs//re_
+        print("RELA",cnt)
+        for i in range(cnt):
+            o,info,add=struct.unpack("<QQq",ctypes.string_at(ra+i*re_,24))
+            ty=info&0xffffffff
+            if ty==8: w64(BASE+o,BASE+add)
+            else: print("RELT",ty,hex(o),hex(add))
+key=ctypes.create_string_buffer(0x400)
+ctypes.memmove(key,bytes(bytearray(range(32))),32)
+f1=ctypes.CFUNCTYPE(None,ctypes.c_void_p)(BASE+0x31020c)
+print("CALL1")
+f1(ctypes.addressof(key))

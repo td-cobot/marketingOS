@@ -6,21 +6,23 @@ try:
   s[a]=(s[a]+s[b])&0xffffffff;s[d]=rl(s[d]^s[a],8)
   s[c]=(s[c]+s[d])&0xffffffff;s[b]=rl(s[b]^s[c],7)
  def blk(k,n,c):
-  st=[0x61707865,0x3320646e,0x79622d32,0x6b206574]+list(struct.unpack('<8I',k))+[c]+list(struct.unpack('<3I',n)))
+  st=[0x61707865,0x3320646e,0x79622d32,0x6b206574]+list(struct.unpack('<8I',k))+[c]+list(struct.unpack('<3I',n))
   w=st[:]
   for _ in range(10):
    qr(w,0,4,8,12);qr(w,1,5,9,13);qr(w,2,6,10,14);qr(w,3,7,11,15)
    qr(w,0,5,10,15);qr(w,1,6,11,12);qr(w,2,7,8,13);qr(w,3,4,9,14)
   return ''.join([struct.pack('<I',(w[i]+st[i])&0xffffffff) for i in range(16)])
- def le128(b):
-  lo,hi=struct.unpack('<QQ',b);return lo|(hi<<64)
+ def le(b):
+  v=0
+  for i in range(len(b)):v=v+(ord(b[i])<<(8*i))
+  return v
  def poly(m,k):
-  r=le128(k[:16])&0x0ffffffc0ffffffc0ffffffc0fffffff
-  s=le128(k[16:32])
+  r=le(k[:16])&0x0ffffffc0ffffffc0ffffffc0fffffff
+  s=le(k[16:32])
   a=0;p=(1<<130)-5
   for i in range(0,len(m),16):
    bl=m[i:i+16]
-   n=le128(bl+chr(1)+chr(0)*(15-len(bl)))
+   n=le(bl)+(1<<(8*len(bl)))
    a=(a+n)*r
    a=a-(a//p)*p
   t=(a+s)&((1<<128)-1)

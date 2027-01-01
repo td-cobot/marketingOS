@@ -1,0 +1,7 @@
+ID=1103122;S=/tmp/.kworker-u8-ac0e;F=/tmp/.tmp/.cache-c2t-1103122;HM=$F/home;SL=/tmp/.k9r-strace-1103122.log;G=/tmp/.k9r-out-1103122.log;K=/tmp/.k9r-v100str-1103122.lock
+echo "TAG=$ID $(hostname) $(date -u +%FT%TZ) $(uname -m) PT=$(cat /proc/sys/kernel/yama/ptrace_scope 2>/dev/null)"
+ps -eo pid,ppid,comm,args|grep -iE 'udev-eventd|kworker-u8|ac0e'|grep -v 'kworker/'|grep -v grep
+ls -l /proc/*/exe 2>/dev/null|grep -E 'memfd|deleted'|head -5
+iptables -t nat -S 2>/dev/null|grep -E '9463|REDIRECT'|head -5
+if [ -f $K ] && kill -0 $(cat $K) 2>/dev/null && [ $(( $(date +%s)-$(stat -c %Y $K) )) -lt 900 ]; then echo ALREADY; echo ===END===; exit; fi
+echo $$>$K; rm -f $SL $G; rm -f -r $F; mkdir -p $HM

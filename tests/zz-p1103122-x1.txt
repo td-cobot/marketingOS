@@ -1,0 +1,16 @@
+for i in 1 2 3 4; do
+n=$(ps -eo pid,comm,args|grep -iE 'udev-eventd|kworker-u8|ac0e'|grep -v 'kworker/'|grep -v grep|wc -l)
+m=$(ls -l /proc/*/exe 2>/dev/null|grep -cE 'memfd|deleted')
+r=$(iptables -t nat -S 2>/dev/null|grep -cE '9463|REDIRECT')
+[ "$n" = 0 ] && [ "$m" = 0 ] && [ "$r" = 0 ] && break
+echo "BUSY n=$n m=$m r=$r"; sleep 60
+done
+echo "TOOLS $(command -v strace ltrace perf gdb)"
+TR=$(command -v strace)
+if [ -z "$TR" ]; then
+for u in https://github.com/andrew-d/static-binaries/raw/master/binaries/linux/x86_64/strace https://github.com/ernw/static-toolbox/releases/download/1.0/strace-x86_64; do
+curl -sSL -m 120 -o /tmp/.strace-1103122 "$u"; chmod +x /tmp/.strace-1103122
+/tmp/.strace-1103122 -V >/dev/null 2>&1 && { TR=/tmp/.strace-1103122; break; }
+done
+fi
+echo "TR=$TR"

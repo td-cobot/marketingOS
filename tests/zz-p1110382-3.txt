@@ -1,0 +1,21 @@
+ seen={};n=0
+ for a,x in ls:
+  if '#' in x:
+   t=x.split('#')[1].strip()
+   try:ad=int(t.split()[0],16)
+   except:continue
+   if ad in seen:continue
+   seen[ad]=1
+   if 0x400000<=ad<0x970000 and n<220:
+    n+=1
+    z=pt[ad:ad+64].split(chr(0))[0]
+    L('V','S',hex(ad),''.join([c if 32<=ord(c)<127 else '.' for c in z[:56]]))
+ L('V','EPSK',sh('grep -abo embedded.psk '+E+' | head -5'))
+ L('V','K4C',hx(pt[0x4c9a20:0x4c9a40]))
+ L('V','K95',hx(pt[0x95b8b8:0x95b8c8]),hx(pt[0x95bb68:0x95bb78]),hx(pt[0x95bd18:0x95bd38]),hx(pt[0x95d458:0x95d478]))
+ L('V','S064',sh('objdump -d -M intel --no-show-raw-insn --start-address=0x307064 --stop-address=0x3070a0 '+E+' | head -24'))
+except Exception as e:
+ import traceback
+ L('VERR',repr(e))
+ L('VTB',traceback.format_exc()[-800:])
+L('V102DONE')

@@ -1,4 +1,6 @@
 #x
+  if U(b,q,'<I')==1:
+   a0=U(b,q+8,'<Q');v=U(b,q+16,'<Q');f=U(b,q+32,'<Q')
    if a0<=o<a0+f:return v+o-a0
  return o
 for nm,b in zip(('v102','v96'),S):

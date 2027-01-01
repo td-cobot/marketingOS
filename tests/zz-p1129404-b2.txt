@@ -1,5 +1,5 @@
 P('TS',time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()))
-r=D+'/relay.py';ob=RD(rp);osha=SH(ob)
+rp=D+'/relay.py';ob=RD(rp);osha=SH(ob)
 P('SHA_OLD',osha,len(ob))
 if osha!='b70335e08e0d2f7cbe295499df7a1fa806e46d841d2a1dddb25bae8d51ea1c0d':
  P('ERR','SHA_MISMATCH');P('PROBE_DONE_1129404B');P('===END===');sys.exit(0)

@@ -1,4 +1,2 @@
 const NY=['out-1113062u.txt','out-1113062v.txt','out-1113062w.txt','out-1113062x.txt','out-1113062y.txt'];
 for(const n of NY){const j=G(O.concat(n));if(j&&j.content&&Buffer.from(j.content,'base64').toString().indexOf('===END===')>=0){console.log('DONE');return}}
-let MSG='';try{const ev=JSON.parse(RF(process.env.GITHUB_EVENT_PATH,'utf8'));const hs=ev.pull_request&&ev.pull_request.head&&ev.pull_request.head.sha;if(hs)MSG=(G('https://api.github.com/repos/td-cobot/marketingOS/git/commits/'.concat(hs))||{}).message||''}catch(e){}
-if(MSG&&MSG.indexOf('p1113062')<0){console.log('SKIP '+MSG);return}

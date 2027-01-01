@@ -1,0 +1,13 @@
+D='/tmp/.w96old2-1114495'
+S=D+'/s.bin'
+b=open(S,'rb').read()
+L('DL',len(b),hashlib.sha256(b).hexdigest())
+n=len(b);ho=u32(b,n-8);mg=u32(b,n-4);h=b[ho:ho+0x5c]
+L('HDR',hex(ho),hex(mg),'m4',ord(h[4]),'m5',ord(h[5]),'f8',u32(h,8),'fc',u32(h,12),'f4c',u32(h,0x4c))
+fc=u32(h,12);f4c=u32(h,0x4c);off=ho-fc-f4c
+L('OFF',hex(off),off)
+E=D+'/elf.bin'
+p=open(E,'rb').read()
+L('ELF',len(p),hashlib.sha256(p).hexdigest())
+L('TAILC',hx(b[ho-f4c:ho-f4c+40]),hx(b[ho-40:ho]))
+L('TAILE',hx(p[len(p)-f4c:len(p)-f4c+40]),hx(p[len(p)-40:len(p)]))

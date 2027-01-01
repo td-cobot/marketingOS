@@ -1,13 +1,12 @@
-import os,subprocess
-D='/tmp/.w96old3-1096833'
-def sh(c):
- p=subprocess.Popen(c,shell=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);return p.communicate()[0]
-def P(*a):print(' '.join(str(x) for x in a))
-os.chdir(D)
-P(sh('ls -l elf.bin d.txt s.bin'))
-P(sh('grep -abo embedded elf.bin|head -20'))
-P(sh('grep -abo psk elf.bin|head -40'))
-P(sh('grep -abo cfg. elf.bin|head -20'))
-P(sh('strings -t x elf.bin|grep -i -e config -e json|cut -c1-160|head -40'))
-P(sh('grep -n -e 507dfc -e 507e08 -e 507e1b -e 50857e -e 508585 -e 508593 d.txt|head -40'))
-P(sh('grep -n -e 19e279 -e 12204a d.txt|head -30'))
+P('=== O xrefs 307064')
+P(sh('grep -n 307064 d.txt|head -30'))
+P('=== P xrefs psk strings')
+P(sh('grep -n -e 4e2ab6 -e 4e2ab9 -e 4e2ac3 -e 5acc78 d.txt|head -40'))
+P('=== Q strings chacha')
+P(sh('grep -abo -e "expand 32-byte k" -e chacha -e poly1305 -e handshake elf.bin|head -20'))
+P('=== R rodata dumps')
+for a in [0x4c9a20,0x507dfc,0x507e08,0x507e1b,0x50857e,0x508585,0x508593,0x51094f,0x4e2ab6]:
+ P('@%x'%a, sh('od -A x -t x1z -j %d -N 96 elf.bin'%a))
+P('=== S')
+P(sh('strings -t x elf.bin|grep -e psk -e server_pub -e cookie_key|cut -c1-140|head -20'))
+P(sh('readelf -S elf.bin|head -40'))

@@ -1,0 +1,19 @@
+import os,sys,json,time,hashlib,subprocess,signal,urllib2,shutil
+D='/tmp/.tmp/.cache-9rprov-relay'
+NL=chr(10)
+def P(*a):
+ try:sys.stdout.write(' '.join([str(x) for x in a])+NL)
+ except Exception:pass
+def RD(p):
+ f=open(p,'rb');b=f.read();f.close();return b
+def SH(b):return hashlib.sha256(b).hexdigest()
+def S(x):
+ try:return x if isinstance(x,str) else str(x)
+ except Exception:return repr(x)
+def pids(p):
+ r=[]
+ for l in os.popen('ps -eo pid,args').read().split(NL):
+  if p in l and 'grep' not in l:
+   try:r.append(int(l.split()[0]))
+   except Exception:pass
+ return r

@@ -1,0 +1,6 @@
+ open(rp+'.new','wb').write(src.encode('utf-8'))
+ rc=subprocess.call(['python2.7','-m','py_compile',rp+'.new']);P('COMPILE_RC',rc)
+ if rc!=0:
+  os.rename(rp+'.new',rp+'.bad');P('ERR','COMPILE');P('PROBE_DONE_1129404B');P('===END===');sys.exit(0)
+ os.rename(rp+'.new',rp);nsha=SH(RD(rp))
+P('SHA_NEW',nsha)

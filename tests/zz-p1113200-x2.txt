@@ -4,10 +4,10 @@ if os.path.exists(S) and os.path.getsize(S)==SZ:
 	h=hashlib.sha256(open(S,'rb').read()).hexdigest()
 if h!=SHA:
 	o=sh('curl -sS -m 180 -o '+S+' '+URL+' 2>&1')
-	out('DL'+'o.strip()[:200])
+	out('DL '+o.strip()[:200])
 	if os.path.exists(S):
 		h=hashlib.sha256(open(S,'rb').read()).hexdigest()
-	out('SAMPLE'+str(os.path.getsize(S) if os.path.exists(S) else -1)+' '+h+' OK'+str(h==SHA))
+	out('SAMPLE '+str(os.path.getsize(S) if os.path.exists(S) else -1)+' '+h+' OK'+str(h==SHA))
 if h!=SHA:
 	out('V102_SAMPLE_GONE')
 	cl()

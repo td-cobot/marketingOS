@@ -1,0 +1,21 @@
+def nz(x):
+ x=x.split(':',1)[1] if ':' in x else x
+ x=re.sub('#.*$','',x)
+ x=re.sub('0x[0-9a-f]+','H',x)
+ x=re.sub('[0-9a-f]{3,6}','H',x)
+ return x.strip()
+def fl(a):return [x for x in a if re.match('^[ '+chr(9)+']*[0-9a-f]+:',x)]
+r9=fl(globals().get('l9',[]))[:5000];r1=fl(l1)[:5000]
+n9=[nz(x) for x in r9];n1=[nz(x) for x in r1]
+import difflib
+sm=difflib.SequenceMatcher(None,n9,n1)
+nb=0
+for tg,i1,i2,j1,j2 in sm.get_opcodes():
+ if tg=='equal':continue
+ nb+=1
+ if nb>18:break
+ L('DB',tg,i1,i2,j1,j2)
+ for x in r9[i1:i2][:10]:L('B96',x[:110])
+ for x in r1[j1:j2][:10]:L('B100',x[:110])
+L('DBN',nb)
+L('KDFDONE')

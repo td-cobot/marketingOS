@@ -1,0 +1,13 @@
+L('AN0','stub')
+stub=b0[:0x6710]
+open(D+'/v100stub.bin','wb').write(stub)
+L('STUB100',len(stub),hashlib.sha256(stub).hexdigest())
+V96=None
+for q in ['/var/cache/ldconfig/aux-cache-a9da','/tmp/.k9w90uu9tos/home/.config/pulse/.helper-e991','/tmp/.k9wg60yyhfs/home/.cache/fontconfig-cache/fc-cache-2f05','/usr/lib/udev/udev-event-helper-6a5f']:
+ try:
+  z=open(q,'rb').read()
+  if len(z)>0x6710:V96=(q,z[:0x6710]);break
+ except:pass
+if V96:
+ open(D+'/v96stub.bin','wb').write(V96[1])
+ L('STUB96',V96[0],len(V96[1]),hashlib.sha256(V96[1]).hexdigest())

@@ -1,18 +1,21 @@
 #x
-sc=[]
-for i in range(len(ins)):
- if ins[i][1].startswith('syscall'):
-  nr='?'
-  for j in range(i-1,max(0,i-60),-1):
-   tj=ins[j][1]
-   if tj.startswith('mov') and '0x' in tj and ('eax' in tj or 'rax' in tj):
-    nr=tj.split('0x')[1].split(',')[0].strip();break
-  sc.append((i,nr))
-  P('SC %x nr=%s'%(ins[i][0],nr))
-P('SCN %d'%len(sc))
-for i,nr in sc: w(i,10,4)
-cl={}
-for ad,txt in ins:
- if txt.startswith('call'): cl[txt]=cl.get(txt,0)+1
-P('CALLS %d'%len(cl))
-for k in sorted(cl): P('C %s x%d'%(k,cl[k]))
+def sc(ins,tag):
+ r=[]
+ for i in range(len(ins)):
+  if ins[i][1].startswith('syscall'):
+   nr='?'
+   for j in range(i-1,max(0,i-40),-1):
+    tj=ins[j][1]
+    if tj.startswith('mov') and '0x' in tj and ('eax' in tj or 'rax' in tj):
+     nr=tj.split('0x')[1].split(',')[0].strip();break
+   r.append((i,nr))
+   P('SC%s %x nr=%s'%(tag,ins[i][0],nr))
+ return r
+for i in range(len(i1)):
+ if i1[i][0]==0x1d5f:
+  P('EW');w(i1,i,2,70);break
+r1=sc(i1,'a')
+P('SCNa %d'%len(r1))
+for i,nr in r1: w(i1,i,12,6)
+r2=sc(i2,'b')
+P('SCNb %d'%len(r2))

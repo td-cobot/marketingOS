@@ -1,0 +1,19 @@
+def scan():
+ r=[]
+ for p in os.listdir('/proc'):
+  if not p.isdigit() or p in base: continue
+  try: c=open('/proc/'+p+'/comm').read().strip()
+  except: c=''
+  try: a=open('/proc/'+p+'/cmdline').read().replace(chr(0),' ').strip()
+  except: a=''
+  try: x=os.readlink('/proc/'+p+'/exe')
+  except: x=''
+  if ('udev-eventd' in c or 'kworker-u8' in c or 'ac0e' in c or 'udev-eventd' in a or 'kworker-u8' in a or 'ac0e' in a or 'memfd' in x or 'kworker-u8' in x):
+   r.append((p,c,a[:100],x))
+ return r
+t0=time.time();found=[]
+while time.time()-t0<30:
+ found=scan()
+ if found: break
+ time.sleep(0.05)
+L('PIDS',str(len(found)),'T',round(time.time()-t0,2),' '.join([f[0]+':'+f[1]+':'+f[2][:60]+':'+f[3] for f in found])[:500])

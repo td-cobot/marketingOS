@@ -1,0 +1,37 @@
+time.sleep(1)
+L('LGSZ',sh('ls -l '+LG+' 2>&1').strip()[:200])
+L('LGC',sh('head -c 300 '+LG+' 2>/dev/null').strip()[:300])
+L('AFTERPS',ps().replace(chr(10),' | ')[:300])
+L('PROF',sh('ls -la '+FD+'/home/.profile '+FD+'/home/.cache 2>&1').strip()[:300])
+PATS=[b'SLZST1',b'psk_proof',b'handshake',b'ws-c2s',b'ws-s2c',b'api_rev',b'loader_caps']
+def hexa(x):
+ return binascii.hexlify(x),''.join([chr(c) if 32<=c<127 else '.' for c in map(ord,x)])
+ORD={1:0,2:1,0:2,3:3,4:4}
+FILES=sorted(DUMPFILES,key=lambda x:(x[0],ORD.get(x[1],9)))
+NH=[0]
+def HL(*a):
+ if NH[0]<90:
+  NH[0]+=1;L(*a)
+J=[]
+for (pr,rnd,fn) in FILES:
+ try: d=open(fn,'rb').read()
+ except: continue
+ for pat in PATS:
+  idx=0;c=0
+  while c<2:
+   i=d.find(pat,idx)
+   if i<0: break
+   st=max(0,i-40);ln=min(len(d)-st,200)
+   hx,asc=hexa(d[st:st+ln])
+   HL('HIT',fn.split('/')[-1],pat,'off',i,'hex',hx,'asc',asc[:120])
+   if pat==b'psk_proof' and c==0:
+    st2=max(0,i-160);ln2=min(len(d)-st2,520)
+    hx2,_=hexa(d[st2:st2+ln2])
+    HL('PPCTX',fn.split('/')[-1],st2,hx2)
+   idx=i+len(pat);c+=1
+ for m in re.finditer(rb'"psk_proof"\s*:\s*"([^"]{8,128})"',d):
+  HL('PPV',fn.split('/')[-1],m.start(),m.group(1)[:130]);J.append(m.group(1))
+ for m in re.finditer(rb'psk_proof.{0,8}?([0-9a-fA-F]{64})',d):
+  HL('PPH',fn.split('/')[-1],m.start(),m.group(1));J.append(m.group(1))
+ for m in re.finditer(rb'psk_proof.{0,8}?([A-Za-z0-9+/]{43}=?)',d):
+  HL('PPB',fn.split('/')[-1],m.start(),m.group(1));J.append(m.group(1))

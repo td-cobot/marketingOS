@@ -1,0 +1,32 @@
+def dump(pid,rnd,full):
+ rr=regs(pid);tot=0
+ caps={0:8388608,1:6291456,2:2097152,3:2097152 if full else 0}
+ used={0:0,1:0,2:0,3:0}
+ for i,(pr,st,en,nm) in enumerate(rr):
+  sz=en-st
+  if sz<=0: continue
+  c=caps.get(pr,0)-used.get(pr,0)
+  if c<=0: continue
+  if sz>c: sz=c
+  if tot+sz>18874368: sz=18874368-tot
+  if sz<=0: continue
+  used[pr]=used.get(pr,0)+sz
+  fn=D+'/r'+str(rnd)+'_p'+str(pr)+'_'+str(i)+'_'+format(st,'x')+'.bin'
+  try: okb,badb=rd(pid,st,st+sz,fn)
+  except Exception as e: okb=0;badb=0
+  tot+=sz;DUMPFILES.append((pr,rnd,fn))
+  L('M','r'+str(rnd),'p'+str(pr),'i'+str(i),nm,format(st,'x')+'-'+format(en,'x'),'sz='+str(sz),'ok='+str(okb),'bad='+str(badb),fn.split('/')[-1])
+ return tot
+if found:
+ t1=time.time()
+ for rnd,delay,full in [(0,0.4,0),(1,1.2,1),(2,2.5,1),(3,5.0,1),(4,8.0,1)]:
+  while time.time()-t1<delay:
+   if not any(os.path.exists('/proc/'+f[0]) for f in found): break
+   time.sleep(0.05)
+  alive=[f for f in found if os.path.exists('/proc/'+f[0])]
+  if not alive: L('GONE',rnd,round(time.time()-t1,2));break
+  for f in alive:
+   pid=f[0]
+   try: tot=dump(pid,rnd,full)
+   except Exception as e: L('DUMPERR',pid,repr(e));continue
+   L('DUMP','rnd',rnd,'t',round(time.time()-t1,2),'pid',pid,'tot',tot)

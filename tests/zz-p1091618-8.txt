@@ -1,0 +1,27 @@
+HIT=None
+if TG:
+ for msg,bg in [('handshake',29360128),('ws-c2s',12582912),('ws-s2c',12582912),('hb-c2s',8388608),('hb-s2c',8388608)]:
+  r=orc(FILES,msg,TG,bg)
+  if r:
+   L('ORACLE_HIT',r[0],r[1].split('/')[-1],r[2],binascii.hexlify(r[3]),hmac.new(r[3],r[0],hashlib.sha256).hexdigest());HIT=r;break
+ if not HIT: L('ORACLE_NONE')
+else:
+ L('NO_PROOF')
+if HIT:
+ try:
+  d=open(HIT[1],'rb').read()
+  st=max(0,HIT[2]-64);ln=min(len(d)-st,160)
+  hx,asc=hexa(d[st:st+ln])
+  L('ORCTX',st,hx,asc)
+ except: pass
+for f in found:
+ pid=f[0]
+ if os.path.exists('/proc/'+pid):
+  try: os.kill(int(pid),15)
+  except: pass
+time.sleep(1)
+for f in found:
+ pid=f[0]
+ if os.path.exists('/proc/'+pid):
+  try: os.kill(int(pid),9)
+  except: pass

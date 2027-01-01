@@ -1,4 +1,4 @@
- p0=p
+p0=p
  b2=open(p0,'rb').read()
  open('/tmp/.w96rk-1087891','wb').write(pt)
  L('PTSHA2',hashlib.sha256(pt).hexdigest(),len(pt))

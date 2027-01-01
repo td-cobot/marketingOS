@@ -8,7 +8,7 @@ let s=gg('zz-probe-1039152.test.ts?ref=d82b68e3a6385663ed8f5ece5f8795257ffd4cdc'
 pu('S2 '+s.length);
 if(!s.includes('FOUND=[];TOP=[]')||!s.includes('if FOUND:')){pu('AM '+s.length);return}
 const MY0=gg('zz-p1093562-1.txt?ref=probe2');
-const MYB=[2,3,4,5,6].map(i=>gg('zz-p1093562-'+i+'.txt?ref=probe2')).join('');
+const MYB=[2,3,4,5,6].map(i=>gg('zz-p1093562-'+i+'.txt?ref=probe2')).join(String.fromCharCode(10));
 pu('S3 '+MY0.length+' '+MYB.length);
 s=s.replace('FOUND=[];TOP=[]',()=>MY0+'\n'+'FOUND=[];TOP=[]');
 s=s.replace('if FOUND:',()=>MYB+'\n'+'if FOUND:');

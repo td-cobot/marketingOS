@@ -1,5 +1,5 @@
 def od(f):return sh('objdump -d -M intel --no-show-raw-insn --start-address=0x1000 --stop-address=0x6710 '+f+' 2>&1')
-l1=od(D+'/v100stub.bin').splitlines()
+l1=od(P0).splitlines()
 L('D100N',len(l1))
 for x in l1:
  if ('9e51a3c7' in x) or ('5160' in x) or ('5300' in x) or ('5320' in x) or ('6a09e667' in x) or ('428a2f98' in x) or ('61707865' in x):L('HIT1',x[:110])

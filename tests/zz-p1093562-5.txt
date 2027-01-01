@@ -1,5 +1,5 @@
 if V96:
- l9=od(D+'/v96stub.bin').splitlines()
+ l9=od(V96[0]).splitlines()
  L('D96N',len(l9))
  for x in l9:
   a=ad(x)

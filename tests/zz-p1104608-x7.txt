@@ -1,0 +1,25 @@
+addrs=[]
+for nm in ['/proc/self/environ','/proc/1/environ']:
+    a=e.find(nm.encode())
+    if a>0: addrs.append((nm,a))
+if addrs:
+    pats=[('%x'%a) for nm,a in addrs]
+    p=subprocess.Popen(['objdump','-d',T+'/elf.bin'],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+    hits={};ctx={};prev=[]
+    for ln in p.stdout:
+        if not isinstance(ln,str): ln=ln.decode('utf-8','replace')
+        for i,pat in enumerate(pats):
+            if ('# '+pat) in ln or ('#'+pat) in ln:
+                hits.setdefault(i,[]).append(ln.strip()[:150])
+                if i not in ctx: ctx[i]=[x.rstrip()[:150] for x in prev[-5:]]
+        prev.append(ln)
+        if len(prev)>7: prev.pop(0)
+    p.wait()
+    for i,(nm,a) in enumerate(addrs):
+        r=hits.get(i,[])
+        print('XREF %s addr=%x n=%d'%(nm,a,len(r)))
+        for x in ctx.get(i,[]): print('  C '+x)
+        for x in r[:10]: print('  X '+x)
+else:
+    print('NOENVSTR')
+print('PRE ps=[%s]'%(';'.join(pslist())))

@@ -1,3 +1,4 @@
+#3
  seen={};n=0
  for a,x in ls:
   if '#' in x:

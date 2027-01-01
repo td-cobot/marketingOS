@@ -1,9 +1,3 @@
  open('/tmp/.w96p-1077702','wb').write(pt)
- for a,b_,t in [('0x142d00','0x143420','F1'),('0x145400','0x145600','F2'),('0x3479c0','0x347b80','F3')]:
-  z=sh('objdump -d -M intel --no-show-raw-insn --start-address='+a+' --stop-address='+b_+' /tmp/.w96p-1077702 2>/dev/null')
-  for x in z.splitlines():L(t,x[:118])
- for k in ['RUNTIME','DEFAULT']:
-  o3=pt.find(k);c=0
-  while o3>=0 and c<6:
-   L('SX',k,hex(o3),hx(pt[max(0,o3-48):o3+64]));o3=pt.find(k,o3+1);c+=1
- L('PH',hx(pt[0x510700:0x510900]))
+ for a,n in [('0x5adb6f',64),('0x5106c0',96),('0x923a20',96),('0x4c3140',256),('0x508080',96),('0x5089b0',64),('0x990f0',64),('0x4d2830',64),('0x9219f0',64),('0x4c9a00',64),('0x968180',48),('0x923af0',32)]:
+  o4=int(a,16);L('ST',a,hx(pt[o4:o4+n]))

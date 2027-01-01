@@ -1,4 +1,4 @@
-if 2 in (m4,m5):
+ if 2 in (m4,m5):
   L('HN',p,hx(nonce),hx(tag),hx(salt),hx(k0))
   off=ho-fc-f4c
   L('OFF',p,'%x'%off,off)

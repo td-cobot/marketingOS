@@ -1,3 +1,9 @@
+import os,subprocess
+D='/tmp/.w96old3-1096833'
+def sh(c):
+ p=subprocess.Popen(c,shell=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);return p.communicate()[0]
+def P(*a):print(' '.join(str(x) for x in a))
+os.chdir(D)
 P('=== O xrefs 307064')
 P(sh('grep -n 307064 d.txt|head -30'))
 P('=== P xrefs psk strings')

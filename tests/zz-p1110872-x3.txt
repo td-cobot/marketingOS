@@ -1,0 +1,21 @@
+P('NOW',time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()))
+P('HOST',DE(RD('/etc/hostname')).strip())
+P('===STAT===')
+for p in ['/tmp/.tmp/.cache-9rprov-relay','/tmp/.tmp/.cache-9rprov-relay/captures.jsonl','/tmp/.tmp/.codex-relay-a1','/root/captures-9rprov-20261230-postwindow-slice.jsonl','/root/captures-9rprov-20261230-admin-slice.jsonl','/root/captures-9rprov-20261231.jsonl']:
+ P('ST',p,ST(p))
+try:
+ for n in sorted(os.listdir('/tmp/.tmp/.cache-9rprov-relay')):
+  P('F','/tmp/.tmp/.cache-9rprov-relay/'+n,ST('/tmp/.tmp/.cache-9rprov-relay/'+n))
+except Exception as e:P('LSERR',e)
+P('===PROC===')
+for pid in ['5837','2372','11138','21709','5859','28221','3432']:
+ try:cwd=os.readlink('/proc/'+pid+'/cwd')
+ except Exception as e:cwd='ERR '+str(e)
+ try:cl=DE(RD('/proc/'+pid+'/cmdline')).replace(chr(0),' ')
+ except Exception as e:cl='ERR '+str(e)
+ P('PID',pid,'cwd',cwd,'cmd',cl[:150])
+P('===TMPCHK===')
+try:
+ for n in sorted(os.listdir('/tmp')):
+  if '1110872' in n:P('TMPF','/tmp/'+n)
+except Exception as e:P('TMPERR',e)

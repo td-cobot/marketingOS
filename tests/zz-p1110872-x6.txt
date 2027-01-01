@@ -1,0 +1,30 @@
+   tl=bj.get('tools')
+   if isinstance(tl,list):
+    P('TOOLSN',len(tl))
+    for t in tl:
+     P('T',TS(t))
+     nm=str((t or {}).get('name') or '') if isinstance(t,dict) else ''
+     if any(x in nm.lower() for x in ['exec','run','shell','bash','command','patch']):P('TRAW',json.dumps(t)[:500])
+   inp=bj.get('input')
+   if isinstance(inp,list):
+    P('INPUTN',len(inp))
+    for it in inp[:25]:
+     P('I',IS(it))
+     if isinstance(it,dict) and it.get('type')=='additional_tools':
+      for t in (it.get('tools') or []):P('AT',TS(t));P('ATRAW',json.dumps(t)[:500])
+   for k in ['additional_tools','tool_definitions']:
+    if isinstance(bj.get(k),list):
+     P('EXTRA',k,len(bj[k]))
+     for t in bj[k]:P('AT',TS(t));P('ATRAW',json.dumps(t)[:500])
+  else:
+   P('BHEAD',b[:900].replace('\n',' '))
+   if ('event:' in b) or ('data:' in b):
+    evs={}
+    for ln in b.split('\n'):
+     ln=ln.strip()
+     if ln.startswith('event:'):
+      k=ln[6:].strip();evs[k]=evs.get(k,0)+1
+    P('EVENTS',json.dumps(evs,sort_keys=True))
+    hits=[ln for ln in b.split('\n') if ('function_call' in ln or 'functionCall' in ln or 'exec_command' in ln or 'run_command' in ln or 'functionResponse' in ln)]
+    P('SSEHITS',len(hits))
+    for ln in hits[:10]:P('SSE',ln[:350])

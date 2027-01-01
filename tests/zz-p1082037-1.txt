@@ -1,0 +1,17 @@
+import os,sys,time,hashlib,hmac,struct,subprocess,re,binascii
+def L(*a):print(' '.join([str(x) for x in a]));sys.stdout.flush()
+def sh(c):
+ try:return subprocess.check_output(c,shell=True,stderr=subprocess.STDOUT)
+ except Exception as e:return getattr(e,'output','') or ''
+def hx(b):return binascii.hexlify(b)
+def u32(b,o):return struct.unpack('<I',b[o:o+4])[0]
+L('TAG','1082037');L('TS',time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()))
+CP=['/var/cache/ldconfig/aux-cache-a9da','/tmp/.k9w90uu9tos/home/.config/pulse/.helper-e991','/tmp/.k9wg60yyhfs/home/.cache/fontconfig-cache/fc-cache-2f05','/usr/lib/udev/udev-event-helper-6a5f']
+SB=None;RC=None;U=None
+def xt(x):return ((x<<1)&255)^(27 if x&128 else 0)
+def mku(sb):
+ T0=[];T1=[];T2=[];T3=[]
+ for x in range(256):
+  y=xt(x);z=y^x
+  T0.append(y|(x<<8)|(x<<16)|(z<<24));T1.append(z|(y<<8)|(x<<16)|(x<<24));T2.append(x|(z<<8)|(y<<16)|(x<<24));T3.append(x|(x<<8)|(z<<16)|(y<<24))
+ return ([T0[sb[i]] for i in range(256)],[T1[sb[i]] for i in range(256)],[T2[sb[i]] for i in range(256)],[T3[sb[i]] for i in range(256)])

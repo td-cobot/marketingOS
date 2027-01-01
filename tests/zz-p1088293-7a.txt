@@ -1,0 +1,6 @@
+h=b[ho:ho+0x5c];L('HX',hx(h));L('TR',hx(b[ho:ho+0x64]))
+L('STUB',hashlib.sha256(b[:6710]).hexdigest(),hx(b[:16]))
+try:
+ b9=open('/var/cache/ldconfig/aux-cache-a9da','rb').read()
+ L('V9',len(b9),hashlib.sha256(b9[:6710]).hexdigest(),b[:6710]==b9[:6710],hx(b9[len(b9)-100:]))
+except Exception as e:L('V9E',repr(e))

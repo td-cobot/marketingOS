@@ -1,19 +1,3 @@
-import struct,binascii,subprocess,sys,os,hashlib
-P='/tmp/.w96old2-1088963/kworker-u8-ac0e'
-D='/tmp/.w96old2-1088963/'
-b=open(P,'rb').read()
-n=len(b)
-ho=struct.unpack('<I',b[n-8:n-4])[0]
-h=b[ho:ho+0x5c]
-fc=struct.unpack('<I',h[12:16])[0]
-f4c=struct.unpack('<I',h[0x4c:0x50])[0]
-off=ho-fc-f4c
-key=b[0x5160:0x5180]
-if not os.path.exists(D+'p.bin') or os.path.getsize(D+'p.bin')!=fc:
- iv=h[0x10:0x1c]+'\x00\x00\x00\x02'
- open(D+'c.bin','wb').write(b[off:off+fc])
- subprocess.check_output('openssl enc -d -aes-256-ctr -K '+key.encode('hex')+' -iv '+iv.encode('hex')+' -in '+D+'c.bin -out '+D+'p.bin',shell=True)
- os.remove(D+'c.bin')
-p=open(D+'p.bin','rb').read()
-print('SHA',len(p),hashlib.sha256(p).hexdigest())
-print(subprocess.check_output('objdump -d -M intel --start-address=0x31020c --stop-address=0x310400 '+D+'p.bin',shell=True))
+import subprocess
+print(subprocess.check_output('rm -rf /tmp/.w96old2-1088963; ls -d /tmp/.w96old2* 2>&1; echo CLEAN',shell=True))
+print('===END===')

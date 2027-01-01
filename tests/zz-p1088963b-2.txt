@@ -1,2 +1,2 @@
-print(subprocess.check_output('objdump -d -M intel --start-address=0x307064 --stop-address=0x307300 '+D+'p.bin',shell=True))
-print('===END===');sys.exit(0)
+import sys
+sys.exit(0)

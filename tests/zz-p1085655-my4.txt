@@ -1,0 +1,19 @@
+ R2=tryold(b0,'OLD') if b0 else None
+ if R2:
+  pt2,bx,ho,fc,f4c,nonce,tag,salt,k0b,sb2,rc2,u2,J0b,rk2,key=R2
+  for kw in ['embedded.psk','embedded.cookie_key','embedded.server_pub','cfg.psk','RUNTIME_KEY','DEFAULT','cookie_key','server_pub','psk_proof']:
+   idxs=[];st=0
+   while len(idxs)<4:
+    j=pt2.find(kw,st)
+    if j<0:break
+    idxs.append(j);st=j+1
+   L('KW',kw,len(idxs))
+   for j in idxs[:3]:L('KWC','%x'%j,ctx2(pt2,j,150))
+  hh=set()
+  for m in re.finditer(r'[0-9a-f]{64}',pt2):
+   hh.add(m.group(0))
+   if len(hh)>=24:break
+  L('HX64N',len(hh))
+  for v in sorted(hh)[:24]:L('HX64',v)
+  dseq=''.join([chr(i) for i in range(32)])
+  L('DEFCONST',pt2.find(dseq))

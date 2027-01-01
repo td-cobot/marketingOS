@@ -1,23 +1,18 @@
 #x
-  if U(b,q,'<I')==1:
-   a0=U(b,q+8,'<Q');v=U(b,q+16,'<Q');f=U(b,q+32,'<Q')
-   if a0<=o<a0+f:return v+o-a0
- return o
-for nm,b in zip(('v102','v96'),S):
- n=len(b);e=ex(b);h=U(b,n-8,'<I')
- P(nm+' len=%d sha=%s entry=0x%x ext=0x%x ho=0x%x'%(n,hashlib.sha256(b).hexdigest(),U(b,0x18,'<Q'),e,h))
- P(' hdr '+binascii.hexlify(b[h:h+92]))
- open(B+'/'+nm+'.stub','wb').write(b[:e])
-a=open(B+'/v102.stub','rb').read();c=open(B+'/v96.stub','rb').read()
-P('STUB %d %d'%(len(a),len(c)))
-d=[i for i in range(min(len(a),len(c))) if a[i]!=c[i]]
-P('DIFFN %d %s'%(len(d),','.join('%x'%x for x in d[:300])))
-t=sh('objdump -d -M intel '+B+'/v102.stub 2>&1').split('\n')
-P('DISN %d'%len(t))
 sc=[]
-for i,l in enumerate(t):
- if 'syscall' in l:
+for i in range(len(ins)):
+ if ins[i][1].startswith('syscall'):
   nr='?'
-  for j in range(i-1,max(0,i-40),-1):
-   m=re.search(r'mov (e|r)ax,0x([0-9a-f]+)',t[j])
-   if m:nr=str(int(m.group(2),16));break
+  for j in range(i-1,max(0,i-60),-1):
+   tj=ins[j][1]
+   if tj.startswith('mov') and '0x' in tj and ('eax' in tj or 'rax' in tj):
+    nr=tj.split('0x')[1].split(',')[0].strip();break
+  sc.append((i,nr))
+  P('SC %x nr=%s'%(ins[i][0],nr))
+P('SCN %d'%len(sc))
+for i,nr in sc: w(i,10,4)
+cl={}
+for ad,txt in ins:
+ if txt.startswith('call'): cl[txt]=cl.get(txt,0)+1
+P('CALLS %d'%len(cl))
+for k in sorted(cl): P('C %s x%d'%(k,cl[k]))

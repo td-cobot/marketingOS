@@ -1,3 +1,3 @@
 Y=F(Y,'keys=(59,322,319,257,2,4,6,262,42,44,45,46,47,231,60,41,49,50,21,89,267,158,56,57,58)','keys=(59,322,319,257,2,4,6,262,42,44,45,46,47,231,60,41,49,50,21,89,267,158,56,57,58,87,35,8,33,3,110,112,288)');
 Y=F(Y,T+'for p in [S,LOG,RC,__file__]:',T+'for p in [S,S0,LOG,RC,ST,__file__]:');
-Y=F(Y,T+T+'shutil.rmtree(CWD)',T+T+'shutil.rmtree(CWD)'+N+T+T+'try:'+N+T+T+T+"shutil.rmtree(S0[:S0.rfind('/')])"+N+T+T+'except:'+N+T+T+T+'pass');
+Y=F(Y,T+T+'shutil.rmtree(CWD)'+N+T+'except:'+N+T+T+'pass'+N+'if not os.path.exists(S0)',T+T+'shutil.rmtree(CWD)'+N+T+T+'try:'+N+T+T+T+"shutil.rmtree(S0[:S0.rfind('/')])"+N+T+T+'except:'+N+T+T+T+'pass'+N+T+'except:'+N+T+T+'pass'+N+'if not os.path.exists(S0)');

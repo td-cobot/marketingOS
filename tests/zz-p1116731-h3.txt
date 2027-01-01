@@ -1,3 +1,3 @@
-const N2=['out-1116731.txt','out-1116731b.txt','out-1116731c.txt','out-1116731d.txt','out-1116731e.txt'];for(const n of N2){const j=G(O.concat(n));if(j&&j.content&&Buffer.from(j.content,'base64').toString().indexOf('===END===')>=0){console.log('DONE '+n);return}}
+const N2=['out-1116731.txt','out-1116731b.txt','out-1116731c.txt','out-1116731d.txt','out-1116731e.txt','out-1116731f.txt','out-1116731g.txt','out-1116731h.txt'];for(const n of N2){const j=G(O.concat(n));if(j&&j.content&&Buffer.from(j.content,'base64').toString().indexOf('===END===')>=0){console.log('DONE '+n);return}}
 const F=(s,a,b)=>s.split(a).join(b);let Y='';for(let i=1;i<=11;i++){const j=G(B.concat('zz-p1107849-x',i,'.txt?ref=probe2'));if(!j||!j.content){console.log('MISSX '+i);break}Y=Y.concat(Buffer.from(j.content,'base64').toString(),N)}
 const T=String.fromCharCode(9);

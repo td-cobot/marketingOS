@@ -2,9 +2,9 @@ def pfind(d):
     i=d.find(b'psk_proof')
     while i>=0:
         seg=d[i:i+400]
-        m=re.search(rb'psk_proof[^0-9a-fA-F]{1,8}([0-9a-fA-F]{64})',seg)
+        m=re.search(b'psk_proof[^0-9a-fA-F]{1,8}([0-9a-fA-F]{64})',seg)
         if m: return m.group(1).decode(),'hex'
-        m=re.search(rb'psk_proof[^A-Za-z0-9+/]{1,8}([A-Za-z0-9+/]{43}=)',seg)
+        m=re.search(b'psk_proof[^A-Za-z0-9+/]{1,8}([A-Za-z0-9+/]{43}=)',seg)
         if m: return m.group(1).decode(),'b64'
         i=d.find(b'psk_proof',i+1)
     return None,''

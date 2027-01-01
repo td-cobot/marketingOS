@@ -6,15 +6,15 @@
   L('ST',p,n2,int(os.stat(p).st_mtime),hashlib.sha256(b2).hexdigest(),hx(h2[0x1c:0x2c]))
  L('CDN','7c3c96448563cf966489ade02495816aeb901fc309ca7ca551452d83c0d5e003')
  def st(a,n):
-  L('RG',hex(a),''.join([c if 32<=ord(c)<127 else '.' for c in pt[a:a n]]))
+  L('RG',hex(a),''.join([c if 32<=ord(c)<127 else '.' for c in pt[a:a+n]]))
  for a,n in [(0x507d80,0x120),(0x508520,0x120),(0x506e00,0x90),(0x4c5cc0,0x90),(0x4e2980,0x90),(0x5acc00,0x90),(0x510740,0x120)]:st(a,n)
  sh('objdump -d -M intel --no-show-raw-insn /tmp/.w96p-1072201 > /tmp/.d1072201 2>/dev/null')
  dl=open('/tmp/.d1072201').read().splitlines()
  for a0 in [0x14b25f,0x14b217,0xd8df2,0x13c2ac,0x13c4ab,0xbe4db,0x104e42]:
   h=format(a0,'x');L('CTX',h)
   for i,ln in enumerate(dl):
-   if ln.strip().startswith(h ':'):
-    for x in dl[max(0,i-14):i 10]:L('C',x[:150])
+   if ln.strip().startswith(h+':'):
+    for x in dl[max(0,i-14):i+10]:L('C',x[:150])
     break
  n=len(b);ho2=u32(b,n-8);tl=b[ho2-1057:ho2]
  L('TAIL',len(tl),hx(tl[:32]),hx(tl[-32:]))

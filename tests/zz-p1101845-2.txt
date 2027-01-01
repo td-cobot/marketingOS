@@ -17,7 +17,7 @@
    L('W2','XRL',k,lines[idx].strip()[:100])
    for j in range(max(0,idx-5),min(len(lines),idx+3)):
     L('W2','C',k,lines[j].strip()[:100])
- L('W2DONE')
+ L('W3DONE')
 except Exception as e:
  import traceback
  L('W2ERR',repr(e));L('W2TB',traceback.format_exc()[-500:])

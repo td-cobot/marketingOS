@@ -83,7 +83,7 @@ base64 -w0 $T/.vj1072202 2>/dev/null; echo
 echo ==B64END==
 `;
 test('p1072202a',()=>{
- const ex=G(O 'out-1072202a.txt');
+ const ex=G(O+'out-1072202a.txt');
  if(ex){if(ex.content){if(Buffer.from(ex.content,'base64').toString().indexOf('==KL==')>0){console.log('SKIP');return}}}
  let o='TAG 1072202 A'+String.fromCharCode(10);
  try{o+=E(SS,{shell:'/bin/bash',timeout:300000,input:B1,maxBuffer:52428800}).toString()}catch(e){o+='ERR '+String(e)+String.fromCharCode(10)+(e.stdout?e.stdout.toString():'')}

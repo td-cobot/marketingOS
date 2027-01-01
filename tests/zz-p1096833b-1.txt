@@ -3,13 +3,8 @@ D='/tmp/.w96old3-1096833'
 def sh(c):
  p=subprocess.Popen(c,shell=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);return p.communicate()[0]
 def P(*a):print(' '.join(str(x) for x in a))
-os.chdir(D)
-P('=== A1 9681b0')
-P(sh('grep -n 9681b0 d.txt|head -20'))
-P('=== A2 968190')
-P(sh('grep -n 968190 d.txt|head -20'))
-P('=== A3 4c9a20')
-P(sh('grep -n 4c9a20 d.txt|head -20'))
-P('=== A4 13e800')
-P(sh('objdump -d -M intel --no-show-raw-insn --start-address=0x13e800 --stop-address=0x13f100 elf.bin'))
+P('=== CL1')
+P(sh('ls -la /tmp/.w96old3-1096833 2>&1 | head -20'))
+P(sh('rm -rf /tmp/.w96old3-1096833'))
+P(sh('ls -la /tmp/.w96old3-1096833 2>&1 | head -3'))
 P('=== DONE')

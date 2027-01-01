@@ -1,3 +1,0 @@
-P('=== A5 13f100')
-P(sh('objdump -d -M intel --no-show-raw-insn --start-address=0x13f100 --stop-address=0x13f900 elf.bin'))
-P('=== DONE')

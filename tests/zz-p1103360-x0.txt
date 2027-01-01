@@ -1,0 +1,9 @@
+export HISTFILE=/dev/null
+E=/tmp/.ngx2r-1103360
+rm -f $E/*;mkdir -p $E
+UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+GP='^(subject|issuer|ALPN|No ALPN|Protocol|Cipher|Verify|New,|depth|error|connect)'
+echo "TAG 1103360 $(date -u +%FT%TZ) $(hostname) $(openssl version 2>&1)"
+echo "CURLV $(curl -V 2>&1 | head -1)"
+H2F=''
+curl -V 2>/dev/null | grep -q HTTP2 && H2F='--http2'

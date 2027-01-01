@@ -16,6 +16,6 @@ const q1=s.indexOf('const NY=['),q2=s.indexOf('];',q1);
 s=s.slice(0,q1)+'const NY='+JSON.stringify(NY)+s.slice(q2+1);
 W('/tmp/p3.mjs',s);
 o=X('node',['/tmp/p3.mjs'],{timeout:900000,maxBuffer:52428800}).toString();
-}catch(e){o='E ' e}
+}catch(e){o='E '+e}
 console.log(o.slice(0,600));
 });

@@ -1,0 +1,22 @@
+try:
+	_=pt
+except:
+	print('NOPT');print('===END2296===');sys.exit()
+PT='/tmp/.w96s2-1092296'
+open(PT,'wb').write(pt)
+sh('objdump -d -M intel --no-show-raw-insn '+PT+' > /tmp/.d1092296 2>/dev/null')
+L('DL',sh('wc -l /tmp/.d1092296 2>&1').strip()[:60])
+ins=[];calls={}
+for ln in open('/tmp/.d1092296'):
+	s=ln.strip();q=s.split(':',1)
+	if len(q)<2:continue
+	try:ad=int(q[0],16)
+	except:continue
+	t=q[1].strip()
+	ins.append((ad,t))
+	if 'call ' in t:
+		z=t.split('call ')[1].split()[0]
+		try:
+			tg=int(z,16);calls.setdefault(tg,[]).append(ad)
+		except:pass
+CA=sorted(calls.keys())

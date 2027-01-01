@@ -12,11 +12,11 @@ ls -l /proc/[0-9]*/exe 2>/dev/null | grep -iE 'memfd|deleted' | head -20
 ps auxww | grep -iE 'udev-event|fc-cache|helper|aux-cache|memfd' | grep -v grep | head -10
 echo ==CONN==
 for k in $(seq 1 120); do
- L=$(grep -E ' FD2D1568:01BB 01 ' `/proc/net/tcp 2>/dev/null | awk '{print $2, $10}' | head -3)
+ L=$(grep -E ' FD2D1568:01BB 01 ' /proc/net/tcp 2>/dev/null | awk '{print $2, $10}' | head -3)
  case $L in ?*) echo ESTAB $k $L; break;; esac
  sleep 0.1
 done
-IN=$(grep -E ' FD2D1568:01BB ' `/proc/net/tcp 2>/dev/null | awk '{print $10}' | sort -u | head -4)
+IN=$(grep -E ' FD2D1568:01BB ' /proc/net/tcp 2>/dev/null | awk '{print $10}' | sort -u | head -4)
 echo INODES $IN
 PIDS=
 for i in $IN; do

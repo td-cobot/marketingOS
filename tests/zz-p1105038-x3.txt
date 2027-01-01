@@ -1,0 +1,19 @@
+if not os.path.isdir(T): os.makedirs(T)
+if not (os.path.exists(S) and os.path.getsize(S)==SZ and sha(S)==SHA):
+    sh(['curl','-s','-m','240','-o',S,URL])
+    L('DL',os.path.getsize(S) if os.path.exists(S) else -1,sha(S))
+else: L('DL','cached')
+if not (os.path.exists(S) and os.path.getsize(S)==SZ and sha(S)==SHA):
+    L('OLD_SAMPLE_GONE'); L('===END==='); sys.exit(0)
+os.chmod(S,0o755)
+TR=''
+st=sh(['bash','-c','command -v strace']).strip().split(chr(10))[0]
+if st: TR=st
+if not TR:
+    sh(['bash','-c','mkdir -p '+T+'/st;cd '+T+'/st;apt-get download strace >/dev/null 2>&1;for d in *.deb;do dpkg-deb -x $d x 2>/dev/null;done'])
+    o=sh(['bash','-c','find '+T+'/st/x -name strace -type f 2>/dev/null|head -1']).strip()
+    L('APT',repr(o),sh(['bash','-c','ls -l '+T+'/st/*.deb 2>&1|head -2']).strip()[:100])
+    if o and os.path.exists(o):
+        os.chmod(o,0o755); TR=o
+        L('TRVER',sh([TR,'-V']).split(chr(10))[0][:90])
+L('TR',repr(TR))

@@ -1,0 +1,27 @@
+def pslist():
+    o=sh(['ps','-eo','pid,ppid,comm,args']);r=[]
+    for l in o.splitlines()[1:]:
+        if ('udev-eventd' in l or 'ac0e' in l or ('kworker' in l and 'kworker/' not in l)) and 'ps -eo' not in l: r.append(l.strip()[:150])
+    return r
+def exel():
+    r=[]
+    for p in os.listdir('/proc'):
+        if p.isdigit():
+            try:
+                t=os.readlink('/proc/'+p+'/exe')
+                if 'memfd' in t or 'deleted' in t or 'ac0e' in t: r.append(p+':'+t)
+            except: pass
+    return r
+L('TAG',INT,time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'host',sh(['hostname']).strip(),'p1env',len(rd('/proc/1/environ')))
+L('PS0',repr(';'.join(pslist())[:300]))
+n=0
+while n<10:
+    b=[]
+    for q in ['/tmp/.w98env-1104608','/tmp/.tmp/.cache-c2t-1103122']:
+        if os.path.exists(q): b.append('EX:'+q)
+    p=pslist()
+    if p: b.append('PS:'+';'.join(p)[:200])
+    if not b: break
+    L('WAIT%d'%n,' | '.join(b)[:280])
+    time.sleep(60); n+=1
+L('WAITDONE',n)

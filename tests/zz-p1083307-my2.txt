@@ -1,4 +1,4 @@
- def D(t,a,b):
+def D(t,a,b):
   for ln in sh('objdump -d -M intel --no-show-raw-insn --start-address=%s --stop-address=%s /tmp/.w96rk-1083307 2>&1'%(a,b)).splitlines():
    if not re.match('^[ '+chr(9)+']*[0-9a-f]+:',ln):continue
    ln=ln.strip()

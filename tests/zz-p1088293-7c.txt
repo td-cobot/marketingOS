@@ -1,13 +1,21 @@
-A=[('salt',salt),('k0',k0),('non',nonce+chr(0)*20),('tag',tag+chr(0)*16),('f4c0',b[off+fc:off+fc+32]),('ho32',b[ho-32:ho]),('h16',h[:16]+chr(0)*16),('h50',h[0x50:0x5c]+chr(0)*20),('zero',chr(0)*32)]
+def tk2(k,c):
+ r=ksch(k,SB,RC);z=eb(r,c,SB,U[0],U[1],U[2],U[3])
+ return ''.join([chr(ord(ct[i])^ord(z[i])) for i in range(16)])
+V9S=b9[0x2c:0x4c] if b9 else chr(0)*32
+V9K=b9[0x5160:0x5180] if b9 else chr(0)*32
+A=[('salt',salt),('k0',k0),('non',nonce+chr(0)*20),('tag',tag+chr(0)*16),('f4c0',b[off+fc:off+fc+32]),('ho32',b[ho-32:ho]),('h16',h[:16]+chr(0)*16),('h50',h[0x50:0x5c]+chr(0)*20),('zero',chr(0)*32),('stub0',b[:32]),('v9s',V9S),('v9k',V9K)]
 M=[('path',p),('run','/tmp/.kworker-u8-ac0e'),('base',os.path.basename(p)),('procexe','/proc/self/exe')]
+C=[inc(J0),J0]
 for an,a in A:
  for mn,m in M:
   for vn,t1 in [('ab',hmac.new(a,k0,hashlib.sha256).digest()),('ba',hmac.new(k0,a,hashlib.sha256).digest())]:
    for qn,msg in [('1',m[:510]+chr(1)),('0',m[:510])]:
-    k=hmac.new(t1,msg,hashlib.sha256).digest();o=tk(k)
-    if o[:4]==chr(127)+'ELF':L('HIT',an,mn,vn,qn,hx(k));full(k,an+mn+vn+qn)
-  k=hmac.new(a,m[:510]+chr(1),hashlib.sha256).digest();o=tk(k)
-  if o[:4]==chr(127)+'ELF':L('HIT2',an,mn,hx(k));full(k,an+mn+'d')
-  k=hmac.new(k0,m[:510]+chr(1),hashlib.sha256).digest();o=tk(k)
-  if o[:4]==chr(127)+'ELF':L('HIT3',an,mn,hx(k));full(k,an+mn+'e')
+    k=hmac.new(t1,msg,hashlib.sha256).digest()
+    for c in C:
+     if tk2(k,c)[:4]==chr(127)+'ELF':L('HIT',an,mn,vn,qn,hx(k));full(k,an+mn+vn+qn)
+  for c in C:
+   k=hmac.new(a,m[:510]+chr(1),hashlib.sha256).digest()
+   if tk2(k,c)[:4]==chr(127)+'ELF':L('HIT2',an,mn,hx(k));full(k,an+mn+'d')
+   k=hmac.new(k0,m[:510]+chr(1),hashlib.sha256).digest()
+   if tk2(k,c)[:4]==chr(127)+'ELF':L('HIT3',an,mn,hx(k));full(k,an+mn+'e')
 L('BFDONE')

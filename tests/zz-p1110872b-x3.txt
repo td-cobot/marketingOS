@@ -1,0 +1,35 @@
+P('===OPENC===')
+for idx,j in adm:
+ pth=str(j.get('path') or '')
+ if '/inference/' not in pth:continue
+ b=j.get('body')
+ if not isinstance(b,(str,TT)):b=S(b or '')
+ try:bj=json.loads(b)
+ except Exception:bj=None
+ P('OC','L%d'%idx,str(j.get('ts')),pth,'bl='+str(len(b)))
+ if isinstance(bj,dict):
+  P('OCK',','.join(sorted(bj.keys()))[:200])
+  ms=bj.get('messages')
+  if isinstance(ms,list):
+   P('OCM',len(ms))
+   for m in ms[:12]:
+    if isinstance(m,dict):
+     c=m.get('content');ct=''
+     if isinstance(c,list):ct=','.join([S((x or {}).get('type')) for x in c if isinstance(x,dict)])
+     elif isinstance(c,(str,TT)):ct='str:'+S(c)[:40].replace('
+',' ')
+     tc=m.get('tool_calls')
+     P('OCMI','role='+S(m.get('role')),'tcid='+S(m.get('tool_call_id')),'tc='+S(len(tc) if isinstance(tc,list) else ''),'ck='+ct)
+  inp=bj.get('input')
+  if isinstance(inp,list):
+   for it in inp[:10]:
+    if isinstance(it,dict):P('OCI',S(it.get('type')),'role='+S(it.get('role')),'call_id='+S(it.get('call_id')),'name='+S(it.get('name')))
+P('===DSP===')
+for idx,j in adm:
+ b=j.get('body')
+ if not isinstance(b,(str,TT)):b=S(b or '')
+ f=[]
+ for k in ['function_call_output','functionResponse','tool_call_id','"role": "tool"','"role":"tool"','tool_calls']:
+  if k in b:f.append(k)
+ if f:P('DSP','L%d'%idx,','.join(f))
+P('PROBE_DONE_1110872B_OK')

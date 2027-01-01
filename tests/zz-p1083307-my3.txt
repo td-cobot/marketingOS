@@ -1,0 +1,8 @@
+ n2=len(b);ho2=u32(b,n2-8);tl=b[ho2-f4c:ho2]
+ L('TL',len(tl),hex(ho2),hex(f4c),hx(tl[:96]))
+ L('TLE',hx(tl[-64:]))
+ for o in [0,1,4,8,12,16,32]:L('TU',o,hx(tl[o:o+8]),u32(tl,o))
+ h=[0]*256
+ for c in tl:h[ord(c)]+=1
+ en=-sum([x*1.0/len(tl)*math.log(x*1.0/len(tl),2) for x in h if x])
+ L('ENT',round(en,3))

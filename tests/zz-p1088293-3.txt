@@ -1,0 +1,5 @@
+ for nm,o in [('ws-c2s',0x5acc78),('psk_proof',0x5ac04e),('SLZST1',0x2f64fc),('handshake',0x1c6e7e),('survivalagent',0x4c5d28),('c2_host',0x506e28),('RUNTIME',0x5106e6),('environ',0x510778)]:
+  L('OLD',nm,'%x'%o,repr(pt[o:o+36]))
+ L('DEF',hx(pt[0x4c9a20:0x4c9a40]),pt[0x4c9a20:0x4c9a40]==''.join([chr(i) for i in range(32)]))
+ L('DEF2',hx(pt[0x968190:0x9681b0]))
+ L('D32',pt.find(''.join([chr(i) for i in range(32)])))

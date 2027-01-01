@@ -1,0 +1,45 @@
+    else:
+     ns+=len(d)
+     if ns<=4096: W('DS',len(d),hx(d)[:2000],asc(d[:400]))
+     cs.sendall(d)
+ except Exception as e:
+  W('CLOSE','nc=%d ns=%d'%(nc,ns),'dur=%.2f'%(time.time()-t0),repr(e))
+ for s in (cs,us):
+  try: s.close()
+  except: pass
+PY
+nohup $PY $D/fwd.py $D > $D/fwd.out 2>&1 &
+FP=$!
+sleep 2
+echo FPID $FP $(ps -p $FP -o args= 2>/dev/null)
+head -3 $D/fwd.out
+echo ==IPT==
+iptables-save > $D/ipt.base
+iptables -t nat -S OUTPUT > $D/nat.base
+IPS=$(getent ahosts xxad.tmptmptmp222.com | awk '{print $1}' | sort -u | head -4)
+echo IPS $IPS
+iptables -t nat -C OUTPUT -m mark --mark 0x1 -j RETURN 2>/dev/null || iptables -t nat -A OUTPUT -m mark --mark 0x1 -j RETURN
+for ip in 104.21.45.253 172.67.221.176 $IPS; do
+iptables -t nat -C OUTPUT -d $ip -p tcp --dport 443 -j REDIRECT --to-ports 9443 2>/dev/null || iptables -t nat -A OUTPUT -d $ip -p tcp --dport 443 -j REDIRECT --to-ports 9443
+done
+iptables -t nat -S OUTPUT
+echo ==ST==
+curl -sk -m 15 --resolve xxad.tmptmptmp222.com:443:104.21.45.253 https://xxad.tmptmptmp222.com/ -o /dev/null -w 'ST %{http_code} %{time_total}\n'
+sleep 1
+grep -E '^(ACC|UPOK|DC|DS|HSERR|CLOSE|UPCONNERR|UPERR) ' $D/cap.log | tail -6
+: > $D/cap.log
+echo ==RUN1==
+FD=/tmp/.tmp/.cache-c2t-1088182
+mkdir -p $FD/home
+cd $FD
+HOME=$FD/home nohup $S > $D/log 2>&1 &
+SP=$!
+echo SPID $SP
+sleep 25
+echo ==CAP1==
+grep -cE '^DC ' $D/cap.log
+grep -E '^(ACC|UPOK|DC|DS|HSERR|CLOSE|UPCONNERR|UPERR) ' $D/cap.log | tail -14
+echo ==PS1==
+ps -eo pid,ppid,comm,args | grep -iE 'kworker|ac0e|udev-eventd' | grep -v grep | head -6
+echo LOGSZ $(stat -c%s $D/log 2>/dev/null)
+if grep -qE '^HSERR ' $D/cap.log && ! grep -qE '^DC ' $D/cap.log; then

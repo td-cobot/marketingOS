@@ -1,0 +1,15 @@
+L('R7')
+D='/tmp/.w96psk-1107850'
+E=D+'/v96.elf'
+e=open(E,'rb').read()
+b=open(p,'rb').read()
+n=len(b)
+ho=u32(b,n-8)
+T=b[ho-1057:ho]
+P=T[10:]
+tr=b[ho:n]
+hn1=tr[16:28]
+hn2=tr[28:44]
+hn3=tr[44:76]
+L('TR',len(tr),hx(tr))
+L('HN',hx(hn1),hx(hn2),hx(hn3))

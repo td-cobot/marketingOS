@@ -1,3 +1,4 @@
+#x
   sc.append((l.split(':')[0].strip(),nr,i))
 P('SCN %d'%len(sc))
 for a0,nr,i in sc:P('SC '+a0+' '+nr)
@@ -15,5 +16,4 @@ for a0,nr,i in sc:
  if nr in ('41','35','87','231','319','322','59','112','33','89','267','110','56','57','58'):
   P('=S '+a0+' nr='+nr);w(i,14,10)
 P('===END===')
-print('
-'.join(O))
+print('\n'.join(O))

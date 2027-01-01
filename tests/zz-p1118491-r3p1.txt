@@ -1,10 +1,10 @@
- D='/tmp/.w96st-1118491'
- E=D+'/v96.elf'
- L('EX',os.path.exists(E),os.path.exists(D+'/sample'))
- for nm,a0,z0 in [('D4',0x307400,0x307700),('E3',0x13e300,0x13e700),('A3',0xa3e47,0xa4000),('F0',0x13ef00,0x13f060)]:
-  d=sh('objdump -d -M intel --no-show-raw-insn --start-address=%d --stop-address=%d %s 2>&1'%(a0,z0,E))
-  L('RG',nm)
-  for ln in d.splitlines():
-   if re.match('^[ '+chr(9)+']*[0-9a-f]+:',ln):L(nm,ln.rstrip()[:120])
- L('STR',sh('objdump -s --start-address=0x510960 --stop-address=0x510a40 %s 2>&1 | tail -n +5 | head -24'%E))
- L('STR2',sh('objdump -s --start-address=0x4e2aa0 --stop-address=0x4e2ae0 %s 2>&1 | tail -n +5 | head -12'%E))
+D='/tmp/.w96st-1118491'
+E=D+'/v96.elf'
+L('EX',os.path.exists(E),os.path.exists(D+'/sample'))
+for nm,a0,z0 in [('D4',0x307400,0x307700),('E3',0x13e300,0x13e700),('A3',0xa3e47,0xa4000),('F0',0x13ef00,0x13f060),('S6',0x306233,0x306340),('SA',0x306a6c,0x306b40),('AE',0x8ae45,0x8af40)]:
+ d=sh('objdump -d -M intel --no-show-raw-insn --start-address=%d --stop-address=%d %s 2>&1'%(a0,z0,E))
+ L('RG',nm)
+ for ln in d.splitlines():
+  if re.match('^[ '+chr(9)+']*[0-9a-f]+:',ln):L(nm,ln.rstrip()[:120])
+L('STR',sh('objdump -s --start-address=0x510960 --stop-address=0x510a40 %s 2>&1 | tail -n +5 | head -24'%E))
+L('STR2',sh('objdump -s --start-address=0x4e2aa0 --stop-address=0x4e2ae0 %s 2>&1 | tail -n +5 | head -12'%E))

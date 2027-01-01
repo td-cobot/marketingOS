@@ -1,5 +1,5 @@
 			libc.ptrace(PS,w,None,None)
-		elif sig==signal.SIGTRAP and ev in (1,2,3,4):
+		elif sig==signal.SIGTRAP:
 			libc.ptrace(PS,w,None,None)
 		elif sig==signal.SIGSTOP:
 			libc.ptrace(PS,w,None,None)

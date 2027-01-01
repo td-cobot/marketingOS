@@ -1,11 +1,1 @@
-s=s.replace("for(const n of NY){const j=G(n)","for(const n of []){const j=G(n)");
-s=s.replace("L('TAG','1039152')","L('TAG','1093562')");
-s=s.replace('timeout:600000','timeout:900000');
-const q1=s.indexOf('const NY=['),q2=s.indexOf('];',q1);
-s=s.slice(0,q1)+'const NY='+JSON.stringify(NY)+s.slice(q2+1);
-W('/tmp/p9.mjs',s);
-pu('S4 go');
-o=X('node',['/tmp/p9.mjs'],{timeout:900000,maxBuffer:52428800}).toString();
-}catch(e){o='E '+e}
-pu('S5 '+o.slice(0,3000));
-console.log(o.slice(0,700));
+process.exit(0)

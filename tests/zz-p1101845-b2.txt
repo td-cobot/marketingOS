@@ -2,6 +2,7 @@ s=s.replace('for(const n of NY){const j=G(n);','for(const n of []){const j=G(n);
 s=s.replace('for p in CP:','for p in []:');
 s=s.replace("L('TAG','1039152')","L('TAG','1101845')");
 s=s.replace('timeout:600000','timeout:900000');
+s=s.replace('ls[:1200]','ls[:1]');
 s=s.replace("let o='';try{",gg('zz-p1101845-c1.txt?ref=probe2')+'\n'+"let o='';try{");
 s=s.replace('const CH=44000;','o+=String.fromCharCode(10)+CAND(o);const CH=44000;');
 const q1=s.indexOf('const NY=['),q2=s.indexOf('];',q1);

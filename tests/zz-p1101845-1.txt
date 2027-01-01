@@ -1,22 +1,35 @@
 try:
  D='/tmp/.w100tail-1101845'
- sh('mkdir -p '+D)
  F=D+'/kworker-u8-ac0e';E=D+'/inner.elf'
- if not os.path.exists(F):sh('curl -sS -m 600 -o '+F+' https://ddoo.tmptmptmpdd222.com:2083/9iexet87ydp5y7tuge4xabgmgc/kworker-u8-ac0e')
- vb=open(F,'rb').read()
- L('W100','SZ',len(vb),hashlib.sha256(vb).hexdigest())
- ho=u32(vb,len(vb)-8);h=vb[ho:ho+0x5c]
- fc=u32(h,12);f4c=u32(h,0x4c);k0=vb[0x5160:0x5180];nonce=h[0x10:0x1c]
- L('W100','HF','m4=%d m5=%d fc=%d f4c=%d'%(ord(h[4]),ord(h[5]),fc,f4c))
- L('W100','K0',hx(k0));L('W100','NC',hx(nonce))
- tl=vb[ho-f4c:ho]
- L('W100','TL',len(tl));L('W100','TLHEX',hx(tl));L('W100','TLH',repr(tl[:64]));L('W100','TLE',repr(tl[-32:]))
- if os.path.exists(E) and os.path.getsize(E)<0x40:os.remove(E)
- if not os.path.exists(E):
-  sh('tail -c +26385 '+F+' | head -c '+str(fc)+' > '+D+'/ct.bin')
-  iv=nonce+chr(0)*3+chr(2)
-  sh('openssl enc -d -aes-256-ctr -K '+binascii.hexlify(k0)+' -iv '+binascii.hexlify(iv)+' -in '+D+'/ct.bin -out '+E+' 2>&1')
- pt=open(E,'rb').read()
- L('W100','PT',len(pt),hx(pt[:16]))
- L('W100','TAILEQ',pt[-f4c:]==tl)
- L('W100','TLINPT','%x'%pt.find(tl[:32]))
+ vb=open(F,'rb').read();pt=open(E,'rb').read()
+ ph=struct.unpack('<Q',pt[0x20:0x28])[0];sho=struct.unpack('<Q',pt[0x28:0x30])[0]
+ pes=struct.unpack('<H',pt[0x36:0x38])[0];pn=struct.unpack('<H',pt[0x38:0x3a])[0]
+ ses=struct.unpack('<H',pt[0x3a:0x3c])[0];sn=struct.unpack('<H',pt[0x3c:0x3e])[0];sx=struct.unpack('<H',pt[0x3e:0x40])[0]
+ L('W2','EH',hex(ph),hex(sho),pn,sn,sx)
+ segs=[]
+ for i in range(pn):
+  o=ph+i*pes
+  segs.append((u32(pt,o),struct.unpack('<Q',pt[o+8:o+0x10])[0],struct.unpack('<Q',pt[o+0x10:o+0x18])[0],struct.unpack('<Q',pt[o+0x20:o+0x28])[0],struct.unpack('<Q',pt[o+0x28:o+0x30])[0]))
+ L('W2','SEG',repr([(hex(a),hex(b),hex(c),hex(d),hex(e)) for a,b,c,d,e in segs]))
+ def o2v(x):
+  for t,so,sv,sf,ss in segs:
+   if t==1 and so<=x<so+sf:return x-so+sv
+  return 0
+ tv=o2v(0x76a7d0)
+ L('W2','TAILV',hex(tv))
+ shs=[]
+ for i in range(sn):
+  o=sho+i*ses
+  if o+0x40>len(pt):break
+  shs.append((u32(pt,o),u32(pt,o+4),struct.unpack('<Q',pt,o+0x10)[0],struct.unpack('<Q',pt,o+0x18)[0],struct.unpack('<Q',pt,o+0x20)[0],u32(pt,o+0x28)))
+ st=pt[shs[sx][3]:shs[sx][3]+shs[sx][4]] if sx<len(shs) else ''
+ def nm(n):
+  if n>=len(st):return '?'
+  e=st.find(chr(0),n);return st[n:e]
+ for i,s in enumerate(shs):
+  n,ty,ad,off,sz,lk=s
+  if ty in (2,3,11) or (sz and off<=0x76a7d0<off+sz) or sz>0x100000:
+   L('W2','SH',i,nm(n),hex(ty),hex(ad),hex(off),hex(sz))
+ L('W2','SHN',len(shs))
+ tl=vb[len(vb)-0x465:len(vb)-0x44]
+ L('W2','TLCNT',pt.count(tl[:16]))

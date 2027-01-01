@@ -1,0 +1,28 @@
+ def rg(a,b2,tag,lim=260):
+  L('RG',tag,hex(a),hex(b2));c=0
+  for ln in sh('objdump -d -M intel --no-show-raw-insn --start-address=%d --stop-address=%d %s 2>/dev/null'%(a,b2,PT)).splitlines():
+   s=ln.strip()
+   if not s or s.endswith(':'):continue
+   L('C',s[:100]);c+=1
+   if c>=lim:break
+ rg(0x13f5c0,0x13f6d0,'K1')
+ rg(0x13fe00,0x13ff60,'K2')
+ rg(0x13ff60,0x1400a0,'K2b')
+ rg(0x31020c,0x3103d0,'K3')
+ rg(0x19e220,0x19e320,'K4')
+ rg(0x121fe0,0x1220c0,'K5')
+ rg(0x14b1f0,0x14b2a0,'K6')
+ rg(0x9ec10,0x9ecc0,'K7')
+ rg(0xa85f0,0xa86c0,'K8')
+ rg(0x2f64a0,0x2f6560,'K9')
+ rg(0x1c6e30,0x1c6ee0,'K10')
+ for f in [PT]:
+  try:sh('rm -f '+f);L('RM',f)
+  except Exception as e:L('RMERR',f,repr(e))
+else:
+ L('NOELF')
+ for p,ct,fc,rk,J0,tag in TOP:
+  H=eb(rk,chr(0)*16,SB,U[0],U[1],U[2],U[3]);Y=gh(ct,H,fc);E0=eb(rk,J0,SB,U[0],U[1],U[2],U[3])
+  comp=''.join([chr(ord(Y[i])^ord(E0[i])) for i in range(16)])
+  L('TAGCHK2',p,hx(comp),hx(tag),comp==tag)
+print('===END===');sys.stdout.flush()

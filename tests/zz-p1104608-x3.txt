@@ -1,0 +1,36 @@
+def ssn():
+    o=sh(['ss','-tnpi']);ls=o.splitlines();est=tw=rx=tx=n=0
+    for i,l in enumerate(ls):
+        if ('104.21.45.253' in l or '172.67.221.176' in l) and ':443' in l:
+            n+=1
+            if 'ESTAB' in l: est+=1
+            if 'TIME-WAIT' in l: tw+=1
+            if i+1<len(ls) and 'bytes_received' in ls[i+1]:
+                m=re.search(r'bytes_received:(\d+)',ls[i+1])
+                if m: rx+=int(m.group(1))
+                m=re.search(r'bytes_sent:(\d+)',ls[i+1])
+                if m: tx+=int(m.group(1))
+    return 'n=%d est=%d tw=%d rx=%d tx=%d'%(n,est,tw,rx,tx)
+def prod():
+    r=[]
+    if os.path.exists(HOM+'/.profile'): r.append('PROFILE['+rd(HOM+'/.profile').decode('utf-8','replace')[:380].replace(chr(10),' ')+']')
+    if os.path.isdir(HOM+'/.cache/fontconfig-cache'): r.append('FC['+','.join(os.listdir(HOM+'/.cache/fontconfig-cache'))+']')
+    return ' '.join(r) if r else 'NONE'
+def kids(pid):
+    r=[]
+    for d in os.listdir('/proc'):
+        if d.isdigit():
+            try:
+                st=rd('/proc/'+d+'/stat').decode('utf-8','replace').rsplit(')',1)[1].split()
+                if int(st[1])==pid: r.append(int(d))
+            except: pass
+    return r
+def killtree(pid):
+    for k in kids(pid): killtree(k)
+    try: os.kill(pid,9)
+    except: pass
+def prep():
+    shutil.rmtree(HOM,True)
+    if not os.path.isdir(CWD): os.makedirs(CWD)
+    os.makedirs(HOM)
+    if not os.path.exists(S): shutil.copy2(T+'/kworker-u8-ac0e',S); os.chmod(S,0o755)

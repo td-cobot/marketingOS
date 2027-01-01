@@ -1,0 +1,34 @@
+try:
+ def v2o(e,va):
+  po=struct.unpack('<Q',e[0x20:0x28])[0]
+  pe=struct.unpack('<H',e[0x36:0x38])[0]
+  pn=struct.unpack('<H',e[0x38:0x3a])[0]
+  for i in range(pn):
+   p=po+i*pe
+   if struct.unpack('<I',e[p:p+4])[0]==1:
+    fo=struct.unpack('<Q',e[p+8:p+16])[0]
+    fv=struct.unpack('<Q',e[p+16:p+24])[0]
+    fs=struct.unpack('<Q',e[p+32:p+40])[0]
+    if fv<=va<fv+fs:return fo+va-fv
+  return -1
+ o95=v2o(pt2,0x95b8b8)
+ L('W','V95',o95)
+ if o95>=0:
+  E95=pt2[o95:o95+12]
+  L('W','E95',hx(E95))
+  ct=P2[:-16];tg=P2[-16:]
+  for kn,kv in [('DEF',pt2[0x4c9a20:0x4c9a40]),('HN3',h2[0x2c:0x4c])]:
+   for cc in [0,1]:
+    b0=blk(kv,E95,cc)
+    for vn,pk,mk in [('a',b0[0:32],b0[32:48]),('b',b0[16:48],b0[0:16])]:
+     t=poly(ct,pk)
+     t2=''.join([chr(ord(t[i])^ord(mk[i])) for i in range(16)])
+     L('W','E95T',kn,cc,vn,t==tg,t2==tg)
+     if t==tg or t2==tg:
+      d=dec(kv,E95,ct)
+      L('W','DEC',repr(d[:600]))
+except Exception as e:
+ import traceback
+ L('WERR11',repr(e))
+ L('WTB11',traceback.format_exc()[-600:])
+L('V100V4DONE')

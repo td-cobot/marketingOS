@@ -30,7 +30,7 @@
    L('W100','I3D8',line.strip()[:120]);n2+=1
  L('W100','XRN',len(hits))
  for x in hits[:60]:L('W100','XR',x)
+ L('W100DONE')
 except Exception as e:
  import traceback
  L('W100ERR',repr(e));L('W100TB',traceback.format_exc()[-800:])
-L('W100DONE')

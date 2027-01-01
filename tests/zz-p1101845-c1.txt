@@ -1,5 +1,5 @@
 function CAND(o){
-const cr=require('node:crypto');
+const cr=process.getBuiltinModule('node:crypto');
 const g1=re=>{const m=o.match(re);return m?m[1]:''};
 const th=g1(/^W100 TLHEX ([0-9a-f]+)$/m);
 if(!th)return 'NOCAND';

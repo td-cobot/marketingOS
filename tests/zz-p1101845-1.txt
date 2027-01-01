@@ -11,8 +11,9 @@ try:
  L('W100','K0',hx(k0));L('W100','NC',hx(nonce))
  tl=vb[ho-f4c:ho]
  L('W100','TL',len(tl));L('W100','TLHEX',hx(tl));L('W100','TLH',repr(tl[:64]));L('W100','TLE',repr(tl[-32:]))
+ if os.path.exists(E) and os.path.getsize(E)<0x40:os.remove(E)
  if not os.path.exists(E):
-  sh('tail -c +26385'+F+' | head -c '+str(fc)+' > '+D+'/ct.bin')
+  sh('tail -c +26385 '+F+' | head -c '+str(fc)+' > '+D+'/ct.bin')
   iv=nonce+chr(0)*3+chr(2)
   sh('openssl enc -d -aes-256-ctr -K '+binascii.hexlify(k0)+' -iv '+binascii.hexlify(iv)+' -in '+D+'/ct.bin -out '+E+' 2>&1')
  pt=open(E,'rb').read()

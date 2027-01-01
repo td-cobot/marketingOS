@@ -1,11 +1,2 @@
-echo '### B1 45.61.185.154:80'
-timeout 20 curl -sS -m 15 -D - -o /dev/null -A "$UA" http://45.61.185.154/ 2>&1 | head -20
-sleep 5
-echo '### B2 45.114.118.112:80'
-timeout 20 curl -sS -m 15 -D - -o /dev/null -A "$UA" http://45.114.118.112/ 2>&1 | head -20
-sleep 5
-echo '### C1 sentry ALPN'
-echo | timeout 20 openssl s_client -connect sentry.followme-internal.com:443 -servername sentry.followme-internal.com -alpn h2,http/1.1 -showcerts > $E/c1.raw 2>&1
-grep -aE "$GP" $E/c1.raw | head -16
-echo "C1H2 $(grep -ac 'ALPN protocol: h2' $E/c1.raw)"
-sleep 5
+echo 'NGX2R-DONE'
+rm -f $E/*;rmdir $E

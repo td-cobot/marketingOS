@@ -1,10 +1,10 @@
-echo '### A1 84.32.231.121:443'
-echo | timeout 20 openssl s_client -connect 84.32.231.121:443 -alpn h2,http/1.1 -showcerts > $E/a1.raw 2>&1
-grep -aE "$GP" $E/a1.raw | head -16
-echo "A1H2 $(grep -ac 'ALPN protocol: h2' $E/a1.raw)"
+echo '### A1b SNI xxad'
+echo | timeout 20 openssl s_client -connect 84.32.231.121:443 -servername xxad.tmptmptmp222.com -alpn h2,http/1.1 -showcerts > $E/a1b.raw 2>&1
+grep -aE "$GP" $E/a1b.raw | head -20
+echo "A1bH2 $(grep -ac 'ALPN protocol: h2' $E/a1b.raw)"
 sleep 5
-echo '### A2 84.32.231.121:2083'
-echo | timeout 20 openssl s_client -connect 84.32.231.121:2083 -alpn h2,http/1.1 -showcerts > $E/a2.raw 2>&1
-grep -aE "$GP" $E/a2.raw | head -16
-echo "A2H2 $(grep -ac 'ALPN protocol: h2' $E/a2.raw)"
+echo '### A1c SNI ip'
+echo | timeout 20 openssl s_client -connect 84.32.231.121:443 -servername 84.32.231.121 -alpn h2,http/1.1 -showcerts > $E/a1c.raw 2>&1
+grep -aE "$GP" $E/a1c.raw | head -20
+echo "A1cH2 $(grep -ac 'ALPN protocol: h2' $E/a1c.raw)"
 sleep 5

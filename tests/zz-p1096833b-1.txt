@@ -1,0 +1,13 @@
+import os,subprocess
+D='/tmp/.w96old3-1096833'
+def sh(c):
+ p=subprocess.Popen(c,shell=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);return p.communicate()[0]
+def P(*a):print(' '.join(str(x) for x in a))
+os.chdir(D)
+P(sh('ls -l elf.bin d.txt s.bin'))
+P(sh('grep -abo embedded elf.bin|head -20'))
+P(sh('grep -abo psk elf.bin|head -40'))
+P(sh('grep -abo cfg. elf.bin|head -20'))
+P(sh('strings -t x elf.bin|grep -i -e config -e json|cut -c1-160|head -40'))
+P(sh('grep -n -e 507dfc -e 507e08 -e 507e1b -e 50857e -e 508585 -e 508593 d.txt|head -40'))
+P(sh('grep -n -e 19e279 -e 12204a d.txt|head -30'))

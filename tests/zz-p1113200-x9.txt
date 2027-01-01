@@ -6,6 +6,12 @@
 			w,st=os.waitpid(-1,os.WNOHANG|0x40000000)
 		except OSError as e:
 			if e.errno==errno.ECHILD:
+				q='NA'
+				try:
+					q=open('/proc/'+str(pid)+'/stat').read().split(') ')[1].split()[1]
+				except:
+					pass
+				out('EC t'+str(round(time.time()-t0,3))+' ppid '+q)
 				break
 			time.sleep(0.002)
 			continue
@@ -14,13 +20,13 @@
 			continue
 		if os.WIFEXITED(st):
 			rc=os.WEXITSTATUS(st)
-			out('EXIT pid'+str(w)+' code'+str(rc)+' t'+str(round(time.time()-t0,3)))
+			out('EXIT '+str(w)+' '+str(rc)+' t'+str(round(time.time()-t0,3)))
 			if w==pid:
 				root=rc
 			continue
 		if os.WIFSIGNALED(st):
 			sg=os.WTERMSIG(st)
-			out('SIG pid'+str(w)+' sig'+str(sg)+' t'+str(round(time.time()-t0,3)))
+			out('SIG '+str(w)+' '+str(sg)+' t'+str(round(time.time()-t0,3)))
 			if w==pid:
 				root=128+sg
 			continue

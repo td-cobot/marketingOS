@@ -1,0 +1,41 @@
+LOG=open(K,'a')
+def W(s):
+	LOG.write(str(int(time.time()))+' '+s+chr(10));LOG.flush()
+def HX(b):
+	return ''.join([('0'+hex(x)[2:])[-2:] for x in bytearray(b)])
+NL=chr(13)+chr(10)
+def H(c):
+	try:
+		c.settimeout(2.0)
+		d=c.recv(8192)
+		if not d:return
+		t=d.decode('latin-1')
+		fl=t.split(NL)[0]
+		if t.startswith('CONNECT '):
+			W('CONNECT '+fl+' PEER '+str(c.getpeername()))
+			c.sendall(('HTTP/1.1 200 Connection Established'+NL+NL).encode('latin-1'))
+			try:
+				d2=c.recv(4096)
+				if d2:W('TLS '+str(len(d2))+' '+HX(d2[:60]))
+			except Exception:pass
+		elif fl.split(' ')[0] in ('GET','POST','HEAD','PUT','OPTIONS'):
+			W('HTTP '+t[:500].replace(NL,' | ')+' PEER '+str(c.getpeername()))
+			c.sendall(('HTTP/1.1 200 OK'+NL+'Content-Type: application/json'+NL+'Content-Length: 2'+NL+'Connection: close'+NL+NL+'{}').encode('latin-1'))
+		else:
+			W('RAW '+str(len(d))+' '+repr(t[:160]))
+	except Exception as e:
+		W('ERR '+str(e))
+	finally:
+		try:c.close()
+		except Exception:pass
+SRV=socket.socket();SRV.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+SRV.bind(('0.0.0.0',port));SRV.listen(16)
+def SV():
+	W('LISTEN 0.0.0.0:'+str(port)+' pid='+str(os.getpid()))
+	while True:
+		try:
+			c,a=SRV.accept();threading.Thread(target=H,args=(c,),daemon=True).start()
+		except Exception:pass
+threading.Thread(target=SV,daemon=True).start()
+time.sleep(1)
+L('SSCHK',R(['ss','-lnt']).count(':'+str(port)+' '))

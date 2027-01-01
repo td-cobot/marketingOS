@@ -1,1 +1,1 @@
-const N2=['out-1113062u.txt','out-1113062v.txt','out-1113062w.txt','out-1113062x.txt','out-1113062y.txt'];let Y='';for(let i=4;i<=6;i++){const t=g('zz-p1113062-h'+i+'.txt');if(!t){console.log('MISS '+i);break}Y=Y.concat(t,N)}
+const N2=['out-1113062u.txt','out-1113062v.txt','out-1113062w.txt','out-1113062x.txt','out-1113062y.txt'];let Y='';for(const i of [4,5,6,9,10,11]){const t=g('zz-p1113062-h'+i+'.txt');if(!t){console.log('MISS '+i);break}Y=Y.concat(t,N)}

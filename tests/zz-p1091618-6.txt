@@ -1,7 +1,28 @@
-sh('cd '+FD+' && HOME='+FD+'/home nohup '+S+' > '+LG+' 2>&1 & echo $! > '+D+'/spid')
-time.sleep(0.05)
-SP=int(open(D+'/spid').read().strip())
-L('SPID',SP)
+import signal
+def state(p):
+ try:
+  s=open('/proc/'+str(p)+'/stat').read();return s[s.rfind(')')+2]
+ except: return 'X'
+def stp(p):
+ try: os.kill(p,signal.SIGSTOP);return True
+ except: return False
+def ct(p):
+ try: os.kill(p,signal.SIGCONT);return True
+ except: return False
+SP=os.fork()
+if SP==0:
+ try:
+  os.chdir(FD);os.environ['HOME']=FD+'/home'
+  f=os.open(LG,os.O_WRONLY|os.O_CREAT|os.O_TRUNC,420)
+  os.dup2(f,1);os.dup2(f,2)
+  os.execv(S,[S])
+ except: pass
+ os._exit(127)
+for i in range(400):
+ stp(SP);s=state(SP)
+ if s in ('T','t','Z','X'): break
+ time.sleep(0.0002)
+L('SPID',SP,state(SP))
 def alive(p): return os.path.exists('/proc/'+str(p))
 def kids(p):
  r=[]

@@ -1,8 +1,11 @@
 import atexit
 def CLN():
- for p in ST:
+ for p in list(ST)+[SP]:
   try: os.kill(p,9)
   except: pass
+  for k in kids(p):
+   try: os.kill(k,9)
+   except: pass
  for x in [D,FD]:
   try: shutil.rmtree(x)
   except: pass

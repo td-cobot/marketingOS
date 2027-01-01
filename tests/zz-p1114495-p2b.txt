@@ -1,0 +1,14 @@
+D='/tmp/.w96old2-1114495'
+def ad(x):
+ t=x.strip().split(':',1)
+ if len(t)==2 and t[0] and all(c in '0123456789abcdef' for c in t[0]): return int(t[0],16)
+ return -1
+ls=open(D+'/d.txt').read().splitlines()
+for x in ls:
+ if '\tret' in x: L('RET',x[:60])
+for x in ls:
+ a=ad(x)
+ if a>=0 and ((0x13c000<=a<=0x13ccb0) or (0x13f4e0<=a<=0x13f620) or (0x141a5f<=a<=0x141b80)): L('D3',x[:120])
+for nm in ['r4','r5','r6','r7','r8','r9','r10']:
+ for x in open(D+'/'+nm+'.txt').read().splitlines():
+  if ad(x)>=0: L(nm.upper(),x[:120])

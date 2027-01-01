@@ -18,5 +18,6 @@
  L('HD',hx(h[:0x50]))
  TL=b[ho-f4c:ho]
  L('TL',f4c,hex(ho-f4c),hx(TL[:64]))
+ L('TLF',hx(TL))
  for k in ['expand 32-byte k','chacha','poly1305','aes','gcm','hkdf','HMAC','sha256']:
   L('K',k,pt.find(k))

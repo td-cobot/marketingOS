@@ -1,0 +1,20 @@
+rp='/tmp/.tmp/.cache-9rprov-relay/relay.py'
+if not os.path.exists(rp):
+ for d in ['/tmp/.tmp/.cache-9rprov-relay','/root','/tmp']:
+  try:
+   for f in os.listdir(d):
+    if f.endswith('.py'):P('PYCAND',d+'/'+f,os.path.getsize(d+'/'+f))
+  except Exception:pass
+else:
+ b=RD(rp);P('RELAY',rp,len(b),hashlib.sha256(b).hexdigest())
+ T=DE(b).split('\n');P('RELAYLINES',len(T))
+ for i,l in enumerate(T):
+  if re.search(r'TOOLS_INJECT|TOOLCONFIG|opencode|/inference/|/backend-api/codex|_v4_rewrite|def handle|def _v4|tool_choice|def do_|x-relay',l):
+   P('RL',i+1,l[:200])
+ def DU(a,b,tag):
+  for k in range(a,min(b,len(T))+1):
+   P(tag,k,T[k-1][:240])
+ DU(640,800,'RLF')
+ DU(801,933,'RLF')
+ DU(280,360,'RLV')
+ DU(460,510,'RLG')

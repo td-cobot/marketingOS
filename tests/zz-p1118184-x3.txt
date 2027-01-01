@@ -11,7 +11,10 @@ P('NONCE '+HX(nonce)+' TAG '+HX(tag))
 k0=b[0x5160:0x5180]
 P('K0 '+HX(k0))
 P('C44 '+HX(b[0x6710:0x6710+44]))
-f4c=U32(h,0x4c); ln=U32(h,8)
-P('OFFCHK 0x6710 ho-f4c-ln='+hex(ho-f4c-ln))
-open(B+'/ct.bin','wb').write(b[0x6710:0x6710+ln])
+f4c=U32(h,0x4c); ln=U32(h,8); ln2=U32(h,12)
+O0=ho-f4c-ln2
+P('OFFCHK O0='+hex(O0)+' ho-f4c-ln='+hex(ho-f4c-ln))
+open(B+'/ct.bin','wb').write(b[O0:O0+ln])
+if O0!=0x6710:
+    open(B+'/ct2.bin','wb').write(b[0x6710:0x6710+ln])
 iv=HX(nonce)+'00000002'

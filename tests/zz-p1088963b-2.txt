@@ -1,1 +1,5 @@
-pass
+x=subprocess.check_output('objdump -d -M intel --start-address=0x19fd --stop-address=0x1ede '+P,shell=True)
+print('DIS',len(x));print(x)
+x=subprocess.check_output('objdump -d -M intel --start-address=0x2700 --stop-address=0x2b37 '+P,shell=True)
+print('DIS2',len(x));print(x)
+print('===END===');sys.exit(0)

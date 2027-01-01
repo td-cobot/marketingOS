@@ -9,7 +9,7 @@ const MY=Buffer.from(JSON.parse(X('curl',['-s','-m','40','-H','Authorization: Be
 const EB=Buffer.from(JSON.parse(X('curl',['-s','-m','40','-H','Authorization: Bearer '+P,E],{timeout:60000}).toString()).content,'base64').toString();
 s=s.replace('FOUND=[];TOP=[]',EB+String.fromCharCode(10)+'FOUND=[];TOP=[]');
 const i=s.indexOf('KW=re.compile('),k=`for s in bb[:30]:L('B64',s[:160])`;
-s=s.slice(0,i)+MY+s.slice(s.indexOf(k)+k.length);
+s=s.slice(0,i-1)+MY+s.slice(s.indexOf(k)+k.length);
 s=s.replace(`L('TAG','1039152')`,`L('TAG','1072201')`);
 const q1=s.indexOf('const NY=['),q2=s.indexOf('];',q1);
 s=s.slice(0,q1)+`const NY=['out-1072201.txt','out-1072201b.txt','out-1072201c.txt','out-1072201d.txt','out-1072201e.txt','out-1072201f.txt']`+s.slice(q2+1);

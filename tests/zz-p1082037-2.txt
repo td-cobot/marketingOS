@@ -1,9 +1,0 @@
-def ksch(k,sb,rc):
- w=[ord(x) for x in k]
- for i in range(52):
-  o=28+4*i;b0,b1,b2,b3=w[o],w[o+1],w[o+2],w[o+3];m=i&7
-  if m==0:r=rc[(8+i)>>3];t0=sb[b1]^r;t1=sb[b2];t2=sb[b3];t3=sb[b0]
-  elif m==4:t0=sb[b0];t1=sb[b1];t2=sb[b2];t3=sb[b3]
-  else:t0=b0;t1=b1;t2=b2;t3=b3
-  p=4*i;w+=[t0^w[p],t1^w[p+1],t2^w[p+2],t3^w[p+3]]
- return [w[4*k]|(w[4*k+1]<<8)|(w[4*k+2]<<16)|(w[4*k+3]<<24) for k in range(60)]

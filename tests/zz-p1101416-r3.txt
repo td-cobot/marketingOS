@@ -1,8 +1,0 @@
- for pat in ['ddoo','tmptmp','2083','wss://','https://','config.json','config.toml','AGENT','EMBED','embedded','RUNTIME_KEY','psk_proof','handshake','HMAC','/proc/1/environ','/proc/self/environ','HOME','TLANG','argv','stdin']:
-  r=fnd2(pat,4)
-  L('V100','F2',pat,['%x'%a for a,b in r])
-  for a,b in r[:2]:
-   L('V100','C2',pat,'%x'%a,re.sub('[^ -~]','.',pt[max(0,a-60):a+140]))
-except Exception as e:
- L('V100ERR2',repr(e));L('V100TB2',traceback.format_exc()[-800:])
-L('V100DONE2')

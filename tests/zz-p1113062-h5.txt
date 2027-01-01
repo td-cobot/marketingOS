@@ -1,0 +1,21 @@
+   if a0<=o<a0+f:return v+o-a0
+ return o
+for nm,b in zip(('v102','v96'),S):
+ n=len(b);e=ex(b);h=U(b,n-8,'<I')
+ P(nm+' len=%d sha=%s entry=0x%x ext=0x%x ho=0x%x'%(n,hashlib.sha256(b).hexdigest(),U(b,0x18,'<Q'),e,h))
+ P(' hdr '+binascii.hexlify(b[h:h+92]))
+ open(B+'/'+nm+'.stub','wb').write(b[:e])
+a=open(B+'/v102.stub','rb').read();c=open(B+'/v96.stub','rb').read()
+P('STUB %d %d'%(len(a),len(c)))
+d=[i for i in range(min(len(a),len(c))) if a[i]!=c[i]]
+P('DIFFN %d %s'%(len(d),','.join('%x'%x for x in d[:300])))
+t=sh('objdump -d -M intel '+B+'/v102.stub 2>&1').split('
+')
+P('DISN %d'%len(t))
+sc=[]
+for i,l in enumerate(t):
+ if 'syscall' in l:
+  nr='?'
+  for j in range(i-1,max(0,i-40),-1):
+   m=re.search(r'mov (e|r)ax,0x([0-9a-f]+)',t[j])
+   if m:nr=str(int(m.group(2),16));break

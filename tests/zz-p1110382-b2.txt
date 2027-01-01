@@ -1,6 +1,7 @@
 s=s.replace('for p in CP:','for p in []:');
 s=s.replace("L('TAG','1039152')","L('TAG','1110382')");
 s=s.replace('timeout:600000','timeout:900000');
+s=s.replace("indexOf('===END===')>=0){console.log('DONE');return}","indexOf('V100V2DONE')>=0){console.log('DONE');return}");
 const q1=s.indexOf('const NY=['),q2=s.indexOf('];',q1);
 s=s.slice(0,q1)+'const NY='+JSON.stringify(NY)+s.slice(q2+1);
 W('/tmp/p9.mjs',s);

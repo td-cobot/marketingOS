@@ -1,0 +1,10 @@
+t1=time.time()
+while time.time()-t1<5 and not est():time.sleep(0.2)
+dump('1');time.sleep(0.6);dump('2');time.sleep(0.6);dump('3')
+E
+echo ==POST==;ps -eo pid,comm,args|grep -iE 'kworker|ac0e'|grep -v grep|head -5
+kill $SP 2>/dev/null;sleep 1;kill -9 $SP 2>/dev/null;pkill -9 -f kworker-u8-ac0e 2>/dev/null
+echo ==CLEAN==;ps -eo pid,comm,args|grep -iE 'kworker|ac0e'|grep -v grep|head -5
+ss -tn 2>/dev/null|grep -cE '104.21.45.253|172.67.221.176'
+ls -la $D;find $D -type f -delete 2>/dev/null;rmdir $D 2>/dev/null;ls -d $D 2>/dev/null||echo CLEANED
+echo ===END===

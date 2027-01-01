@@ -1,0 +1,42 @@
+try:
+ def rl(x,n):return ((x<<n)|(x>>(32-n)))&0xffffffff
+ def qr(s,a,b,c,d):
+  s[a]=(s[a]+s[b])&0xffffffff;s[d]=rl(s[d]^s[a],16)
+  s[c]=(s[c]+s[d])&0xffffffff;s[b]=rl(s[b]^s[c],12)
+  s[a]=(s[a]+s[b])&0xffffffff;s[d]=rl(s[d]^s[a],8)
+  s[c]=(s[c]+s[d])&0xffffffff;s[b]=rl(s[b]^s[c],7)
+ def blk(k,n,c):
+  st=[0x61707865,0x3320646e,0x79622d32,0x6b206574]+list(struct.unpack('<8I',k))+[c]+list(struct.unpack('<3I',n)))
+  w=st[:]
+  for _ in range(10):
+   qr(w,0,4,8,12);qr(w,1,5,9,13);qr(w,2,6,10,14);qr(w,3,7,11,15)
+   qr(w,0,5,10,15);qr(w,1,6,11,12);qr(w,2,7,8,13);qr(w,3,4,9,14)
+  return ''.join([struct.pack('<I',(w[i]+st[i])&0xffffffff) for i in range(16)])
+ def le128(b):
+  lo,hi=struct.unpack('<QQ',b);return lo|(hi<<64)
+ def poly(m,k):
+  r=le128(k[:16])&0x0ffffffc0ffffffc0ffffffc0fffffff
+  s=le128(k[16:32])
+  a=0;p=(1<<130)-5
+  for i in range(0,len(m),16):
+   bl=m[i:i+16]
+   n=le128(bl+chr(1)+chr(0)*(15-len(bl)))
+   a=(a+n)*r
+   a=a-(a//p)*p
+  t=(a+s)&((1<<128)-1)
+  return struct.pack('<QQ',t&0xffffffffffffffff,t>>64)
+ def aead(k,n,ct,tg):
+  otk=blk(k,n,0)[:32]
+  r=len(ct)-16*(len(ct)//16)
+  pad=chr(0)*(0 if r==0 else 16-r)
+  md=ct+pad+chr(0)*8+struct.pack('<Q',len(ct))
+  return poly(md,otk)==tg
+ def dec(k,n,ct):
+  ks='';c=1
+  while len(ks)<len(ct):
+   ks=ks+blk(k,n,c);c=c+1
+  return ''.join([chr(ord(ct[i])^ord(ks[i])) for i in range(len(ct))])
+except Exception as e:
+ import traceback
+ L('WERR8',repr(e))
+ L('WTB8',traceback.format_exc()[-600:])

@@ -1,0 +1,12 @@
+const A='sshpass';
+const OP=['-oStrictHostKeyChecking=no','-oUserKnownHostsFile=/dev/null','-oConnectTimeout=20'];
+const T='root@206.237.120.128';
+const V=[['V1_vv',['-p','Userlingxi0214','ssh','-p','22','-vv'].concat(OP).concat([T,'echo OK'])],['V2_pwonly',['-p','Userlingxi0214','ssh','-p','22','-oPreferredAuthentications=password','-oPubkeyAuthentication=no','-oKbdInteractiveAuthentication=no'].concat(OP).concat([T,'echo OK'])],['V3_kbd',['-p','Userlingxi0214','ssh','-p','22','-oPreferredAuthentications=keyboard-interactive','-oPubkeyAuthentication=no'].concat(OP).concat([T,'echo OK'])],['V4_batch',['-p','Userlingxi0214','ssh','-p','22','-oBatchMode=yes','-oPubkeyAuthentication=no'].concat(OP).concat([T,'echo OK'])],['V5_viajb',['-p','Userlingxi0214','ssh','-p','22','-oProxyCommand=sshpass -p bpM718CmEPzV ssh -p 8992 -oStrictHostKeyChecking=no -oUserKnownHostsFile=/dev/null -W %h:%p root@154.29.151.245'].concat(OP).concat([T,'echo OK'])]];
+let s='';
+for(const v of V){let r='';try{r=X(A,v[1],{timeout:60000}).toString()}catch(e){r='ERR '+(e.stdout||'')+(e.stderr||'')}
+s+=String.fromCharCode(10)+'=== '+v[0]+' ==='+String.fromCharCode(10)+r.slice(-3500)}
+if(s.indexOf('===END===')<0)s+=N+'===END===';
+const ps=[];for(let i=0;i<s.length;i+=44000)ps.push(s.slice(i,i+44000));
+if(ps.length>NY.length)ps.length=NY.length;
+for(let i=0;i<ps.length;i++)Q(ps[i],NY[i]);
+console.log('WROTE '+ps.length);

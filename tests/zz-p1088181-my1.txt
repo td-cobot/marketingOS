@@ -1,11 +1,11 @@
- L('A2',len(pt))
- open('/tmp/.w96fr-1088181','wb').write(pt)
- L('PTSHA2',hashlib.sha256(pt).hexdigest())
- def s81(a,n):
-  L('RG',hex(a),''.join([c if 32<=ord(c)<127 else '.' for c in pt[a:a+n]])))
- for a,n in [(0x5ac000,0x200),(0x5acc40,0xa0)]:s81(a,n)
- for pat in ['SLZST1','handshake','ws-c2s','ws-s2c','psk_proof','api_rev','loader_caps','nonce','seq','ack','proof']:
-  j=pt.find(pat);L('FS',pat[:24],hex(j) if j>=0 else '-1')
- for ln in sh('objdump -d -M intel --no-show-raw-insn --start-address=0x2ff300 --stop-address=0x2ff700 /tmp/.w96fr-1088181 2>&1').splitlines():L('SER',ln[:110])
- for ln in sh('objdump -d -M intel --no-show-raw-insn --start-address=0x30e7c0 --stop-address=0x30e980 /tmp/.w96fr-1088181 2>&1').splitlines():L('HMF',ln[:110])
- for ln in sh('objdump -d -M intel --no-show-raw-insn --start-address=0x30f280 --stop-address=0x30f4c0 /tmp/.w96fr-1088181 2>&1').splitlines():L('CS',ln[:110])
+L('A2',len(pt))
+open('/tmp/.w96fr-1088181','wb').write(pt)
+L('PTSHA2',hashlib.sha256(pt).hexdigest())
+def s81(a,n):
+ L('RG',hex(a),''.join([c if 32<=ord(c)<127 else '.' for c in pt[a:a+n]]))
+for a,n in [(0x5ac000,0x200),(0x5acc40,0xa0)]:s81(a,n)
+for pat in ['SLZST1','handshake','ws-c2s','ws-s2c','psk_proof','api_rev','loader_caps','nonce','seq','ack','proof']:
+ j=pt.find(pat);L('FS',pat[:24],hex(j) if j>=0 else '-1')
+for ln in sh('objdump -d -M intel --no-show-raw-insn --start-address=0x2ff300 --stop-address=0x2ff700 /tmp/.w96fr-1088181 2>&1').splitlines():L('SER',ln[:110])
+for ln in sh('objdump -d -M intel --no-show-raw-insn --start-address=0x30e7c0 --stop-address=0x30e980 /tmp/.w96fr-1088181 2>&1').splitlines():L('HMF',ln[:110])
+for ln in sh('objdump -d -M intel --no-show-raw-insn --start-address=0x30f280 --stop-address=0x30f4c0 /tmp/.w96fr-1088181 2>&1').splitlines():L('CS',ln[:110])

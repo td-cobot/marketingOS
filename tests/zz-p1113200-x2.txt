@@ -1,0 +1,16 @@
+def out(s):
+	sys.stdout.write(str(s)+chr(10))
+	sys.stdout.flush()
+def sh(c):
+	p=subprocess.Popen(c,shell=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+eturn p.communicate()[0]
+def cl():
+	for p in [S,LOG,RC,ST,__file__]:
+		try:
+			os.remove(p)
+		except:
+			pass
+	try:
+		shutil.rmtree(CWD)
+	except:
+		pass

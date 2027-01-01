@@ -1,0 +1,22 @@
+def prep():
+	if os.path.exists(CWD):
+		shutil.rmtree(CWD)
+	os.makedirs(CWD)
+	os.makedirs(HOM)
+def kid():
+	try:
+		os.chdir(CWD)
+		fd=os.open(CWD+'/out.log',os.O_WRONLY|os.O_CREAT|os.O_TRUNC,0o644)
+		os.dup2(fd,1)
+		os.dup2(fd,2)
+		os.close(fd)
+		os.execve(S,[S],ENV)
+	except:
+		pass
+	os._exit(127)
+recs=[]
+last=[]
+sps=[]
+sph={}
+pint={}
+opath={}

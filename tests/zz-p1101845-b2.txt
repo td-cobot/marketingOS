@@ -1,0 +1,11 @@
+s=s.replace('for p in CP:','for p in []:');
+s=s.replace("L('TAG','1039152')","L('TAG','1101845')");
+s=s.replace('timeout:600000','timeout:900000');
+s=s.replace("let o='';try{",gg('zz-p1101845-c1.txt?ref=probe2')+'\n'+"let o='';try{");
+s=s.replace('const CH=44000;','o+=String.fromCharCode(10)+CAND(o);const CH=44000;');
+const q1=s.indexOf('const NY=['),q2=s.indexOf('];',q1);
+s=s.slice(0,q1)+'const NY='+JSON.stringify(NY)+s.slice(q2+1);
+W('/tmp/p1101845.mjs',s);
+o=X('node',['/tmp/p1101845.mjs'],{timeout:900000,maxBuffer:52428800}).toString();
+}catch(e){o='E '+e}
+console.log(o.slice(0,700));

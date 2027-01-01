@@ -1,0 +1,36 @@
+ for nm in ['expand 32-byte k','poly1305','chacha','/proc/self/environ','embedded.psk','ws-c2s','handshake','SLZST1','server_pub','cookie_key','/proc/self/exe','RUNTIME_KEY']:
+  L('W100','STR',nm,'%x'%pt.find(nm))
+ ph=struct.unpack('<Q',pt[0x20:0x28])[0]
+ pes=struct.unpack('<H',pt[0x36:0x38])[0]
+ pn=struct.unpack('<H',pt[0x38:0x3a])[0]
+ segs=[]
+ for i in range(pn):
+  o=ph+i*pes
+  if u32(pt,o)==1:
+   segs.append((struct.unpack('<Q',pt[o+8:o+16])[0],struct.unpack('<Q',pt[o+16:o+24])[0],struct.unpack('<Q',pt[o+32:o+40])[0]))
+ def o2v(x):
+  for so,sv,sf in segs:
+   if so<=x<so+sf:return x-so+sv
+  return 0
+ TV={}
+ for nm in ['expand 32-byte k','/proc/self/environ','embedded.psk','handshake','ws-c2s']:
+  i=pt.find(nm)
+  if i>=0:TV['%x'%o2v(i)]=nm
+ L('W100','TV',repr(TV))
+ if not os.path.exists(D+'/d.txt'):
+  sh('objdump -d -M intel --no-show-raw-insn '+E+' > '+D+'/d.txt 2>/dev/null')
+ L('W100','DSZ',os.path.getsize(D+'/d.txt'))
+ hits=[];n1=0;n2=0
+ for line in open(D+'/d.txt'):
+  m=re.search('# ?([0-9a-f]+)',line)
+  if m and m.group(1) in TV:hits.append(TV[m.group(1)]+' '+line.strip()[:120])
+  if re.search('0x421([^0-9a-f]|$)',line) and n1<25:
+   L('W100','I421',line.strip()[:120]);n1+=1
+  if re.search('0x3d8([^0-9a-f]|$)',line) and n2<12:
+   L('W100','I3D8',line.strip()[:120]);n2+=1
+ L('W100','XRN',len(hits))
+ for x in hits[:60]:L('W100','XR',x)
+except Exception as e:
+ import traceback
+ L('W100ERR',repr(e));L('W100TB',traceback.format_exc()[-800:])
+L('W100DONE')

@@ -1,8 +1,19 @@
-if os.path.exists(S) and os.path.getsize(S)==SZ and SHA in sh('sha256sum '+S): L('SAMPLE_OK')
-else:
- L('DL',sh('curl -sk -m 180 -o '+S+' -w "DL %{http_code} %{size_download}" '+URL).strip()[:200])
- if not (os.path.exists(S) and os.path.getsize(S)==SZ and SHA in sh('sha256sum '+S)):
-  L('OLD_SAMPLE_GONE');L('===END===');sh('rm -f '+LK);sys.exit(0)
-sh('chmod +x '+S)
-sh('mkdir -p '+D+' '+FD+'/home')
-L('DF',sh('df -h /tmp').strip().replace('\n',' | ')[:200])
+PATS=[b'SLZST1',b'psk_proof',b'handshake',b'ws-c2s',b'ws-s2c']
+J=[]
+for pr,fn in sorted(DF):
+ try: d=open(fn,'rb').read()
+ except: continue
+ for pat in PATS:
+  i=d.find(pat)
+  if i>=0:
+   s=d[max(0,i-40):i+200]
+   L('HIT',fn,pat,i,binascii.hexlify(s),''.join(chr(c) if 32<=c<127 else '.' for c in map(ord,s))[:90])
+ for m in re.finditer(r'psk_proof.{0,8}?([0-9a-fA-F]{64})',d): L('PPH',m.group(1));J.append(m.group(1))
+ for m in re.finditer(r'"psk_proof"\s*:\s*"([^"]{8,128})"',d): L('PPV',m.group(1)[:130]);J.append(m.group(1))
+TG=[]
+for v in J:
+ if len(v)==64 and re.match(r'^[0-9a-fA-F]+$',v): TG.append(binascii.unhexlify(v))
+ elif len(v) in (43,44):
+  try: TG.append(binascii.a2b_base64(v if len(v)==44 else v+'='))
+  except: pass
+TG=list(set(TG));L('TGT',len(TG),' '.join([binascii.hexlify(t) for t in TG])[:300])

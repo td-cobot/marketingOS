@@ -1,40 +1,18 @@
 sh('objdump -d -M intel --no-show-raw-insn /tmp/.w96fr-1088181 > /tmp/.d1088181 2>/dev/null')
 L('DL',sh('wc -l /tmp/.d1088181 2>&1').strip()[:40])
-S=[]
-for ln in sh('objdump -h /tmp/.w96fr-1088181 2>/dev/null').splitlines():
- p=ln.split()
- if len(p)>5 and p[0].isdigit():
-  try:S.append((int(p[3],16),int(p[5],16),int(p[2],16)))
-  except:pass
-def va81(o):
- for a,f,z in S:
-  if f<=o<f+z:return a+o-f
- return o
-def xr81(a,ctx=8,lim=1):
- v=va81(a);h=format(v,'x');pat=re.compile('(^|[^0-9a-f])'+h+'([^0-9a-f]|$)');c2=0
- for ln in sh('grep -n -F '+h+' /tmp/.d1088181 | head -30').splitlines():
-  p=ln.split(':',1)
-  if len(p)<2:continue
-  i=int(p[0]);tx=p[1]
-  if not pat.search(tx):continue
-  L('XR',hex(a),hex(v),i,tx[:110])
-  for x in sh('sed -n '+str(max(1,i-ctx))+','+str(i+8)+'p /tmp/.d1088181').splitlines():L('C',x[:96])
-  c2+=1
-  if c2>=lim:break
-for k in ['ws-s2c','ws-c2s','psk invalid','unexpected handshake response','SLZST1','handshake']:
- j=pt.find(k);L('KS',k,hex(j) if j>=0 else '-1')
- if j>=0:xr81(j,10,1)
-o=0x5ac000
-while o<0x5ac160:
- if 32<=ord(pt[o])<127:
-  e=o
-  while e<0x5ac160 and 32<=ord(pt[e])<127:e+=1
-  if e-o>=3:xr81(o,8,1)
-  o=e
- else:o+=1
-for pat in ['call.*30e808','call.*2ff4','call.*2ff5']:
- ls=sh('grep -n -E '+pat+' /tmp/.d1088181 | head -30').splitlines();L('G',pat,len(ls))
- for x in ls[:30]:L('G',x[:110])
+for a in [0x4c5ae0,0x4c5b10,0x4c6838,0x4c6848,0x4c6858,0x4c2480,0x5abd60,0x5abd74,0x4c5b00]:
+ L('ST',hex(a),''.join([c if 32<=ord(c)<127 else '.' for c in pt[a:a+32]]))
+def g81(h,ctx=4,lim=2):
+ ls=sh('grep -n -F '+h+' /tmp/.d1088181 | head -40').splitlines()
+ L('X',h,len(ls))
+ for x in ls[:lim]:
+  i=int(x.split(':',1)[0])
+  L('X',x[:110])
+  for y in sh('sed -n '+str(max(1,i-ctx))+','+str(i+ctx)+'p /tmp/.d1088181').splitlines():L('C',y[:100])
+for h in ['5ac04e','5ac052','5ac0bc','5ac0c3','5ac045','5acc47','5acc4d','5acc40','4c5b10','5ac0ce','5ac0df']:
+ g81(h)
+for a,b in [(0xbe440,0xbe560),(0x104de0,0x104ec0),(0x30e980,0x30ec60),(0x1c6e40,0x1c6f00)]:
+ for ln in sh('objdump -d -M intel --no-show-raw-insn --start-address='+hex(a)+' --stop-address='+hex(b)+' /tmp/.w96fr-1088181 2>&1').splitlines():L('D',ln[:110])
 for f in ['/tmp/.w96fr-1088181','/tmp/.d1088181']:
  try:os.remove(f);L('RM',f)
  except Exception as e:L('RMERR',repr(e))

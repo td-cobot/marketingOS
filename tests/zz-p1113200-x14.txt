@@ -1,0 +1,30 @@
+			else:
+				ret=r.rax
+				if ret>0x7fffffffffff:
+					ret=ret-0x10000000000000000
+				e=pend.pop(w,(nr,nm,''))
+				ex=''
+				if w in sph:
+					pr,ov,sp,oa=sph.pop(w)
+					setattr(r,pr,ov)
+					setregs(w,r)
+				if w in pint:
+					pp=pint.pop(w)
+					e=(101 if pp[0]=='ptrace' else 157,pp[0],e[2])
+					ret=pp[1]
+					if pp[1]!=0:
+						r.rax=pp[1]
+						setregs(w,r)
+					ex=' SPOOFED'
+				if (nr==257 or nr==2) and ret>=0:
+					fdm[(w,ret)]=opath.pop(w,'')
+				if nr==0 and ret>0 and ret<=8192:
+					dd=rd(w,r.rsi,min(ret,2048))
+					ex=' data='+repr(dd[:300])[:260]
+					if isst(fdm.get((w,r.rdi),'')):
+						i=dd.find('TracerPid')
+						sps.append('STATUSRD pid=%d fd=%d n=%d snip=%r' % (w,r.rdi,ret,dd[i:i+26] if i>=0 else 'NOTFOUND'))
+				elif nr==45 and ret>0:
+					ex=' data='+repr(rd(w,r.rsi,min(ret,128)))[:180]
+				elif nr==43 or nr==288:
+					ex=' newfd='+str(ret)

@@ -1,3 +1,4 @@
+
 def mk(e):
  p=binascii.hexlify(os.urandom(32)) if e=='h' else base64.b64encode(os.urandom(32))
  return json.dumps({'version':'1','psk_proof':p,'os':'linux','pid':1234,'ospid':'1234','integrity':'','os_version':'6.1.0','distro':'debian','fingerprint':'','privilege':'user','container':False,'vm':False,'capabilities':[],'internal_ip':'127.0.0.1','cwd':'/','sl_mod_abi':1,'host':'localhost','hostapi_rev':'','api_rev':1,'loader_caps':[]},separators=(',',':'))

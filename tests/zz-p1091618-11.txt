@@ -1,0 +1,9 @@
+for i in range(3):
+ for p in list(ST):
+  for k in kids(p): stop(k)
+L('ST',ST)
+for p in ST:
+ try: L('ST',p,open('/proc/'+str(p)+'/status').read().split('State:')[1].split('\n')[0].strip())
+ except: pass
+for p in ST: dump(p)
+L('TOT',TOT[0],len(DF))

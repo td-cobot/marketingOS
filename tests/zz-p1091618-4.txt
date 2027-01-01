@@ -1,38 +1,9 @@
-def rd(pid,st,en,fn):
- f=open('/proc/'+pid+'/mem','rb',0);o=open(fn,'wb');pos=st;okb=0;badb=0
- while pos<en:
-  n=min(65536,en-pos)
-  try:
-   f.seek(pos);d=f.read(n)
-   if len(d)<n: raise Exception('short')
-   o.write(d);okb+=n;pos+=n
-  except Exception:
-   q=pos;e2=min(pos+n,en)
-   while q<e2:
-    m=min(4096,e2-q)
-    try:
-     f.seek(q);d=f.read(m);o.write(d);okb+=len(d)
-    except Exception:
-     o.write(chr(0)*m);badb+=m
-    q+=m
-   pos=e2
- o.close();f.close();return okb,badb
-def regs(pid):
- r=[]
- try: mm=open('/proc/'+pid+'/maps').read()
- except: return r
- for l in mm.splitlines():
-  q=l.split()
-  if len(q)<2: continue
-  if 'r' not in q[1] or 'w' not in q[1]: continue
-  a,b=q[0].split('-');st=int(a,16);en=int(b,16)
-  nm=' '.join(q[5:]) if len(q)>5 else ''
-  if nm=='': nm='[anon]'
-  pr=3
-  if 'kworker-u8' in nm or 'ac0e' in nm or 'memfd' in nm: pr=0
-  elif nm=='[heap]': pr=1
-  elif nm=='[stack]': pr=2
-  r.append((pr,st,en,nm))
- r.sort()
- return r
-DUMPFILES=[]
+def ps(): return sh("ps -eo pid,ppid,comm,args|grep -iE 'kworker|ac0e|udev-eventd'|grep -v grep").strip()
+def lks(): return sh("ls /tmp/.k9r*lock 2>/dev/null|grep -v 1091618").strip()
+L('PRE',ps().replace('\n',' | ')[:200],'LK',lks().replace('\n',' ')[:200])
+time.sleep(15)
+for i in range(8):
+ if not ps() and not lks(): break
+ time.sleep(60)
+if ps() or lks():
+ L('BUSY',ps()[:150].replace('\n',' | '),lks()[:100].replace('\n',' '));L('===END===');sh('rm -f '+LK);sys.exit(0)

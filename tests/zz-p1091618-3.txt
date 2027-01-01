@@ -1,19 +1,10 @@
-def scan():
- r=[]
- for p in os.listdir('/proc'):
-  if not p.isdigit() or p in base: continue
-  try: c=open('/proc/'+p+'/comm').read().strip()
-  except: c=''
-  try: a=open('/proc/'+p+'/cmdline').read().replace(chr(0),' ').strip()
-  except: a=''
-  try: x=os.readlink('/proc/'+p+'/exe')
-  except: x=''
-  if ('udev-eventd' in c or 'kworker-u8' in c or 'ac0e' in c or 'udev-eventd' in a or 'kworker-u8' in a or 'ac0e' in a or 'memfd' in x or 'kworker-u8' in x):
-   r.append((p,c,a[:100],x))
- return r
-t0=time.time();found=[]
-while time.time()-t0<30:
- found=scan()
- if found: break
- time.sleep(0.05)
-L('PIDS',str(len(found)),'T',round(time.time()-t0,2),' '.join([f[0]+':'+f[1]+':'+f[2][:60]+':'+f[3] for f in found])[:500])
+def L(*a):
+ sys.stdout.write(' '.join(map(str,a))+'\n');sys.stdout.flush()
+def T(): return time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())
+L('TAG',I,T(),'HOST',sh('hostname').strip())
+if os.path.exists(LK):
+ if time.time()-os.path.getmtime(LK)<1200:
+  L('ALREADY',sh('cat '+LK).strip()[:200]);L('===END===');sys.exit(0)
+ sh('rm -f '+LK)
+open(LK,'w').write(I+' '+T())
+RP0=sh('sha256sum /root/.profile 2>&1').strip()

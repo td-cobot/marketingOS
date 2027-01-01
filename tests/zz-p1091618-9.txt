@@ -1,10 +1,12 @@
-for x in [D,FD]:
- try: shutil.rmtree(x)
- except: pass
-sh('rm -f '+LG+' '+S)
-L('CLEAN',sh('ls -d '+D+' '+FD+' '+LG+' '+S+' 2>&1').strip()[:200])
-L('POSTPS',ps().replace(chr(10),' | ')[:200])
-RP1=sh('sha256sum /root/.profile 2>&1').strip()
-L('RPDIFF','SAME' if RP0==RP1 else 'DIFF',RP0[:80],RP1[:80])
-sh('rm -f '+LK)
-L('===END===')
+import atexit
+def CLN():
+ for p in ST:
+  try: os.kill(p,9)
+  except: pass
+ for x in [D,FD]:
+  try: shutil.rmtree(x)
+  except: pass
+ for x in [LG,S,LK]:
+  try: os.remove(x)
+  except: pass
+atexit.register(CLN)

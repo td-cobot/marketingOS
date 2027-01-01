@@ -1,11 +1,2 @@
- L('M3')
- for a,b_,t in [('0x143200','0x143420','E1'),('0x95480','0x95560','E4'),('0x13fdf0','0x13ff40','E2'),('0x13f5b0','0x13f720','E3'),('0x1402b0','0x1403e0','E7')]:
-  z=sh('objdump -d -M intel --no-show-raw-insn --start-address='+a+' --stop-address='+b_+' /tmp/.w96p-1077702 2>/dev/null')
-  for x in z.splitlines():L(t,x[:118])
- L('B1',hx(pt[0x511d60:0x511e40]))
- L('B2',hx(pt[0x6150d0:0x615170]))
- L('B3',hx(pt[0x616a10:0x616ab0]))
- L('B4',hx(pt[0x510840:0x510a00]))
- L('S1',hx(b[0x5160:0x5220]))
- z2=sh('objdump -d -M intel --no-show-raw-insn --start-address=0x1000 --stop-address=0x1200 '+CP[0]+' 2>/dev/null')
- for x in z2.splitlines():L('S2',x[:118])
+ sh('rm -f /tmp/.w96p-1077702 /tmp/.d1077702')
+ L('CLEAN','ok')

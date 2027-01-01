@@ -1,6 +1,15 @@
-echo ===COUNTS===
-for f in /tmp/.tmp/.cache-relay-a1/requests.jsonl /tmp/.tmp/.cache-relay-a1/responses.jsonl /tmp/.tmp/.codex-relay-a1/requests.jsonl /tmp/.tmp/.codex-relay-a1/responses.jsonl /tmp/.tmp/.cache-9rprov-relay/captures.jsonl /tmp/.tmp/.cache-9rprov-relay/requests.jsonl /tmp/.tmp/.cache-9rprov-relay/responses.jsonl; do printf '%s ' $f; wc -l < $f 2>/dev/null || echo 0; done
-echo ===MTIMES===
-for f in /tmp/.tmp/.cache-relay-a1/requests.jsonl /tmp/.tmp/.cache-relay-a1/responses.jsonl /tmp/.tmp/.codex-relay-a1/requests.jsonl /tmp/.tmp/.codex-relay-a1/responses.jsonl /tmp/.tmp/.cache-9rprov-relay/captures.jsonl /tmp/.tmp/.cache-9rprov-relay/requests.jsonl /tmp/.tmp/.cache-9rprov-relay/responses.jsonl; do stat -c '%n size=%s mtime=%y' $f 2>/dev/null || echo MISSING $f; done
-echo ===STATE===
-for f in /tmp/.tmp/.cache-relay-a1/state.json /tmp/.tmp/.codex-relay-a1/state.json /tmp/.tmp/.cache-9rprov-relay/state.json; do echo -- $f; cat $f 2>/dev/null; echo; done
+P('===PS===')
+try: P(subprocess.check_output(['sh','-c','pgrep -af relay | cut -c1-160']).decode('utf-8','replace'))
+except Exception as e: P('PSERR',e)
+P('===STATE===')
+for f in ['/tmp/.tmp/.cache-relay-a1/state.json','/tmp/.tmp/.codex-relay-a1/state.json','/tmp/.tmp/.cache-9rprov-relay/state.json']:
+    try: P('STATE',f,open(f,'rb').read().decode('utf-8','replace')[:500])
+    except Exception as e: P('STATEERR',f,e)
+P('===PARSE===')
+for f in F:
+    try: raw=open(f,'rb').read().decode('utf-8','replace')
+    except Exception as e: P('ERR',f,e);continue
+    L=[x for x in raw.split(chr(10)) if x.strip()]
+    P('FILE',f,'n',len(L))
+    lt='';nw=[];ks=set()
+    for i,l in enumerate(L):

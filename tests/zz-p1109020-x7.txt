@@ -1,0 +1,26 @@
+ c.snd(''.join(q(s) for s in AA));c.rd(1.0)
+ ac=[s for s in AA if any(t==1 and ss==s for t,l,ss,p in c.f)]
+ print('ACC '+str(len(ac)))
+ c.snd(''.join(wu(s,S) for s in ac));c.rd(0.3)
+ c.snd(wu(0,S*len(ac)));c.rd(0.5)
+ c.snd(''.join(wu(s,M-1) for s in ac));c.rd(0.2)
+ c.snd(st(2));c.rd(0.2)
+ c.snd(wu(0,M));c.rd(0.2)
+ c.snd(st(65535));c.rd(0.2)
+ c.snd(q(si+240));c.rd(0.2)
+ c.snd(pg('N2RCHK01'));c.rd(0.5)
+ n0=len(c.f)
+ try:os.remove(Q)
+ except:pass
+ c.rd(5.0)
+ print('EVENT '+str(len(c.f)-n0))
+ for l in sm(c.f[n0:]):print('EV '+l)
+ c.cls()
+ try:os.kill(pid,9)
+ except:pass
+ print('DONE')
+main()
+PYEOF
+timeout 300 python $E/p.py 2>&1
+echo NGX2R-DONE
+rm -f $E/* 2>/dev/null;rmdir $E 2>/dev/null

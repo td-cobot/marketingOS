@@ -1,0 +1,20 @@
+ def rd(s,n):
+  z=time.time()+n;fd=s.p.stdout.fileno()
+  while time.time()<z:
+   r,_,_=select.select([fd],[],[],0.1)
+   if r:
+    d=os.read(fd,65536)
+    if not d:break
+    if not s.h:s.h=d[:40]
+    s.b+=d;s.ps()
+ def ps(s):
+  while True:
+   if len(s.b)<9:return
+   ln=struct.unpack('>I',chr(0)+s.b[0:3])[0];ty=ord(s.b[3])
+   if ty>9 or ln>0x100000:
+    i=s.b.find(chr(10))
+    if i<0:return
+    s.b=s.b[i+1:];continue
+   if len(s.b)<9+ln:return
+   fl=ord(s.b[4]);si=struct.unpack('>I',s.b[5:9])[0]&0x7fffffff
+   s.f.append((ty,fl,si,s.b[9:9+ln]));s.b=s.b[9+ln:]

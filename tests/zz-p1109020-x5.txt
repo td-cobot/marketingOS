@@ -1,0 +1,20 @@
+ pid=os.fork()
+ if pid==0:
+  try:rl()
+  except:pass
+  os._exit(0)
+ time.sleep(0.4)
+ print('RELAY '+str(pid))
+ S=0
+ for k in (1,2):
+  c=C()
+  c.snd(PF+f(4,0,0,chr(0)+chr(4)+chr(0)+chr(0)+chr(255)+chr(255)));c.rd(2.0)
+  c.snd(f(4,1,0)+q(1));c.rd(3.0)
+  print('B'+str(k)+' h='+c.h.encode('hex'))
+  for l in sm(c.f):print('B'+str(k)+' '+l)
+  if k==1:S=bl(c.f,1)
+  c.cls()
+  if k==1:time.sleep(10)
+ print('S='+str(S))
+ if S<=0:print('NOS');os.kill(pid,9);return
+ time.sleep(5)

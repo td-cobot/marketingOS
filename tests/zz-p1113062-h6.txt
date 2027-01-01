@@ -1,44 +1,10 @@
 #x
-def cj(ins,tag):
- k=0
- for i in range(len(ins)-1):
-  t=ins[i][1]
-  if t.startswith('cmp') and '0x' in t and ins[i+1][1].startswith('j'):
-   k+=1
-   if k<=250: P('CJ%s %x %s | %s'%(tag,ins[i][0],t,ins[i+1][1]))
- P('CJN%s %d'%(tag,k))
-cj(i1,'a');cj(i2,'b')
-def rip(ins,tag):
- k=0
- for i in range(len(ins)):
-  t=ins[i][1]
-  if '[rip' in t:
-   try:
-    d=t.split('[rip')[1].split(']')[0]
-    v=int(d.split('+')[1],16) if '+' in d else -int(d.split('-')[1],16)
-   except: continue
-   tgt=(ins[i+1][0] if i+1<len(ins) else ins[i][0]+7)+v
-   if 0<=tgt<0x8000:
-    k+=1
-    if k<=120: P('RP%s %x %s -> %x'%(tag,ins[i][0],t,tgt))
- P('RPN%s %d'%(tag,k))
-rip(i1,'a')
-def dif(ins,ref):
- m={}
- for ad,t in ref: m[ad]=t
- k=0;tot=0
- for ad,t in ins:
-  if ad<0x6710:
-   if m.get(ad)!=t:
-    tot+=1
-    if k<60: k+=1;P('DF %x | %s | %s'%(ad,t,m.get(ad)))
- P('DFN %d'%tot)
-dif(i1,i2)
-for kw in ['9e51a3c7','76abf1','421','5ff8','6710','771722','9fabffb8','1d5f']:
- k=0
- for ad,t in i1:
-  if kw in t:
-   k+=1
-   if k<=15: P('KW %s %x %s'%(kw,ad,t))
- P('KWN %s %d'%(kw,k))
-print(NL.join(O))
+P('INS %d'%len(ins))
+i=0x4f00
+while i<0x5600:
+ if 32<=ord(a[i])<127:
+  j=i
+  while j<0x5600 and 32<=ord(a[j])<127: j+=1
+  if j-i>=3: P('ST %x %s'%(i,a[i:j]))
+  i=j
+ else: i+=1

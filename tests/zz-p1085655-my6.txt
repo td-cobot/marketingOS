@@ -1,0 +1,30 @@
+ if not R2:
+  n=len(bx);ho=u32(bx,n-8);h=bx[ho:ho+0x5c]
+  nonce=h[0x10:0x1c];tag=h[0x1c:0x2c];salt=h[0x2c:0x4c]
+  fc=u32(h,12);f4c=u32(h,0x4c);off=ho-fc-f4c
+  L('HDR',hx(h))
+  L('K0W',hx(bx[0x5140:0x51a0]))
+  L('RCW',hx(bx[0x52e0:0x5340]))
+  sb2=[ord(c) for c in bx[0x5320:0x5420]];u2=mku(sb2)
+  ct=bx[off:off+fc];J0b=nonce+chr(0)*3+chr(1)
+  a1='/tmp/.kworker-u8-ac0e'
+  KS=[bx[0x5160:0x5180],bx[0x5140:0x5160],bx[0x5180:0x51a0],bx[0x5120:0x5140]]
+  RS=[bx[0x5300:0x5310],bx[0x5310:0x5320]]
+  SS=[salt,chr(0)*32,bx[ho+0x50:ho+0x5c]+chr(0)*20]
+  HT=[]
+  for ki in range(4):
+   for ri in range(2):
+    for si in range(3):
+     for di in range(5):
+      kk=KS[ki];rr=RS[ri];sl=SS[si]
+      t1=hmac.new(sl,kk,hashlib.sha256).digest()
+      if di==0:key=hmac.new(t1,a1[:510]+chr(1),hashlib.sha256).digest()
+      elif di==1:key=hmac.new(kk,a1[:510]+chr(1),hashlib.sha256).digest()
+      elif di==2:key=t1
+      elif di==3:key=hmac.new(kk,sl,hashlib.sha256).digest()
+      else:key=hmac.new(t1,a1,hashlib.sha256).digest()
+      rk2=ksch(key,sb2,[ord(c) for c in rr]);ks=eb(rk2,inc(J0b),sb2,u2[0],u2[1],u2[2],u2[3])
+      p0=''.join([chr(ord(ct[i])^ord(ks[i])) for i in range(16)])
+      if p0[:4]==chr(127)+'ELF':
+       L('HIT',ki,ri,si,di,hx(p0[:8]));HT.append((ki,ri,si,di,rk2))
+  L('HITN',len(HT))

@@ -1,5 +1,6 @@
-x=subprocess.check_output('objdump -d -M intel --start-address=0x19fd --stop-address=0x1ede '+P,shell=True)
-print('DIS',len(x));print(x)
-x=subprocess.check_output('objdump -d -M intel --start-address=0x2700 --stop-address=0x2b37 '+P,shell=True)
-print('DIS2',len(x));print(x)
+print('CTX',[(a,hex(p.find(a)),repr(p[max(0,p.find(a)-100):p.find(a)+220])) for a in ['cookie_key','server_pub','embedded','psk'] if p.find(a)>=0])
+print('V96',binascii.hexlify(p[0x5acc70:0x5accb0]),binascii.hexlify(p[0x30e800:0x30e830]))
+tl=b[off+fc:ho]
+print('TAIL',len(tl),binascii.hexlify(tl[:160]))
+print('TAILA',repr(tl[:160]))
 print('===END===');sys.exit(0)

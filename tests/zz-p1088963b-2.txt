@@ -1,10 +1,2 @@
-import hmac,hashlib
-print('CTXD',[(a,p.count(a),hex(p.find(a)),repr(p[max(0,p.find(a)-150):p.find(a)+400])) for a in ['DEFAULT','RUNTIME_KEY','cookie_key','server_pub'] if p.find(a)>=0])
-print('STR4E2',repr(p[0x4e2600:0x4e2d00]))
-print('STR5107',repr(p[0x510700:0x510900]))
-tl=b[off+fc:ho]
-print('TLFIND',p.find(tl[:32]),p.find(tl[16:48]))
-print('HM1',binascii.hexlify(hmac.new(key,b[off:off+fc],hashlib.sha256).digest()))
-print('SHA',binascii.hexlify(hashlib.sha256(b[off:off+fc]).digest()))
-print('TAILHEX',binascii.hexlify(tl))
+print(subprocess.check_output('objdump -d -M intel --start-address=0x307064 --stop-address=0x307300 '+D+'p.bin',shell=True))
 print('===END===');sys.exit(0)

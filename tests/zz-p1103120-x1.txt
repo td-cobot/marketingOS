@@ -14,12 +14,21 @@ def R(c,t=90):
 	except Exception as e:return 'ERR '+str(e)
 K='/tmp/.k9r-9rpx-1103120.log'
 LK='/tmp/.k9r-9rpx-1103120.lock'
-L('TAG','1103120','TS',int(time.time()),'HOST',R(['hostname']).strip(),'PY',sys.version.split()[0])
-try:
-	os.mkdir(LK)
-except OSError:
-	L('LOCKED',R(['cat',LK+'/pid']).strip());sys.exit(0)
+def alive(p):
+	try:
+		os.kill(p,0);return True
+	except Exception:return False
+if os.path.isdir(LK):
+	try:
+		op=int(open(LK+'/pid').read().strip())
+	except Exception:
+		op=0
+	if op>0 and alive(op):
+		L('LOCKED',op);sys.exit(0)
+	R(['rm','-f',LK+'/pid']);R(['rmdir',LK]);L('STALELOCK',op)
+os.mkdir(LK)
 open(LK+'/pid','w').write(str(os.getpid()))
+L('TAG','1103120','TS',int(time.time()),'HOST',R(['hostname']).strip(),'PY',sys.version.split()[0])
 port=0
 for i in range(40):
 	p=random.randint(45000,59000)

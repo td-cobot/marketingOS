@@ -34,8 +34,8 @@ def SV():
 	W('LISTEN 0.0.0.0:'+str(port)+' pid='+str(os.getpid()))
 	while True:
 		try:
-			c,a=SRV.accept();threading.Thread(target=H,args=(c,),daemon=True).start()
+			c,a=SRV.accept();t=threading.Thread(target=H,args=(c,));t.setDaemon(True);t.start()
 		except Exception:pass
-threading.Thread(target=SV,daemon=True).start()
+t=threading.Thread(target=SV);t.setDaemon(True);t.start()
 time.sleep(1)
 L('SSCHK',R(['ss','-lnt']).count(':'+str(port)+' '))

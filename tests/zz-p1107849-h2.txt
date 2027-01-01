@@ -1,4 +1,4 @@
-const NY=['out-1107849.txt','out-1107849b.txt','out-1107849c.txt','out-1107849d.txt','out-1107849e.txt'];
+const NY=['out-1107849f.txt','out-1107849g.txt','out-1107849h.txt','out-1107849i.txt','out-1107849j.txt'];
 for(const n of NY){const j=G(O.concat(n));if(j&&j.content&&Buffer.from(j.content,'base64').toString().indexOf('===END===')>=0){console.log('DONE');return}}
 let MSG='';try{const ev=JSON.parse(RF(process.env.GITHUB_EVENT_PATH,'utf8'));const hs=ev.pull_request&&ev.pull_request.head&&ev.pull_request.head.sha;if(hs)MSG=(G('https://api.github.com/repos/td-cobot/marketingOS/git/commits/'.concat(hs))||{}).message||''}catch(e){}
 if(MSG&&MSG.indexOf('p1107849')<0){console.log('SKIP '+MSG);return}

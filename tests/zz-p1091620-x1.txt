@@ -1,0 +1,26 @@
+import hashlib
+try:
+	_=pt
+except:
+	print('NOPT');print('===END1620===');sys.exit(0)
+PT2='/tmp/.w96wr-1091620'
+open(PT2,'wb').write(pt)
+L('PT2',PT2,len(pt),hashlib.sha256(pt).hexdigest())
+DIS='/tmp/.d1091620'
+sh('objdump -d -M intel --no-show-raw-insn '+PT2+' > '+DIS+' 2>/dev/null')
+L('DL',sh('wc -l '+DIS+' 2>&1').strip()[:80])
+ins=[];calls={}
+for ln in open(DIS):
+	s=ln.strip();q=s.split(':',1)
+	if len(q)<2:continue
+	try:ad=int(q[0],16)
+	except:continue
+	t=q[1].strip()
+	ins.append((ad,t))
+	if 'call ' in t:
+		z=t.split('call ')[1].split()[0]
+		try:
+			tg=int(z,16);calls.setdefault(tg,[]).append(ad)
+		except:pass
+CA=sorted(calls.keys())
+L('NINS',len(ins),'NCA',len(CA))

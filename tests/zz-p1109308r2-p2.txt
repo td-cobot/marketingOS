@@ -1,0 +1,25 @@
+r=sh('which python3 node openssl; python3 -c '+chr(34)+'import cryptography;print(1)'+chr(34)+' 2>&1 | head -2')
+L('ENV',r[:200])
+RG2=[('HA',0x141800,0x141b60),('K6',0x13f6a0,0x13f800),('P1',0x140100,0x1401f0)]
+O2={};G2=[];FS2=[]
+for ln in open(D+'/d.txt'):
+ ln=ln.rstrip()
+ if '9e51a3c7' in ln: G2.append(ln[:110])
+ if ln.endswith('>:'): FS2.append(ln.strip()[:80])
+ if not ln or ln[0] not in ' '+chr(9)+'0123456789abcdef': continue
+ k=ln.find(':')
+ if k<0: continue
+ try: v=int(ln[:k].strip(),16)
+ except: continue
+ for nm,a,z in RG2:
+  if a<=v<z: O2.setdefault(nm,[]).append(ln[:110]); break
+for nm,a,z in RG2:
+ xs=O2.get(nm,[])
+ L('RG2',nm,len(xs))
+ for x in xs: L(nm,x)
+L('G2',len(G2))
+for x in G2[:30]: L('G',x)
+for x in FS2:
+ try: va=int(x.split()[0],16)
+ except: continue
+ if 0x13a000<=va<0x142000: L('F2',x)

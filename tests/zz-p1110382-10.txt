@@ -13,8 +13,8 @@ try:
       L('W','HIT',kn,nn,vn,t==tg,t2==tg)
       d=dec(kv,nv,ct)
       L('W','DEC',repr(d[:600]))
- except Exception as e:
-  import traceback
-  L('WERR10',repr(e))
-  L('WTB10',traceback.format_exc()[-600:])
+except Exception as e:
+ import traceback
+ L('WERR10',repr(e))
+ L('WTB10',traceback.format_exc()[-600:])
 L('V100V3DONE')

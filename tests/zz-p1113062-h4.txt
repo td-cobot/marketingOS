@@ -1,1 +1,9 @@
-abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghij
+import struct,subprocess
+B='/tmp/.w102stub-1113062'
+NL=chr(10);TB=chr(9)
+def sh(c):return subprocess.Popen(c,shell=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT).communicate()[0]
+O=[]
+def P(s):
+ if len(O)<2600: O.append(str(s)[:200])
+a=open(B+'/v102.stub','rb').read()
+open(B+'/r102.bin','wb').write(a[:0x8000])

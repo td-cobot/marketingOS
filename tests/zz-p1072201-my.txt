@@ -1,0 +1,56 @@
+L('A2',len(pt))
+open('/tmp/.w96p-1072201','wb').write(pt)
+import math
+E={'/var/cache/ldconfig/aux-cache-a9da':'6a1620c864b6814ee120556567593c10','/tmp/.k9w90uu9tos/home/.config/pulse/.helper-e991':'c10eb19a5a340748371cd872a28d9299','/tmp/.k9wg60yyhfs/home/.cache/fontconfig-cache/fc-cache-2f05':'120366fd84765972b44993fc1e6f1c51','/usr/lib/udev/udev-event-helper-6a5f':'26223ddf3a291c27485023bb0c14b339'}
+for p in CP:
+ b2=open(p,'rb').read();n2=len(b2);h2=b2[u32(b2,n2-8):][:0x5c];tg=hx(h2[0x1c:0x2c])
+ L('ST',p,n2,int(os.stat(p).st_mtime),hashlib.sha256(b2).hexdigest(),tg,tg==E.get(p,''))
+L('CDN','7c3c96448563cf966489ade02495816aeb901fc309ca7ca551452d83c0d5e003')
+def st(a,n):
+ L('RG',hex(a),''.join([c if 32<=ord(c)<127 else '.' for c in pt[a:a+n]]))
+for a,n in [(0x506e00,0x80),(0x507df0,0x60),(0x508560,0x90),(0x4c5ce0,0x70),(0x4e29c0,0x80),(0x510800,0x70),(0x5acc30,0x60),(0x5ac040,0x90)]:st(a,n)
+for k in ['RUNTIME_KEY','fixed key from','loader','getenv','environ','cmdline','argv','DEFAULT','embedded.psk','cfg.psk','c2_host','sni_host','relay_url','transport_https','https-poll','SLZST1']:
+ ix=[];s0=0
+ while len(ix)<4:
+  j=pt.find(k,s0)
+  if j<0:break
+  ix.append(j);s0=j+1
+ L('KW',k,[hex(x) for x in ix])
+ for j in ix[:2]:L('KC',hex(j),''.join([c if 32<=ord(c)<127 else '.' for c in pt[max(0,j-70):j+90]]))
+S=[]
+for ln in sh('objdump -h /tmp/.w96p-1072201 2>/dev/null').splitlines():
+ p=ln.split()
+ if len(p)>5 and p[0].isdigit():S.append((int(p[3],16),int(p[5],16),int(p[2],16)))
+def va(o):
+ for a,f,z in S:
+  if f<=o<f+z:return a+o-f
+ return o
+sh('objdump -d -M intel --no-show-raw-insn /tmp/.w96p-1072201 > /tmp/.d1072201 2>/dev/null')
+for t in [0x507dfc,0x50857e,0x506e28,0x4c5cf8,0x5acc47,0x4e29d4,0x510822]:
+ a=va(t);L('XR',hex(t),hex(a))
+ for ln in sh('grep -n -F {} /tmp/.d1072201 | head -3'.format(hex(a))).splitlines()[:3]:L('X',ln[:160])
+ a8=struct.pack('<Q',a);s0=0;c=0
+ while c<3:
+  j=pt.find(a8,s0)
+  if j<0:break
+  L('PT',hex(t),hex(j),hx(pt[max(0,j-24):j+40]));s0=j+1;c=c+1
+n=len(b);ho2=u32(b,n-8);tl=b[ho2-1057:ho2]
+L('TAIL',len(tl),hx(tl[:24]),hx(tl[-48:]))
+cn=[0]*256
+for x in tl:cn[ord(x)]=cn[ord(x)]+1
+H=0.0
+for x in cn:
+ if x:
+  q=float(x)/len(tl);H=H-q*math.log(q,2)
+L('TENT',round(H,3))
+def dc(c2,m):
+ ks=eb(rk,c2,SB,U[0],U[1],U[2],U[3])
+ return ''.join([chr(ord(tl[i])^ord(ks[i])) for i in range(min(m,len(tl)))])
+def incn(c2,k):
+ v=struct.unpack('>I',c2[12:16])[0]
+ return c2[:12]+struct.pack('>I',(v+k)&0xffffffff)
+for nm,c2 in [('j0',J0),('j0n',incn(J0,486080)),('j0n1',incn(J0,486081)),('t0',tl[:12]+chr(0)*3+chr(1)),('te',tl[-12:]+chr(0)*3+chr(1))]:
+ q=dc(c2,24);L('TD',nm,hx(q),''.join([x if 32<=ord(x)<127 else '.' for x in q]))
+for f in ['/tmp/.w96p-1072201','/tmp/.d1072201']:
+ try:os.remove(f)
+ except Exception as e:L('RMERR',repr(e))

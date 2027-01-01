@@ -1,45 +1,33 @@
-import os,struct,subprocess
+import struct,subprocess,hashlib
 B='/tmp/.w102stub-1113062'
 NL=chr(10);TB=chr(9)
 def sh(c):return subprocess.Popen(c,shell=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT).communicate()[0]
 def U(b,o,f):return struct.unpack(f,b[o:o+struct.calcsize(f)])[0]
 O=[]
-def P(s):O.append(str(s))
+def P(s):
+ if len(O)<2600: O.append(str(s)[:220])
 a=open(B+'/v102.stub','rb').read()
 c=open(B+'/v96.stub','rb').read()
 P('LEN %d %d'%(len(a),len(c)))
-n=U(a,0x38,'<H');p=U(a,0x20,'<Q');dl=0
-for i in range(n):
- o=p+i*56
- P('PH%d t=%d off=%x va=%x fsz=%x fl=%x'%(i,U(a,o,'<I'),U(a,o+8,'<Q'),U(a,o+16,'<Q'),U(a,o+32,'<Q'),U(a,o+4,'<I')))
- if U(a,o,'<I')==1 and dl==0: dl=U(a,o+16,'<Q')-U(a,o+8,'<Q')
-P('DL %x'%dl)
-def slist(b):
- out=[];i=0;n=len(b)
- while i<n:
-  j=i
-  while j<n and 32<=ord(b[j])<127: j+=1
-  if j-i>=4: out.append((i,b[i:j]))
-  i=j+1 if j==i else i
- return out
-for o,s in slist(a): P('S %x %s'%(o,s))
-open(B+'/raw.bin','wb').write(a)
-t=sh('objdump -D -b binary -m i386:x86-64 -M intel '+B+'/raw.bin 2>&1').split(NL)
-P('DISN %d'%len(t))
-for x in t[:4]: P('DH '+x)
-ins=[]
-for l in t:
- ps=l.split(TB)
- if len(ps)<2: continue
- h=ps[0].strip().rstrip(':')
- try: ad=int(h,16)
- except: continue
- txt=ps[-1].strip()
- if txt: ins.append((ad,txt))
-P('INS %d'%len(ins))
-def w(i,b0,a0):
+P('SHA1 %s %s'%(hashlib.sha1(a[:0x6710]).hexdigest(),hashlib.sha1(c[:0x6710]).hexdigest()))
+P('ENTRY %x %x'%(U(a,0x18,'<Q'),U(c,0x18,'<Q')))
+P('PH %x %x %d %d'%(U(a,0x20,'<Q'),U(c,0x20,'<Q'),U(a,0x38,'<H'),U(c,0x38,'<H')))
+P('TRL %s %s'%(a[-8:].encode('hex'),c[-8:].encode('hex')))
+open(B+'/r102.bin','wb').write(a[:0x8000])
+open(B+'/r96.bin','wb').write(c[:0x8000])
+def dis(fn):
+ t=sh('objdump -D -b binary -m i386:x86-64 -M intel '+B+'/'+fn+' 2>&1').split(NL)
+ ins=[]
+ for l in t:
+  ps=l.split(TB)
+  if len(ps)<2: continue
+  try: ad=int(ps[0].strip().rstrip(':'),16)
+  except: continue
+  tx=ps[-1].strip()
+  if tx: ins.append((ad,tx))
+ return ins
+i1=dis('r102.bin');i2=dis('r96.bin')
+P('INS %d %d'%(len(i1),len(i2)))
+def w(ins,i,b0,a0):
  for j in range(max(0,i-b0),min(len(ins),i+a0)): P('%x: %s'%(ins[j][0],ins[j][1]))
  P('--')
-for i in range(len(ins)):
- if ins[i][0]==0x1d5f:
-  w(i,2,40);break

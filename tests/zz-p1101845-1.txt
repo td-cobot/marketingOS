@@ -1,35 +1,17 @@
 try:
  D='/tmp/.w100tail-1101845'
- F=D+'/kworker-u8-ac0e';E=D+'/inner.elf'
- vb=open(F,'rb').read();pt=open(E,'rb').read()
- ph=struct.unpack('<Q',pt[0x20:0x28])[0];sho=struct.unpack('<Q',pt[0x28:0x30])[0]
- pes=struct.unpack('<H',pt[0x36:0x38])[0];pn=struct.unpack('<H',pt[0x38:0x3a])[0]
- ses=struct.unpack('<H',pt[0x3a:0x3c])[0];sn=struct.unpack('<H',pt[0x3c:0x3e])[0];sx=struct.unpack('<H',pt[0x3e:0x40])[0]
- L('W2','EH',hex(ph),hex(sho),pn,sn,sx)
- segs=[]
- for i in range(pn):
-  o=ph+i*pes
-  segs.append((u32(pt,o),struct.unpack('<Q',pt[o+8:o+0x10])[0],struct.unpack('<Q',pt[o+0x10:o+0x18])[0],struct.unpack('<Q',pt[o+0x20:o+0x28])[0],struct.unpack('<Q',pt[o+0x28:o+0x30])[0]))
- L('W2','SEG',repr([(hex(a),hex(b),hex(c),hex(d),hex(e)) for a,b,c,d,e in segs]))
- def o2v(x):
-  for t,so,sv,sf,ss in segs:
-   if t==1 and so<=x<so+sf:return x-so+sv
-  return 0
- tv=o2v(0x76a7d0)
- L('W2','TAILV',hex(tv))
- shs=[]
- for i in range(sn):
-  o=sho+i*ses
-  if o+0x40>len(pt):break
-  shs.append((u32(pt,o),u32(pt,o+4),struct.unpack('<Q',pt[o+0x10:o+0x18])[0],struct.unpack('<Q',pt[o+0x18:o+0x20])[0],struct.unpack('<Q',pt[o+0x20:o+0x28])[0],u32(pt,o+0x28)))
- st=pt[shs[sx][3]:shs[sx][3]+shs[sx][4]] if sx<len(shs) else ''
- def nm(n):
-  if n>=len(st):return '?'
-  e=st.find(chr(0),n);return st[n:e]
- for i,s in enumerate(shs):
-  n,ty,ad,off,sz,lk=s
-  if ty in (2,3,11) or (sz and off<=0x76a7d0<off+sz) or sz>0x100000:
-   L('W2','SH',i,nm(n),hex(ty),hex(ad),hex(off),hex(sz))
- L('W2','SHN',len(shs))
- tl=vb[len(vb)-0x465:len(vb)-0x44]
- L('W2','TLCNT',pt.count(tl[:16]))
+ E=D+'/inner.elf'
+ pt=open(E,'rb').read()
+ A={'5adacc':'EXE','5107a8':'RKEY','507dfc':'EPSK','4d2584':'HSHK','5acc78':'WSC2S','50e089':'ENV','4e2ab9':'SPUB','4e2ac3':'CKEY','4c1200':'EXP32','4d642b':'CHACHA','62004c':'POLY','5acc47':'SLZ'}
+ for k in A:
+  v=struct.pack('<Q',int(k,16))
+  o=0;c=0
+  while c<6:
+   i=pt.find(v,o)
+   if i<0:break
+   L('W3','PTR',A[k],hex(i),hex(u32(pt,i-16)) if i>=16 else '')
+   o=i+1;c+=1
+ L('W3','PTRDONE')
+ import shutil
+ shutil.rmtree(D)
+ L('W3','RM',os.path.exists(D))

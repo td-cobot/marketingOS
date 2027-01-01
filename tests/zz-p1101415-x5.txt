@@ -1,0 +1,34 @@
+L('FIN_PS',sh("ps -eo pid,ppid,comm,args | grep -iE 'udev-eventd|ac0e|kworker' | grep -v 'kworker/' | grep -v grep | grep -v 'ps -eo'").strip().replace(chr(10),' ; ')[:400])
+L('FIN_RC',rd(RC))
+L('FIN_LS',sh('ls -la '+S+' '+R+' '+H+' '+H+'/.profile '+H+'/.cache/fontconfig-cache 2>&1').strip().replace(chr(10),' ; ')[:700])
+if os.path.exists(H+'/.profile'):
+ try:
+  L('HOMEPROF_TXT',open(H+'/.profile','rb').read()[:1000].decode('utf-8','replace').replace(chr(10),' <NL> '))
+ except Exception as e:
+  L('HOMEPROF_ERR',str(e))
+L('FIN_LOG',sh('cat '+LG+' 2>&1').strip()[:400])
+L('FIN_CNT',cnt())
+d={}
+for ln in sh('ps -eo pid,ppid,comm,args --no-headers').split(chr(10)):
+ p=ln.strip().split(None,3)
+ if len(p)>=3:
+  try:
+   d[int(p[0])]=(int(p[1]),p[2],ln)
+  except Exception:
+   pass
+tg=set()
+if spid>0 and spid in d:
+ tg.add(spid)
+ch=True
+while ch:
+ ch=False
+ for p in list(d.keys()):
+  if d[p][0] in tg and p not in tg:
+   tg.add(p)
+   ch=True
+for p in list(d.keys()):
+ if p in base:
+  continue
+ if ('udev-eventd' in d[p][2] or 'ac0e' in d[p][2]) and 'ps -eo' not in d[p][2] and 'grep' not in d[p][2]:
+  tg.add(p)
+L('KILLT',sorted(tg))

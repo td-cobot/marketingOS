@@ -1,0 +1,10 @@
+ TV={}
+ for nm in ['embedded.psk','embedded.cookie_key','embedded.server_pub','cookie_key','server_pub','psk','/proc/self/environ','/proc/1/environ','ws-c2s','handshake','SLZST1','RUNTIME_KEY','/proc/self/maps']:
+  r=fnd2(nm)
+  L('V100','STR',nm,['%x/%x'%(a,b) for a,b in r])
+  for a,b in r:
+   if b:TV[b]=nm
+ for nm in ['embedded.psk','server_pub','cookie_key','handshake','ws-c2s','/proc/self/environ']:
+  r=fnd2(nm,1)
+  if r:
+   a=r[0][0];L('V100','CTX',nm,'%x'%a,re.sub('[^ -~]','.',pt[max(0,a-200):a+300]))

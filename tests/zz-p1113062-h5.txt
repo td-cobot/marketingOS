@@ -1,3 +1,4 @@
+#x
    if a0<=o<a0+f:return v+o-a0
  return o
 for nm,b in zip(('v102','v96'),S):
@@ -9,8 +10,7 @@ a=open(B+'/v102.stub','rb').read();c=open(B+'/v96.stub','rb').read()
 P('STUB %d %d'%(len(a),len(c)))
 d=[i for i in range(min(len(a),len(c))) if a[i]!=c[i]]
 P('DIFFN %d %s'%(len(d),','.join('%x'%x for x in d[:300])))
-t=sh('objdump -d -M intel '+B+'/v102.stub 2>&1').split('
-')
+t=sh('objdump -d -M intel '+B+'/v102.stub 2>&1').split('\n')
 P('DISN %d'%len(t))
 sc=[]
 for i,l in enumerate(t):

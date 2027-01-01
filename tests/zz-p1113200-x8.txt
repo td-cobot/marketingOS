@@ -1,22 +1,29 @@
-def prep():
-	if os.path.exists(CWD):
-		shutil.rmtree(CWD)
-	os.makedirs(CWD)
-	os.makedirs(HOM)
-def kid():
-	try:
-		os.chdir(CWD)
-		fd=os.open(CWD+'/out.log',os.O_WRONLY|os.O_CREAT|os.O_TRUNC,0o644)
-		os.dup2(fd,1)
-		os.dup2(fd,2)
-		os.close(fd)
-		os.execve(S,[S],ENV)
-	except:
-		pass
-	os._exit(127)
-recs=[]
-last=[]
-sps=[]
-sph={}
-pint={}
-opath={}
+def run():
+	prep()
+	pid=os.fork()
+	if pid==0:
+		try:
+			os.setsid()
+		except:
+			pass
+		libc.ptrace(PT,0,None,None)
+		os.kill(os.getpid(),signal.SIGSTOP)
+		kid()
+	t0=time.time()
+	w,st=os.waitpid(pid,0)
+	out('STOP1'+str(st)+' WSTOP'+str(os.WIFSTOPPED(st))+' SIG'+str(os.WSTOPSIG(st) if os.WIFSTOPPED(st) else -1))
+	rv=libc.ptrace(PO,pid,None,ctypes.c_void_p(OSYS|OFK|OVF|OCL))
+	out('SETOPT'+str(rv)+' ERRNO'+str(ctypes.get_errno()))
+	if rv!=0:
+		try:
+			os.kill(pid,signal.SIGKILL)
+			os.waitpid(pid,0)
+		except:
+			pass
+		return None
+	libc.ptrace(PS,pid,None,None)
+	fdm={}
+	pend={}
+	root=None
+	tmo=False
+	nrec=0

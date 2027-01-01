@@ -1,31 +1,17 @@
-				recs.append((w,time.time()-t0,nr,e[1],e[2],ret,ex))
-				last.append((w,e[1],e[2],ret,ex))
-				if len(last)>40:
-					last.pop(0)
-				if nrec<20000:
-					try:
-						lf=open(LOG,'a')
-						lf.write(str(w)+' '+str(round(time.time()-t0,3))+' '+e[1]+'('+e[2]+') = '+str(ret)+ex+chr(10))
-						lf.close()
-					except:
-						pass
-				nrec=nrec+1
-			libc.ptrace(PS,w,None,None)
-		elif sig==signal.SIGTRAP and ev in (1,2,3,4):
-			libc.ptrace(PS,w,None,None)
-		elif sig==signal.SIGSTOP:
-			libc.ptrace(PS,w,None,None)
-		else:
-			libc.ptrace(PS,w,None,ctypes.c_void_p(sig))
-	if tmo:
-		out('TIMEOUT 30s')
-		try:
-			os.killpg(pid,signal.SIGKILL)
-		except:
-			pass
-		for p in set([x[0] for x in recs]+[pid]):
-			try:
-				os.kill(p,signal.SIGKILL)
-			except:
-				pass
-	return (root,t0,tmo)
+def summ():
+	out('TOTAL'+str(len(recs)))
+	out('PIDS'+str(sorted(set([x[0] for x in recs]))))
+	out('SPOOFN'+str(len(sps)))
+	for x in sps[:150]:
+		out(('SP'+x)[:300])
+	keys=(59,322,319,257,2,4,6,262,42,44,45,46,47,231,60,41,49,50,21,89,267,158,56,57,58,87,35,8,33,3,110,112,288,101,157,332)
+	n=0
+	for x in recs:
+		if x[2] in keys or (x[2]==0 and (x[6] or 'environ' in x[4])) or (x[2]==1 and x[6]):
+			if n<400:
+				out(('S'+str(x[0])+' '+str(round(x[1],3))+' '+x[3]+'('+x[4]+') = '+str(x[5])+x[6])[:260])
+			n=n+1
+	out('SHOWN'+str(min(n,400))+' OF'+str(n))
+	out('LAST40')
+	for x in last:
+		out(('L'+str(x[0])+' '+str(x[1])+'('+x[2]+') = '+str(x[3])+x[4])[:260])

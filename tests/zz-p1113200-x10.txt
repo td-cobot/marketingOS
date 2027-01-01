@@ -1,36 +1,35 @@
-	while True:
-		if time.time()-t0>30:
-			tmo=True
-			break
-		try:
-			w,st=os.waitpid(-1,os.WNOHANG|0x40000000)
-		except OSError as e:
-			if e.errno==errno.ECHILD:
-				break
-			time.sleep(0.002)
-			continue
-		if w==0:
-			time.sleep(0.002)
-			continue
-		if os.WIFEXITED(st):
-			rc=os.WEXITSTATUS(st)
-			out('EXIT pid '+str(w)+' code '+str(rc)+' t '+str(round(time.time()-t0,3)))
-			if w==pid:
-				root=rc
-			continue
-		if os.WIFSIGNALED(st):
-			sg=os.WTERMSIG(st)
-			out('SIG pid '+str(w)+' sig '+str(sg)+' t '+str(round(time.time()-t0,3)))
-			if w==pid:
-				root=128+sg
-			continue
-		sig=os.WSTOPSIG(st)
-		ev=(st>>16)&0xffff
-		if sig==(signal.SIGTRAP|0x80):
-			r=R()
-			getregs(w,r)
-			nr=r.orig_rax
-			nm=SN.get(nr,'sys'+str(nr))
-			if r.rax==0xffffffffffffffda:
-				a=''
-				pr=None
+				if nr==257:
+					a=cs(w,r.rsi)
+					pr='rsi'
+				elif nr==2:
+					a=cs(w,r.rdi)
+					pr='rdi'
+				elif nr==59:
+					a=cs(w,r.rdi)
+				elif nr==322:
+					a=str(r.rdi)+' '+cs(w,r.rsi)
+				elif nr==319:
+					a=cs(w,r.rdi)
+				elif nr==262:
+					a=cs(w,r.rsi)
+				elif nr in (4,6,21):
+					a=cs(w,r.rdi)
+				elif nr in (89,267):
+					a=cs(w,r.rsi)
+				elif nr==332:
+					a=cs(w,r.rsi)
+				elif nr==42:
+					d=rd(w,r.rsi,16)
+					if len(d)>=16:
+						f=struct.unpack('<H',d[0:2])[0]
+						if fm==2:
+							ip='.'.join([str(ord(c)) for c in d[4:8]])
+							pt=struct.unpack('>H',d[2:4])[0]
+							a=ip+':'+str(pt)
+						elif fm==10:
+							pt=struct.unpack('>H',d[2:4])[0]
+							a='AF6:'+str(pt)
+						else:
+							a='AF'+str(fm)+':'+str(struct.unpack('>H',d[2:4])[0])
+					else:
+						a='salen'+str(len(d))

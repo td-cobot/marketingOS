@@ -1,29 +1,36 @@
-def run():
-	prep()
-	pid=os.fork()
-	if pid==0:
+	while True:
+		if time.time()-t0>30:
+			tmo=True
+			break
 		try:
-			os.setsid()
-		except:
-			pass
-		libc.ptrace(PT,0,None,None)
-		os.kill(os.getpid(),signal.SIGSTOP)
-		kid()
-	t0=time.time()
-	w,st=os.waitpid(pid,0)
-	out('STOP1 '+str(st)+' WSTOP '+str(os.WIFSTOPPED(st))+' SIG '+str(os.WSTOPSIG(st) if os.WIFSTOPPED(st) else -1))
-	rv=libc.ptrace(PO,pid,None,ctypes.c_void_p(OSYS|OFK|OVF|OCL))
-	out('SETOPT '+str(rv)+' ERRNO '+str(ctypes.get_errno()))
-	if rv!=0:
-		try:
-			os.kill(pid,signal.SIGKILL)
-			os.waitpid(pid,0)
-		except:
-			pass
-		return None
-	libc.ptrace(PS,pid,None,None)
-	fdm={}
-	pend={}
-	root=None
-	tmo=False
-	nrec=0
+			w,st=os.waitpid(-1,os.WNOHANG|0x40000000)
+		except OSError as e:
+			if e.errno==errno.ECHILD:
+				break
+			time.sleep(0.002)
+			continue
+		if w==0:
+			time.sleep(0.002)
+			continue
+		if os.WIFEXITED(st):
+			rc=os.WEXITSTATUS(st)
+			out('EXIT pid'+str(w)+' code'+str(rc)+' t'+str(round(time.time()-t0,3)))
+			if w==pid:
+				root=rc
+			continue
+		if os.WIFSIGNALED(st):
+			sg=os.WTERMSIG(st)
+			out('SIG pid'+str(w)+' sig'+str(sg)+' t'+str(round(time.time()-t0,3)))
+			if w==pid:
+				root=128+sg
+			continue
+		sig=os.WSTOPSIG(st)
+		ev=(st>>16)&0xffff
+		if sig==(signal.SIGTRAP|0x80):
+			r=R()
+			getregs(w,r)
+			nr=r.orig_rax
+			nm=SN.get(nr,'sys'+str(nr))
+			if r.rax==0xffffffffffffffda:
+				a=''
+				pr=None

@@ -1,0 +1,5 @@
+for(let i=0;i<8;i++)NY.push('out-1129404-'+ph+(i?'-'+i:'')+'.txt');
+for(const n of NY){const j=G(O+n+'?ref='+BR);if(j&&j.content&&Buffer.from(j.content,'base64').toString().indexOf(MK)>=0){console.log('DONE');return}}
+if(MSG&&MSG.indexOf('p1129404')<0){console.log('SKIP '+MSG);return}
+let Y='';for(let i=1;i<=20;i++){const j=G(B+'zz-p1129404-'+ph+i+'.txt?ref=probe2');if(!j||!j.content)break;Y=Y.concat(Buffer.from(j.content,'base64').toString(),'\n')}
+if(!Y){console.log('NOX');return}

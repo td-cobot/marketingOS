@@ -1,14 +1,14 @@
 def run():
-	prep()()
-	pid=os.fork()()
+	prep()
+	pid=os.fork()
 	if pid==0:
 		try:
-			os.setsid()()
+			os.setsid()
 		except:
 			pass
 		libc.ptrace(PT,0,None,None)
-		kid()()
-	t0=time.time()()
+		kid()
+	t0=time.time()
 	w,st=os.waitpid(pid,0)
 	out('STOP1 '+str(st)+' WSTOP '+str(os.WIFSTOPPED(st))+' SIG '+str(os.WSTOPSIG(st) if os.WIFSTOPPED(st) else -1)+' PID '+str(w))
 	if not os.WIFSTOPPED(st):

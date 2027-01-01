@@ -1,0 +1,1 @@
+const N2=['out-1113062p.txt','out-1113062q.txt','out-1113062r.txt','out-1113062s.txt','out-1113062t.txt'];let Y='';for(let i=4;i<=8;i++){const t=g('zz-p1113062-h'+i+'.txt');if(!t){console.log('MISS '+i);break}Y=Y.concat(t,N)}

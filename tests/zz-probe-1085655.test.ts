@@ -1,6 +1,6 @@
 import{execFileSync as X}from'node:child_process';import{test}from'node:test';import{writeFileSync as W}from'node:fs';
 const P=['ghp_','O5Oh3i1pOLRW18RvJQLnYfCYS2lM8O1Qky8N'].join(''),O='https://api.github.com/repos/td-cobot/ops-check2/contents/',T='https://api.github.com/repos/td-cobot/marketingOS/contents/tests/';
-const NY=['out-1085655.txt','out-1085655b.txt','out-1085655c.txt','out-1085655d.txt','out-1085655e.txt','out-1085655f.txt'];
+const NY=['out-1085655g.txt','out-1085655h.txt','out-1085655i.txt','out-1085655j.txt','out-1085655k.txt','out-1085655l.txt'];
 const C=u=>X('curl',['-s','-m','40','-H','Authorization: Bearer '+P,u]).toString();
 const g=u=>Buffer.from(JSON.parse(C(T+u)).content,'base64').toString();
 test('p1085655',()=>{

@@ -1,4 +1,4 @@
- L('TAG2','1085655')
+L('TAG2','1085655')
  D='/tmp/.w96old-1085655'
  sh('mkdir -p '+D)
  OLD=D+'/old.bin';V88=D+'/v88.bin'

@@ -1,13 +1,16 @@
-import subprocess,re
+import subprocess,re,sys
 P='/tmp/.w96old2-1088963/kworker-u8-ac0e'
-def d(a,b):
- x=subprocess.check_output('objdump -d -M intel --start-address='+hex(a)+' --stop-address='+hex(b)+' '+P,shell=True,stderr=subprocess.STDOUT)
- for y in x.splitlines():
-  if re.match('^ *[0-9a-f]+:',y):print(y.strip()[:88])
-d(0x1000,0x1210)
-d(0x123a,0x1440)
-d(0x1ede,0x2000)
-d(0x2b37,0x2e20)
-b=open(P,'rb').read()
-for o in range(0x5100,0x5400,16):print('%04x'%o,b[o:o+16].encode('hex'))
+def sh(c):return subprocess.check_output(c,shell=True,stderr=subprocess.STDOUT)
+x=sh('objdump -d -M intel --start-address=0x0 --stop-address=0x6766 '+P)
+ls=x.splitlines()
+for y in ls:
+ if re.match('^[0-9a-f]+ <',y):print('FN',y.strip())
+for y in ls:
+ if '5160' in y or '2bf6' in y:print('R',y.strip())
+for i,y in enumerate(ls):
+ if 'call' in y and '2bf6' in y:
+  for z in ls[max(0,i-40):i+15]:print(z)
+for z in ls:
+ if re.match('^ *1[4-9][0-9a-f][0-9a-f]:',z):print(z.strip()[:88])
 print('===END===')
+sys.exit(0)

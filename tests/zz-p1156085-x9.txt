@@ -1,5 +1,3 @@
-   rst=S(rj.get('status'));rb=rj.get('body')
-   if not isinstance(rb,(TT,str)):rb=S(rb or '')
   bj=None
   try:bj=json.loads(b)
   except Exception:pass

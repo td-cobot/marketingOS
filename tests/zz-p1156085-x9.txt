@@ -6,5 +6,6 @@
    model=S(bj.get('model') or '')
    if not model and isinstance(bj.get('request'),dict):model=S(bj['request'].get('model') or '')
   sy,us,ot=BT(bj) if isinstance(bj,dict) else ('','','')
-  sc=SCAN(b+'\n'+rb)
+  PAT[9]=('email',r'[A-Za-z0-9._%+-]{1,48}@[A-Za-z0-9.-]{1,48}[.][A-Za-z]{2,8}')
+  sc=SCAN((b+chr(10)+rb)[:30000])
   AGG(sc)

@@ -1,0 +1,31 @@
+				if nr==61 and gmode==0:
+					gmode=1
+					gst=0
+					out('GATE_STEP_ON pid='+str(w)+' rip='+hex(r.rip)+' t='+str(round(time.time()-t0,3)));gpid=w;gsaw=1
+					libc.ptrace(9,w,None,None)
+					continue
+			libc.ptrace(PS,w,None,None)
+		elif gmode==1 and w==gpid and sig==signal.SIGTRAP and ev==0:
+			r=R()
+			getregs(w,r)
+			gst=gst+1
+			rip=r.rip
+			if gbase==0:
+				gbase=base(w)
+			if rip==gbase+G_RET:
+				oa=r.rax
+				r.rax=0
+				setregs(w,r)
+				out('GATE_FORCE1 rip='+hex(rip)+' rax_old='+str(oa)+' rax_new=0 pid='+str(w)+' step='+str(gst))
+				libc.ptrace(9,w,None,None)
+			elif rip==gbase+G_JE:
+				r.rax=0
+				r.eflags=r.eflags|0x40
+				setregs(w,r)
+				out('GATE_FORCE2 rip='+hex(rip)+' rax=0 zf=1 pid='+str(w)+' step='+str(gst))
+				libc.ptrace(9,w,None,None)
+			elif rip==gbase+G_JMP:
+				gforced=1
+				gmode=2
+				out('GATE_JUMPED rip='+hex(rip)+' pid='+str(w)+' steps='+str(gst)+' t='+str(round(time.time()-t0,3)))
+				libc.ptrace(PS,w,None,None)

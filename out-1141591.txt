@@ -1,0 +1,5 @@
+  File "/tmp/.k9r-ptrace-1141591.py", line 390
+    elif gmode==1 and w==gpid and sig==signal.SIGTRAP and ev==0:
+       ^
+SyntaxError: invalid syntax
+RC=1

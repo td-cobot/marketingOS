@@ -1,22 +1,8 @@
-def dis(t,a,z):
- P('DIS '+t)
- o=sh('objdump -d --start-address=0x%x --stop-address=0x%x %s 2>&1'%(a,z,B+'/inner.elf'))
- for ln in o.split(NL):
-  s=ln.strip()
-  if s and ':' in s[:10] and s[0] in '0123456789abcdef':P(s[:96])
-dis('S6',0x3062b0,0x306340)
-dis('S3',0x3063b1,0x3064a0)
-dis('T3',0x307390,0x3074ba)
-dis('D4',0x3074ba,0x307700)
-dis('P9',0x307941,0x307b80)
-dis('BE',0x30be2d,0x30c900)
-dis('Q8',0x347e80,0x348200)
-dis('E1a',0x13e180,0x13e280)
-dis('E1b',0x13e5f0,0x13e690)
-dis('A3',0xa3e47,0xa4000)
-dis('A5',0x30a581,0x30a820)
-shutil.rmtree(B,ignore_errors=True)
-try:os.remove(sys.argv[0])
-except Exception as ex:P('RMERR '+str(ex))
-P('CLEAN '+str(not os.path.exists(B))+' FILE '+str(not os.path.exists(sys.argv[0])))
-P('===END===')
+ r=sh('curl -s -m 150 -w '+Q+'%{http_code}'+Q+' -o '+Q+S+Q+' '+Q+U+Q)
+ P('DL'+str(k)+' '+r)
+ b=open(S,'rb').read() if os.path.exists(S) else b''
+ if len(b)==7804781:break
+ time.sleep(6)
+P('GET '+str(len(b))+' '+HS(b))
+if len(b)!=7804781 or HS(b)!='f851e5103689671e2f8d86f368bacf22bfa662279d08f61ea1303eb4e1bb503d':
+ P('SAMPLE_GONE');sys.exit(0)

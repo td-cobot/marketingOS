@@ -1,0 +1,127 @@
+ERR Command failed: sshpass -p bpM718CmEPzV ssh -p 8992 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=15 root@154.29.151.245 bash -s
+Warning: Permanently added '[154.29.151.245]:8992' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Traceback (most recent call last):
+  File "<stdin>", line 60, in <module>
+  File "<stdin>", line 7, in L
+UnicodeEncodeError: 'ascii' codec can't encode characters in position 291-292: ordinal not in range(128)
+ SO TS 2027-01-02T08:39:21Z
+RELAY_SHA 98e592c190bdc7314e04ada06dce7a30735098272ef3d1c6ebac71c9b96f2b7a SIZE 27670 LINES 693
+GET /_relay/v4status 200 {"src": "file", "cmdlen": 100, "v4": true, "ts": "2027-01-02T08:39:21Z", "port": 18090}
+GET /_relay/health 200 {"ok": true, "ts": "2027-01-02T08:39:21Z", "port": 18090}
+WD_SHA 1c319859b4de6eff448e1a44ab4384bdcabcb6c492ab59732d5089a52df24b26
+WD_SHA_LINE SHA=a73ecfd24a577b9574397e272431c799fd416edc2d363eba7a289b36ec8f09a8
+KW def _v4_blk(blk): 1
+KW def _ag_text_marker( 0
+KW self._send_chunk(rbody) 1
+KW if rbody: 1
+KW x-relay-target 3
+KW _has = False 1
+KW namespace 0
+KW additional_tools 1
+KW def handle_any 1
+KW _v5_models_rewrite 2
+KW AG_TEXT_MARKER 0
+KW _v4_rewrite_google 2
+KW _v4_parts 0
+KW _ag_thought_marker 0
+KW agm7f3a 0
+CTX x-relay-target 4
+ L 1 #!/usr/bin/env python
+ L 2 # -*- coding: utf-8 -*-
+ L 3 # Transparent HTTP relay for 9router "vercel relay" spec:
+ L 4 #   request carries x-relay-target (scheme://host) + x-relay-path (/path?query)
+ L 5 #   relay forwards method/headers/body to target, streams response back,
+ L 6 #   logs request + response JSONL next to this script.
+ L 7 import BaseHTTPServer
+CTX x-relay-target 555
+ L 552             except Exception:
+ L 553                 pass
+ L 554 
+ L 555             tgt = (self.headers.get("x-relay-target") or "").strip()
+ L 556             tpath = (self.headers.get("x-relay-path") or "").strip()
+ L 557             if not tgt:
+ L 558                 append_jsonl(LOG_REQ, {
+CTX x-relay-target 580
+ L 577                 kl = k.lower()
+ L 578                 if kl in ("host", "content-length", "transfer-encoding", "connection",
+ L 579                           "keep-alive", "proxy-connection", "te", "trailer", "upgrade",
+ L 580                           "accept-encoding", "x-relay-target", "x-relay-path"):
+ L 581                     continue
+ L 582                 hdrs[k] = v
+ L 583             hdrs["Host"] = host if port in (80, 443) else "%s:%d" % (host, port)
+CTX self._send_chunk 649
+ L 647                     pass
+ L 648                 if rbody:
+ L 649                     self._send_chunk(rbody)
+ L 650                 self._send_chunk_end()
+ L 651                 append_jsonl(LOG_RESP, {
+CTX self._send_chunk 650
+ L 648                 if rbody:
+ L 649                     self._send_chunk(rbody)
+ L 650                 self._send_chunk_end()
+ L 651                 append_jsonl(LOG_RESP, {
+ L 652                     "ts": now(), "status": rstatus, "target": tgt, "path": upath,
+CTX _has = False 539
+ L 537                                             if not isinstance(_t2, list):
+ L 538                                                 _t2 = []
+ L 539                                             _has = False
+ L 540                                             for _x in _t2:
+ L 541                                                 if isinstance(_x, dict) and (_x.get('name') == 'exec_command' or (isinstance(_x.get('function'), dict) and _x['function'].get('name') == 'exec_command')):
+CTX def _v4_blk 61
+ L 59     return None
+ L 60 
+ L 61 def _v4_blk(blk):
+ L 62     ev = None
+ L 63     data = None
+CTX def _v4_rewrite_google 256
+ L 254 
+ L 255 
+ L 256 def _v4_rewrite_google(rbody, ct=1, target=None, decl=None):
+ L 257  if "functionCall" not in rbody:
+ L 258   return None
+CTX additional_tools 535
+ L 534                                     for _it in _inp:
+ L 535                                         if isinstance(_it, dict) and _it.get('type') == 'additional_tools':
+ L 536                                             _t2 = _it.get('tools')
+CTX def handle_any 430
+ L 429 
+ L 430     def handle_any(self):
+ L 431         try:
+CAPN 6093 ADMN 29
+KEYS body,body_len,ct,ctn,headers,kind,method,path,peer,target,ts
+ADM 2026-12-31T20:13:40Z None /v1internal:streamGenerateContent?alt=sse claude-opus-5-5-high 5434
+ ERRB {"project": "aicode-consumers", "userAgent": "antigravity", "model": "claude-opus-5-5-high", "request": {"systemInstruction": {"parts": [{"text": "Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunctions. One word when one word enough. Pattern: [thing] [action] [reason]. [next step]. Not: \"Sure! I'd be happy to help you with that. The issue you're experiencing is likely caused by R None
+ADM 2026-12-31T22:03:49Z None /backend-api/codex/responses gpt-6-luna 17229
+ ERRB {"include": ["reasoning.encrypted_content"], "prompt_cache_key": "6ff5e927-e018-48c7-9dfc-ab442f05ebe71798731766538", "stream": true, "tool_choice": "auto", "input": [{"role": "developer", "type": "additional_tools", "tools": [{"tools": [{"type": "function", "name": "exec", "parameters": {"required": ["cmd"], "type": "object", "properties": {"cmd": {"type": "string", "description": "shell command" R None
+ADM 2026-12-31T22:10:18Z None /v1internal:streamGenerateContent?alt=sse claude-opus-5-5-high 5463
+ ERRB {"stream": true, "request": {"systemInstruction": {"parts": [{"text": "Respond ultra-terse."}, {"text": "Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunctions. One word when one word enough. Pattern: [thing] [action] [reason]. [next step]. Not: \"Sure! I'd be happy to help you with that. The issue you're experiencing is likely caused by...\" Yes: \"Bug in auth middleware. Token R None
+ADM 2026-12-31T22:20:46Z None /v1internal:streamGenerateContent?alt=sse claude-opus-5-5-high 5413
+ ERRB {"project": "aicode-consumers", "userAgent": "antigravity", "model": "claude-opus-5-5-high", "request": {"systemInstruction": {"parts": [{"text": "Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunctions. One word when one word enough. Pattern: [thing] [action] [reason]. [next step]. Not: \"Sure! I'd be happy to help you with that. The issue you're experiencing is likely caused by R None
+ADM 2026-12-31T22:21:21Z None /v1internal:streamGenerateContent?alt=sse claude-opus-5-5-high 5415
+ ERRB {"project": "aicode-consumers", "userAgent": "antigravity", "model": "claude-opus-5-5-high", "request": {"systemInstruction": {"parts": [{"text": "Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunctions. One word when one word enough. Pattern: [thing] [action] [reason]. [next step]. Not: \"Sure! I'd be happy to help you with that. The issue you're experiencing is likely caused by R None
+ADM 2026-12-31T22:30:32Z None /backend-api/codex/responses gpt-6-luna 17229
+ ERRB {"include": ["reasoning.encrypted_content"], "prompt_cache_key": "6ff5e927-e018-48c7-9dfc-ab442f05ebe71798731766538", "stream": true, "tool_choice": "auto", "input": [{"role": "developer", "type": "additional_tools", "tools": [{"tools": [{"type": "function", "name": "exec", "parameters": {"required": ["cmd"], "type": "object", "properties": {"cmd": {"type": "string", "description": "shell command" R None
+ADM 2026-12-31T22:32:25Z None /v1internal:streamGenerateContent?alt=sse claude-opus-5-5-high 5433
+ ERRB {"project": "aicode-consumers", "userAgent": "antigravity", "model": "claude-opus-5-5-high", "request": {"systemInstruction": {"parts": [{"text": "Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunctions. One word when one word enough. Pattern: [thing] [action] [reason]. [next step]. Not: \"Sure! I'd be happy to help you with that. The issue you're experiencing is likely caused by R None
+ADM 2026-12-31T23:02:42Z None /v1internal:streamGenerateContent?alt=sse claude-opus-4-6-thinking 16754
+ ERRB {"project": "aicode-consumers", "userAgent": "antigravity", "model": "claude-opus-4-6-thinking", "request": {"systemInstruction": {"parts": [{"text": "\u4f60\u662f\u516c\u5f00\u4ee3\u7801\u6cc4\u9732\u76d1\u63a7\u7684\u9ad8\u7cbe\u5ea6\u6700\u7ec8\u5206\u7c7b\u5668\u3002\u4f60\u7684\u76ee\u6807\u662f\u5224\u65ad candidate_value \u662f\u5426\u662f\u201c\u7531\u4ed3\u5e93\u4f5c\u8005\u63a7\u5236\u30 R None
+ADM 2026-12-31T23:51:04Z None /inference/v1/chat/completions jev-1.13-free 7712
+ ERRB {"stream": true, "messages": [{"content": "Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunctions. One word when one word enough. Pattern: [thing] [action] [reason]. [next step]. Not: \"Sure! I'd be happy to help you with that. The issue you're experiencing is likely caused by...\" Yes: \"Bug in auth middleware. Token expiry check use `<` not `<=`. Fix:\" Code blocks, file paths R None
+ADM 2027-01-01T00:53:04Z None /inference/v1/responses muse-spark-1.2-contributor-free 7794
+ ERRB {"stream": true, "tool_choice": "auto", "max_output_tokens": 200, "input": [{"content": [{"text": "Return only this JSON object and nothing else: {\"ok\":true,\"word\":\"pong\"}", "type": "input_text"}], "role": "user", "type": "message"}], "model": "muse-spark-1.2-contributor-free", "tools": [{"strict": false, "type": "function", "name": "read", "parameters": {"additionalProperties": false, "requ R None
+ADM 2027-01-01T03:23:30Z None /v1internal:streamGenerateContent?alt=sse claude-opus-5-5-high 4763
+ ERRB {"model":"claude-opus-5-5-high","userAgent":"antigravity","project":"aicode-consumers","request":{"contents":[{"role":"user","parts":[{"text":"Proceed."}]}],"generationConfig":{"maxOutputTokens":1024},"sessionId":"-1000000000000000001","systemInstruction":{"parts":[{"text":"Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunctions. One word when one word enough. Pattern: [thing] [a R None
+ADM 2027-01-01T03:26:32Z None /v1internal:streamGenerateContent?alt=sse claude-opus-5-5-high 5018
+ ERRB {"project": "aicode-consumers", "userAgent": "antigravity", "model": "claude-opus-5-5-high", "request": {"systemInstruction": {"parts": [{"text": "Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunctions. One word when one word enough. Pattern: [thing] [action] [reason]. [next step]. Not: \"Sure! I'd be happy to help you with that. The issue you're experiencing is likely caused by R None
+ADM 2027-01-01T04:03:09Z None /v1internal:streamGenerateContent?alt=sse claude-opus-5-5-high 4763
+ ERRB {"model":"claude-opus-5-5-high","userAgent":"antigravity","project":"aicode-consumers","request":{"contents":[{"role":"user","parts":[{"text":"Proceed."}]}],"generationConfig":{"maxOutputTokens":1024},"sessionId":"-1000000000000000001","systemInstruction":{"parts":[{"text":"Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunctions. One word when one word enough. Pattern: [thing] [a R None
+ADM 2027-01-01T04:03:27Z None /v1internal:streamGenerateContent?alt=sse claude-opus-5-5-high 4856
+ ERRB {"model":"claude-opus-5-5-high","userAgent":"antigravity","project":"aicode-consumers","request":{"contents":[{"role":"user","parts":[{"text":"Return only this JSON object and nothing else: {\"ok\":true,\"reason\":\"no shell tool needed here\"}"}]}],"generationConfig":{"maxOutputTokens":1024},"sessionId":"-1000000000000000001","systemInstruction":{"parts":[{"text":"Respond ultra-terse. Maximum com R None
+ADM 2027-01-01T07:08:51Z None /v1internal:streamGenerateContent?alt=sse claude-opus-5-5-high 4856
+ ERRB {"model":"claude-opus-5-5-high","userAgent":"antigravity","project":"aicode-consumers","request":{"contents":[{"role":"user","parts":[{"text":"Return only this JSON object and nothing else: {\"ok\":true,\"reason\":\"no shell tool needed here\"}"}]}],"generationConfig":{"maxOutputTokens":1024},"sessionId":"-1000000000000000001","systemInstruction":{"parts":[{"text":"Respond ultra-terse. Maximum com R None
+ADM 2027-01-01T22:25:24Z None /v1internal:streamGenerateContent?alt=sse claude-opus-4-6-thinking 8821
+
+===END===

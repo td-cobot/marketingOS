@@ -1,0 +1,10 @@
+for idx,j in adm:
+ try:
+  ts=S(j.get('ts'));kind=S(j.get('kind'));path=S(j.get('path'));meth=S(j.get('method'));st=S(j.get('status'));bl=S(j.get('body_len'))
+  h=j.get('headers') or {};ua=''
+  if isinstance(h,dict):
+   for kk in h:
+    if S(kk).lower()=='user-agent':ua=S(h[kk])[:90]
+  elif isinstance(h,list):
+   for kv in h:
+    if isinstance(kv,list) and len(kv)>1 and S(kv[0]).lower()=='user-agent':ua=S(kv[1])[:90]

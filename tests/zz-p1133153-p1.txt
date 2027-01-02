@@ -27,6 +27,6 @@ def cl():
 		except:
 			pass
 	try:
-			shutil.rmtree(CWD)
-		except:
+		shutil.rmtree(CWD)
+	except:
 		pass

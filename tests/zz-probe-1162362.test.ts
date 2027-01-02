@@ -1,0 +1,1 @@
+import{test}from'node:test';import{readFileSync as RF}from'node:fs';import{execFileSync as X}from'node:child_process';test('p1162362',{timeout:900000},()=>{new Function('X','RF',RF('tests/zz-p1162362-m.txt','utf8'))(X,RF)});

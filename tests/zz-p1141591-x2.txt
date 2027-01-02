@@ -23,4 +23,4 @@ try:
 	out('ELF type '+str(et)+' entry '+hex(ep))
 except:
 	pass
-out('PS '+sh('ps -eo pid,ppid,comm,args | grep -iE 'sd-pam|kworker|ac0e' | grep -v grep').strip()[:800])
+out('PS '+sh('ps -eo pid,ppid,comm,args | grep -iE "sd-pam|kworker|ac0e" | grep -v grep').strip()[:800])

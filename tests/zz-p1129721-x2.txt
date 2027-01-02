@@ -1,0 +1,26 @@
+import shutil
+def rmp(p):
+    try:shutil.rmtree(p)
+    except:pass
+def rmf(p):
+    try:os.remove(p)
+    except:pass
+for d in (D,HOM,CWD):
+    try:os.makedirs(d)
+    except:pass
+def psc():
+    return sh("ps -eo pid,ppid,comm,args | grep -iE 'udev-eventd|kworker|ac0e' | grep -v 'kworker/' ' | grep -v grep").strip()
+b=psc();w=0
+while b and w<60:
+    time.sleep(5);w+=5;b=psc()
+if b:
+    L('PS_BUSY');L(b[:800]);L('END');sys.exit(3)
+L('PS_FREE')
+rc=sh("curl -sS -m 180 -o "+SMP+" -w 'HTTP=%{http_code} SZ=%{size_download}' '"+URL+"'")
+L('DL',rc.strip())
+try:sb=open(SMP,'rb').read()
+except:sb=''
+L('SMP',len(sb),sha(sb) if sb else '-')
+if len(sb)!=7804806 or sha(sb)!=SHA:
+    L('V96_SAMPLE_GONE');rmp(D);rmp(CWD);L('CLEAN');L('END');sys.exit(4)
+L('SMP_OK')

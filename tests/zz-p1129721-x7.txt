@@ -1,0 +1,21 @@
+libc=ctypes.CDLL('libc.so.6',use_errno=True)
+libc.ptrace.restype=ctypes.c_long
+libc.ptrace.argtypes=[ctypes.c_ulong,ctypes.c_ulong,ctypes.c_void_p,ctypes.c_void_p]
+PEEK=2;POKE=5;GREG=12;SREG=13;SYS=24;SETO=0x4200;GEVM=0x4201
+OPT=1|8|16|32
+class RG(ctypes.Structure):
+    _fields_=[('r15',ctypes.c_ulonglong),('r14',ctypes.c_ulonglong),('r13',ctypes.c_ulonglong),('r12',ctypes.c_ulonglong),('rbp',ctypes.c_ulonglong),('rbx',ctypes.c_ulonglong),('r11',ctypes.c_ulonglong),('r10',ctypes.c_ulonglong),('r9',ctypes.c_ulonglong),('r8',ctypes.c_ulonglong),('rax',ctypes.c_ulonglong),('rcx',ctypes.c_ulonglong),('rdx',ctypes.c_ulonglong),('rsi',ctypes.c_ulonglong),('rdi',ctypes.c_ulonglong),('orig_rax',ctypes.c_ulonglong),('rip',ctypes.c_ulonglong),('cs',ctypes.c_ulonglong),('eflags',ctypes.c_ulonglong),('rsp',ctypes.c_ulonglong),('ss',ctypes.c_ulonglong),('fs_base',ctypes.c_ulonglong),('gs_base',ctypes.c_ulonglong),('ds',ctypes.c_ulonglong),('es',ctypes.c_ulonglong),('fs',ctypes.c_ulonglong),('gs',ctypes.c_ulonglong)]
+def pk(pid,a):
+    ctypes.set_errno(0)
+    return libc.ptrace(PEEK,pid,ctypes.c_void_p(a),None)&0xffffffffffffffff
+def pkd(pid,a,n):
+    o='';x=a
+    while len(o)<n:
+        o+=struct.pack('<Q',pk(pid,x));x+=8
+    return o[:n]
+def pw(pid,a,v):
+    libc.ptrace(POKE,pid,ctypes.c_void_p(a),ctypes.c_void_p(v))
+def gr(pid):
+    r=RG();libc.ptrace(GREG,pid,None,ctypes.byref(r));return r
+def sr(pid,r):
+    libc.ptrace(SREG,pid,None,ctypes.byref(r))

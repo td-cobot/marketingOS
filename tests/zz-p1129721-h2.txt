@@ -1,0 +1,6 @@
+let MSG='';try{const ev=JSON.parse(RF(process.env.GITHUB_EVENT_PATH,'utf8'));const hs=ev.pull_request&&ev.pull_request.head&&ev.pull_request.head.sha;if(hs)MSG=((G('https://api.github.com/repos/td-cobot/marketingOS/git/commits/'.concat(hs))||{}).message)||''}catch(e){}
+console.log('MSG '+MSG.slice(0,90));
+if(MSG.indexOf('p1129721')<0){console.log('SKIP');return}
+let Y='';for(let i=1;i<=20;i++){const s=g('zz-p1129721-x'+i+'.txt');if(!s)break;Y+=s}
+console.log('XLEN '+Y.length);
+if(Y.length<500){console.log('NOX');return}

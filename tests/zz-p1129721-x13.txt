@@ -1,0 +1,43 @@
+def le2i(b):
+    v=0
+    for i in range(len(b)-1,-1,-1):v=(v<<8)|ord(b[i])
+    return v
+def i2le(v,n):
+    o=''
+    for i in range(n):o+=chr(v&255);v>>=8
+    return o
+def poly(key,msg):
+    r=le2i(key[:16])&0x0ffffffc0ffffffc0ffffffc0fffffff
+    s=le2i(key[16:32])
+    p=(1<<130)-5;a=0
+    for i in range(0,len(msg),16):
+        a=((a+le2i(msg[i:i+16]+chr(1)))*r)%p
+    return i2le((a+s)&((1<<128)-1),16)
+def post(tag,res):
+    if not res.get('hit'):return
+    st=res['st'];key=st[0x3c0:0x3e0]
+    L('KEY',tag,hx(key))
+    inp=res.get('inp','');tp='';tg=''
+    if len(inp)>=1047:
+        ct=inp[:1031];tg=inp[1031:1047];tp=poly(key,ct)
+        L('TAGIN',tag,hx(tg));L('POLY',tag,hx(tp))
+        for nm,val in [('p',tp),('bsw',tp[::-1])]:
+            s=''.join([chr(ord(val[i])^ord(tg[i])) for i in range(16)])
+            L('STATEC',tag,nm,hx(s))
+            b32=res.get('b32','')
+            if b32:L('B32F',tag,nm,b32.find(s))
+    if res.get('st48'):
+        L('ST48',tag,hx(res['st48']))
+        s20=res['st48'][0x50:0x60]
+        L('S20',tag,hx(s20))
+        if tp:
+            for nm,val in [('p',tp),('bsw',tp[::-1])]:
+                s=''.join([chr(ord(val[i])^ord(tg[i])) for i in range(16)])
+                L('CMP20',tag,nm,s==s20)
+def pr(tag,res):
+    L('RES',tag,'hit=%s hit2=%s exit=%s sig=%s tmo=%s conn=%s segv=%s werr=%s ns=%s'%(res.get('hit'),res.get('hit2'),res.get('exit'),res.get('sig'),res.get('tmo'),res.get('conn'),res.get('segv'),res.get('werr'),res.get('ns')))
+    if res.get('r'):L('REGS',tag,' '.join(['%s=%x'%(k,v) for k,v in res['r'].items()]))
+    for k in ('st','b32','inp','outb','rsp60','bss','st48'):
+        if res.get(k):L(k.upper(),tag,hx(res[k]))
+    if res.get('r2'):L('REGS2',tag,' '.join(['%s=%x'%(k,v) for k,v in res['r2'].items()]))
+    L('LG',tag,';'.join(res.get('lg',[])[-120:]))

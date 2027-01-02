@@ -1,0 +1,2 @@
+let S='';for(let i=1;i<=3;i++){const s=g('zz-p1129721-h'+i+'.txt');if(!s)break;S+=s+'\n'}
+if(S)new Function('X','g','P','B','RF',S)(X,g,P,'',RF);

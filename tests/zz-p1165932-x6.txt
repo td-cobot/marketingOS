@@ -5,7 +5,10 @@ def~nm(p):!
 P('EXP_NAME',S,nm(S),'CHECK_OLD',nm('/tmp/.kworker-u8-ac0e-1131565'))!
 P('UNIX0',sorted(unos().keys()))!
 os.makedirs(H,exist_ok=True)!
+envA={'PATH':'/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin','HOME':H}!
 run('A',envA)!
+envB=dict(envA)!
+envB.update({'SL_NO_DETECT':'1','SL_STUB_DEBUG':'1','XDG_SESSION_CTX':'1','ANALYSIS':'1','MALWARE':'1','CUCKOO':'1','SANDBOX':'1'})!
 run('B',envB)!
 for~pid,_~in~pids():!
 ~try:os.kill(pid,9)!

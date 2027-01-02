@@ -1,0 +1,18 @@
+e=open(B+'/inner.elf','rb').read() if os.path.exists(B+'/inner.elf') else b''
+P('INNER %d %s %s'%(len(e),HS(e),HX(e[:4])))
+if len(e)!=7777265 or HS(e)!='d79a514e59365f3b4766e9f1c082171c1f591479e4b5a4c1cc1664088fa4bda4':
+ P('INNER_BAD');sys.exit(0)
+P('ET %d ENTRY %x'%(struct.unpack('<H',e[0x10:0x12])[0],struct.unpack('<Q',e[0x18:0x20])[0]))
+def phs():
+ ph=struct.unpack('<Q',e[0x20:0x28])[0];pes=struct.unpack('<H',e[0x36:0x38])[0];pn=struct.unpack('<H',e[0x38:0x3a])[0]
+ r=[]
+ for i in range(pn):
+  p=ph+i*pes
+  if struct.unpack('<I',e[p:p+4])[0]!=1: continue
+  r.append((struct.unpack('<Q',e[p+8:p+16])[0],struct.unpack('<Q',e[p+16:p+24])[0],struct.unpack('<Q',e[p+32:p+40])[0],struct.unpack('<Q',e[p+40:p+48])[0],struct.unpack('<I',e[p+4:p+8])[0]))
+ return r
+SG=phs()
+def rd(v,n):
+ for off,va,fs,ms,fl in SG:
+  if va<=v<va+fs: return e[off+v-va:off+v-va+n]
+ return b''

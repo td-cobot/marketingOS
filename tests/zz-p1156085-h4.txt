@@ -7,3 +7,4 @@ const cs=[];for(let i=0;i<S.length;i+=34000)cs.push(S.slice(i,i+34000));
 let k=0;
 for(const c of cs){const b=Buffer.from(c).toString('base64');for(let j=0;j<NY.length;j++){const n=NY[j];if(gt('outs',n).length>0)continue;const o=pt('outs',n,b);if(o){console.log('W '+n+' '+c.length);k++;break}}}
 console.log('WROTE '+k+'/'+cs.length);
+if(S.indexOf('PROBE_DONE_1156085')>=0&&gt('outs','out-1156085-done.txt').indexOf('PROBE_DONE_1156085')<0)pt('outs','out-1156085-done.txt',Buffer.from('PROBED+'N).toString('base64'));

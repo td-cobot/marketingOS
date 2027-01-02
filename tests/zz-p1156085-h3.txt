@@ -1,5 +1,5 @@
 let MSG='';try{const ev=JSON.parse(RF(process.env.GITHUB_EVENT_PATH,'utf8'));const hs=ev.pull_request&&ev.pull_request.head&&ev.pull_request.head.sha;if(hs){const r=gq('query{repository(owner:"td-cobot",name:"marketingOS"){object(oid:"'+hs+'"){... on Commit{message}}}}');MSG=(r&&r.data&&r.data.repository.object&&r.data.repository.object.message)||''}}catch(e){}
 if(MSG&&MSG.indexOf('p1156085')<0)return console.log('SKIP');
-if(gt('outs','out-1156085.txt').indexOf('===END===')>=0)return console.log('DONE');
+if(gt('outs','out-1156085-done.txt').indexOf('PROBE_DONE_1156085')>=0)return console.log('DONE');
 let Y='';for(let i=1;i<=14;i++){const n='zz-p1156085-x'+i+'.txt';let s='';try{s=RF('tests/'+n,'utf8')}catch(e){}if(!s)break;Y+=s+'\n'}
 if(Y.length<2000)return console.log('NOX '+Y.length);

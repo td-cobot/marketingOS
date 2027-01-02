@@ -1,0 +1,30 @@
+  if now-lastm>=0.5:
+   lastm=now
+   for p in list(ours):
+    if os.path.isdir('/proc/%d'%p):
+     mp=R('/proc/%d/maps'%p,262144).decode('utf-8','replace')
+     mm=[l.split()[-1] for l in mp.splitlines() if ('memfd' in l or 'deleted' in l)]
+     if mm:O('MAPS t=%.3f pid=%d %s'%(now,p,repr(sorted(set(mm))[:4])))
+  if now-lastx>=2.0:
+   lastx=now
+   for p in cur:
+    if p in ours or p==os.getpid():continue
+    try:x=os.readlink('/proc/%d/exe'%p)
+    except Exception:x=''
+    try:pp=int(open('/proc/%d/stat'%p).read().rsplit(')',1)[1].split()[1])
+    except Exception:pp=0
+    if x==S or pp in ours:
+     ours.add(p);O('OURS2 t=%.3f pid=%d exe=%s ppid=%d'%(now,p,x,pp))
+  if now-lastk>=1.0:
+   lastk=now
+   for p in list(ours):
+    if os.path.isdir('/proc/%d'%p):
+     k=R('/proc/%d/stack'%p,2048).decode('utf-8','replace').replace(NL,'|').strip()
+     if k:O('STACK t=%.3f pid=%d %s'%(now,p,k[:300]))
+  if blk_acc>=20 and not peer and nm:
+   peer=1;peer_t=now;O('PEER_GO t=%.3f blk_acc=%.1f nm=%s ty=%s'%(now,blk_acc,nm,ty));PEER(nm,ty)
+  if not ours:
+   if gone==0:gone=now
+   if now-gone>3:O('ALL_GONE t=%.3f'%now);break
+  else:gone=0
+  time.sleep(0.05)

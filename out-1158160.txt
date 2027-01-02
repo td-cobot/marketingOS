@@ -1,0 +1,150 @@
+V102GB INT 1158160 T Sat Jan  2 06:18:28 2027
+DL 
+SAMPLE 7804768 a2e553403f6b5d50f9e4dfc8b0c2092c98d08627a1320d72a2edaf0a9a121e35 OK True
+ELF type 3 entry 0x1d5f
+PS 5     2 kworker/0:0H    [kworker/0:0H]
+   16     2 kworker/1:0H    [kworker/1:0H]
+ 1344     2 kworker/1:1H    [kworker/1:1H]
+ 1345     2 kworker/0:1H    [kworker/0:1H]
+ 7448     2 kworker/0:2     [kworker/0:2]
+ 9967     2 kworker/1:1     [kworker/1:1]
+12944     2 kworker/0:3     [kworker/0:3]
+13052     2 kworker/u4:1    [kworker/u4:1]
+15063     2 kworker/u4:2    [kworker/u4:2]
+22524     2 kworker/1:3     [kworker/1:3]
+25119     2 kworker/u4:0    [kworker/u4:0]
+25574     2 kworker/1:2     [kworker/1:2]
+27127     1 rsyslogd -n     /tmp/.k9wg60yyhfs/kworker-u8-ac0e
+27251 27127 (sd-p <defunct> [(sd-pam)] <defunct>
+29460     2 kworker/0:0     [kworker/0:0]
+31978     2 kworker/1:0     [kworker/1:0]
+STOP1 4991 WSTOP True SIG 19 PID 30417
+SETOPT 0 ERRNO 0
+PSYC 0 ERRNO 0
+SIGG 5 ev=0 gmode=0 gst=0
+EXIT pid 30417 code 0 t 0.364
+EXIT pid 30443 code 0 t 0.562
+EXIT pid 30493 code 0 t 1.174
+GATE_STEP_ON pid=30458 rip=0x7ff4307faf1bL t=1.195
+GATE_STEP_RET 0 errno 0
+SIGG 17 ev=0 gmode=1 gst=0
+STEP 1 off=0x3f1fL rip=0x7ff4307faf1fL rax=0x0L
+STEP 2 off=0x3f21L rip=0x7ff4307faf21L rax=0x0L
+STEP 3 off=0x3f23L rip=0x7ff4307faf23L rax=0x0L
+STEP 4 off=0x3f26L rip=0x7ff4307faf26L rax=0x0L
+STEP 5 off=0x3edeL rip=0x7ff4307faedeL rax=0x0L
+STEP 6 off=0x3ee1L rip=0x7ff4307faee1L rax=0x0L
+STEP 7 off=0x3f35L rip=0x7ff4307faf35L rax=0x0L
+STEP 8 off=0x3f3aL rip=0x7ff4307faf3aL rax=0x0L
+STEP 9 off=0x3f3fL rip=0x7ff4307faf3fL rax=0x0L
+STEP 10 off=0x3f46L rip=0x7ff4307faf46L rax=0x0L
+STEP 11 off=0x384aL rip=0x7ff4307fa84aL rax=0x0L
+STEP 12 off=0x384dL rip=0x7ff4307fa84dL rax=0x0L
+STEP 13 off=0x384fL rip=0x7ff4307fa84fL rax=0x8cL
+STEP 14 off=0x3852L rip=0x7ff4307fa852L rax=0x8cL
+STEP 15 off=0x3855L rip=0x7ff4307fa855L rax=0x8cL
+STEP 16 off=0x3857L rip=0x7ff4307fa857L rax=0x8cL
+STEP 17 off=0x385aL rip=0x7ff4307fa85aL rax=0x8cL
+STEP 18 off=0x385cL rip=0x7ff4307fa85cL rax=0x8cL
+STEP 19 off=0x3860L rip=0x7ff4307fa860L rax=0x10f4L
+STEP 20 off=0x3863L rip=0x7ff4307fa863L rax=0x10f4L
+STEP 1024 off=0x374cL rip=0x7ff4307fa74cL rax=0x7ffdcdabfe10L
+STEP 2048 off=0x39d8L rip=0x7ff4307fa9d8L rax=0x7f8L
+STEP 3072 off=0x39b8L rip=0x7ff4307fa9b8L rax=0x800L
+GATEEND gforced=0 gmode=1 gacc=0 gsaw=1 gst=3693 gbase=0x7ff4307f7000
+TIMEOUT 30s
+TOTAL 52
+PIDS [30417, 30443, 30458, 30493]
+SPOOFN 3
+SP SPOOF pid=30458 nr=open path=/proc/self/status -> /tmp/.k9r-st-1158160 rsp=140728054050544
+SP STATUSRD pid=30458 fd=3 n=1211 snip='TracerPid:\t0\nUid:\t0\t0\t0\t0\n'
+SP PTRACE_SPOOF pid=30493 req=0 pidarg=0
+S 30417 0.083 open(/tmp/.tmp/.cache-c2t-1158160/out.log) = 3
+S 30417 0.106 dup2(old=3 new=1) = 1
+S 30417 0.125 dup2(old=3 new=2) = 2
+S 30417 0.139 close() = 0
+S 30417 0.165 execve(/tmp/.kworker-u8-ac0e-1158160) = 0
+S 30417 0.2 open(/proc/self/environ) = 3
+S 30417 0.222 read(fd=3 /proc/self/environ n=4095) = 157 data='LANG=C.UTF-8\x00SHELL=/bin/bash\x00LOGNAME=root\x00USER=root\x00HOME=/tmp/.tmp/.cache-c2t-1158160/home\x00PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\x00'
+S 30417 0.244 read(fd=3 /proc/self/environ n=4095) = 0
+S 30417 0.248 close() = 0
+S 30417 0.284 open(/proc/self/environ) = 3
+S 30417 0.297 read(fd=3 /proc/self/environ n=4095) = 157 data='LANG=C.UTF-8\x00SHELL=/bin/bash\x00LOGNAME=root\x00USER=root\x00HOME=/tmp/.tmp/.cache-c2t-1158160/home\x00PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\x00'
+S 30417 0.311 read(fd=3 /proc/self/environ n=4095) = 0
+S 30417 0.315 close() = 0
+S 30417 0.319 getppid() = 30195
+S 30417 0.332 open(/proc/self/environ) = 3
+S 30417 0.345 read(fd=3 /proc/self/environ n=4095) = 157 data='LANG=C.UTF-8\x00SHELL=/bin/bash\x00LOGNAME=root\x00USER=root\x00HOME=/tmp/.tmp/.cache-c2t-1158160/home\x00PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\x00'
+S 30417 0.349 read(fd=3 /proc/self/environ n=4095) = 0
+S 30417 0.353 close() = 0
+S 30417 0.36 fork() = 30443
+S 30443 0.518 setsid() = 30443
+S 30443 0.548 fork() = 30458
+S 30458 0.575 open(/dev/null) = 3
+S 30458 0.587 dup2(old=3 new=0) = 0
+S 30458 0.61 dup2(old=3 new=1) = 1
+S 30458 0.624 dup2(old=3 new=2) = 2
+S 30458 0.645 close() = 0
+S 30458 0.667 readlinkat(/proc/self/exe) = 29
+S 30458 0.691 open(/proc/self/environ) = 3
+S 30458 0.714 read(fd=3 /proc/self/environ n=4095) = 157 data='LANG=C.UTF-8\x00SHELL=/bin/bash\x00LOGNAME=root\x00USER=root\x00HOME=/tmp/.tmp/.cache-c2t-1158160/home\x00PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\x00'
+S 30458 0.737 read(fd=3 /proc/self/environ n=4095) = 0
+S 30458 0.759 close() = 0
+S 30458 0.781 open(/proc/self/status) = 3
+S 30458 0.804 read(fd=3 /proc/self/status n=4095) = 1211 data='Name:\t.kworker-u8-ac0\nUmask:\t0022\nState:\tR (running)\nTgid:\t30458\nNgid:\t0\nPid:\t30458\nPPid:\t1\nTracerPid:\t0\nUid:\t0\t0\t0\t0\nGid:\t0\t0\t0\t0\nFDSize:\t64\nGroups:\t0 \nVmPeak:\t     
+S 30458 0.817 close() = 0
+S 30458 0.841 access(/sandbox) = -2 ret=-2
+S 30458 0.863 access(/cuckoo) = -2 ret=-2
+S 30458 0.886 access(/home/cuckoo) = -2 ret=-2
+S 30458 0.91 access(/tmp/cuckoo) = -2 ret=-2
+S 30458 0.976 nanosleep('\x00\x00\x00\x00\x00\x00\x00\x00@B\x0f\x00\x00\x00\x00\x00') = 0
+S 30458 1.042 nanosleep('\x00\x00\x00\x00\x00\x00\x00\x00@B\x0f\x00\x00\x00\x00\x00') = 0
+S 30458 1.119 fork() = 30493
+SHOWN 41 OF 41
+LAST40
+L 30417 open(/proc/self/environ) = 3
+L 30417 read(fd=3 /proc/self/environ n=4095) = 157 data='LANG=C.UTF-8\x00SHELL=/bin/bash\x00LOGNAME=root\x00USER=root\x00HOME=/tmp/.tmp/.cache-c2t-1158160/home\x00PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\x00'
+L 30417 read(fd=3 /proc/self/environ n=4095) = 0
+L 30417 close() = 0
+L 30417 getppid() = 30195
+L 30417 open(/proc/self/environ) = 3
+L 30417 read(fd=3 /proc/self/environ n=4095) = 157 data='LANG=C.UTF-8\x00SHELL=/bin/bash\x00LOGNAME=root\x00USER=root\x00HOME=/tmp/.tmp/.cache-c2t-1158160/home\x00PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\x00'
+L 30417 read(fd=3 /proc/self/environ n=4095) = 0
+L 30417 close() = 0
+L 30417 fork() = 30443
+L 30443 setsid() = 30443
+L 30443 fork() = 30458
+L 30458 open(/dev/null) = 3
+L 30458 dup2(old=3 new=0) = 0
+L 30458 dup2(old=3 new=1) = 1
+L 30458 dup2(old=3 new=2) = 2
+L 30458 close() = 0
+L 30458 readlinkat(/proc/self/exe) = 29
+L 30458 open(/proc/self/environ) = 3
+L 30458 read(fd=3 /proc/self/environ n=4095) = 157 data='LANG=C.UTF-8\x00SHELL=/bin/bash\x00LOGNAME=root\x00USER=root\x00HOME=/tmp/.tmp/.cache-c2t-1158160/home\x00PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\x00'
+L 30458 read(fd=3 /proc/self/environ n=4095) = 0
+L 30458 close() = 0
+L 30458 open(/proc/self/status) = 3
+L 30458 read(fd=3 /proc/self/status n=4095) = 1211 data='Name:\t.kworker-u8-ac0\nUmask:\t0022\nState:\tR (running)\nTgid:\t30458\nNgid:\t0\nPid:\t30458\nPPid:\t1\nTracerPid:\t0\nUid:\t0\t0\t0\t0\nGid:\t0\t0\t0\t0\nFDSize:\t64\nGroups:\t0 \nVmPeak:\t     168 kB
+L 30458 close() = 0
+L 30458 access(/sandbox) = -2 ret=-2
+L 30458 access(/cuckoo) = -2 ret=-2
+L 30458 access(/home/cuckoo) = -2 ret=-2
+L 30458 access(/tmp/cuckoo) = -2 ret=-2
+L 30458 sys228() = 0
+L 30458 sys228() = 0
+L 30458 nanosleep('\x00\x00\x00\x00\x00\x00\x00\x00@B\x0f\x00\x00\x00\x00\x00') = 0
+L 30458 sys228() = 0
+L 30458 sys228() = 0
+L 30458 nanosleep('\x00\x00\x00\x00\x00\x00\x00\x00@B\x0f\x00\x00\x00\x00\x00') = 0
+L 30458 sys228() = 0
+L 30458 sys228() = 0
+L 30458 fork() = 30493
+L 30493 ptrace(req=0 pid=0 addr=0) = 0 SPOOFED
+L 30458 wait4(pid=30493) = 30493
+RC 0 TMO True DUR 30.003
+OUTLOG ''
+DONE
+RC=0
+
+===END===

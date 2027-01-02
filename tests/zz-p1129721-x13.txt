@@ -21,21 +21,30 @@ def post(tag,res):
     if len(inp)>=1047:
         ct=inp[:1031];tg=inp[1031:1047];tp=poly(key,ct)
         L('TAGIN',tag,hx(tg));L('POLY',tag,hx(tp))
+        b32=res.get('b32','')
         for nm,val in [('p',tp),('bsw',tp[::-1])]:
             s=''.join([chr(ord(val[i])^ord(tg[i])) for i in range(16)])
             L('STATEC',tag,nm,hx(s))
-            b32=res.get('b32','')
             if b32:L('B32F',tag,nm,b32.find(s))
     if res.get('st48'):
-        L('ST48',tag,hx(res['st48']))
-        s20=res['st48'][0x50:0x60]
-        L('S20',tag,hx(s20))
+        st48=res['st48']
+        L('ST48',tag,hx(st48))
+        L('TAGC',tag,hx(st48[0:16]));L('S00',tag,hx(st48[0x10:0x20]));L('S10',tag,hx(st48[0x20:0x30]));L('S20',tag,hx(st48[0x60:0x70]))
+        s20=st48[0x60:0x70]
         if tp:
             for nm,val in [('p',tp),('bsw',tp[::-1])]:
                 s=''.join([chr(ord(val[i])^ord(tg[i])) for i in range(16)])
                 L('CMP20',tag,nm,s==s20)
+                tc=''.join([chr(ord(val[i])^ord(s20[i])) for i in range(16)])
+                L('CMTC',tag,nm,tc==tg,tc==st48[0:16])
+    if res.get('dec'):
+        d=res['dec']
+        L('DECLEN',tag,res.get('declen'))
+        L('DECHEX',tag,hx(d))
+        try:L('DECASC',tag,''.join([c if 32<=ord(c)<127 else '.' for c in d])[:1200])
+        except:pass
 def pr(tag,res):
-    L('RES',tag,'hit=%s hit2=%s exit=%s sig=%s tmo=%s conn=%s segv=%s werr=%s ns=%s'%(res.get('hit'),res.get('hit2'),res.get('exit'),res.get('sig'),res.get('tmo'),res.get('conn'),res.get('segv'),res.get('werr'),res.get('ns')))
+    L('RES',tag,'hit=%s hit2=%s hit3=%s tagerr=%s exit=%s sig=%s tmo=%s conn=%s segv=%s werr=%s ns=%s'%(res.get('hit'),res.get('hit2'),res.get('hit3'),res.get('tagerr'),res.get('exit'),res.get('sig'),res.get('tmo'),res.get('conn'),res.get('segv'),res.get('werr'),res.get('ns')))
     if res.get('r'):L('REGS',tag,' '.join(['%s=%x'%(k,v) for k,v in res['r'].items()]))
     for k in ('st','b32','inp','outb','rsp60','bss','st48'):
         if res.get(k):L(k.upper(),tag,hx(res[k]))

@@ -1,0 +1,26 @@
+for idx,j,rj in adm:
+ try:
+  ts=S(j.get('ts'));kind=S(j.get('kind'));path=S(j.get('path'));meth=S(j.get('method'));st=S(j.get('status'));bl=S(j.get('body_len'))
+  h=j.get('headers') or {};ua=''
+  if isinstance(h,dict):
+   for kk in h:
+    if S(kk).lower()=='user-agent':ua=S(h[kk])[:90]
+  elif isinstance(h,list):
+   for kv in h:
+    if isinstance(kv,list) and len(kv)>1 and S(kv[0]).lower()=='user-agent':ua=S(kv[1])[:90]
+  b=j.get('body')
+  if not isinstance(b,(TT,str)):b=S(b or '')
+  rst='';rb=''
+  if rj is not None:
+   rst=S(rj.get('status'));rb=rj.get('body')
+   if not isinstance(rb,(TT,str)):rb=S(rb or '')
+  bj=None
+  try:bj=json.loads(b)
+  except Exception:pass
+  model=''
+  if isinstance(bj,dict):
+   model=S(bj.get('model') or '')
+   if not model and isinstance(bj.get('request'),dict):model=S(bj['request'].get('model') or '')
+  sy,us,ot=BT(bj) if isinstance(bj,dict) else ('','','')
+  sc=SCAN(b+'\n'+rb)
+  AGG(sc)

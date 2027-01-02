@@ -1,0 +1,28 @@
+  hd='ADM L%d %s k=%s %s %s st=%s rst=%s bl=%s rbl=%s m=%s ua=%s'%(idx,ts,kind,meth,path,st,rst,bl,len(rb),model,ua)
+  parts=[hd]
+  if sy:
+   hh=hashlib.sha1(sy.encode('utf-8','replace')).hexdigest()[:10]
+   if hh in SH:
+    parts.append('SYS=same %s len=%d'%(hh,len(sy)));s2=''
+   else:
+    SH[hh]=idx;s2=sy[:2000]
+    parts.append('SYS(%d) h=%s:%s'%(len(sy),hh,s2.replace('\n',' ')))
+  else:s2=''
+  if us:
+   uc=per-len(s2)-200
+   if uc<400:uc=400
+   if uc>4000:uc=4000
+   parts.append('USR(%d):%s'%(len(us),us[:uc].replace('\n',' ')))
+  if ot:parts.append('OTH:'+ot[:300].replace('\n',' '))
+  if rb:parts.append('RSP(%d):%s'%(len(rb),rb[:300].replace('\n',' ')))
+  if sc:
+   ks=[]
+   for k in sorted(sc):
+    v=sc[k]
+    if k.startswith('P_'):ks.append('%s=%s'%(k[2:],v))
+    elif k.startswith('U_'):ks.append('%s:%s'%(k[2:],' | '.join([S(x) for x in v[:4]])))
+    else:ks.append('%s=%s'%(k,v))
+   parts.append('KW '+' ; '.join(ks)[:600])
+  BL.append('\n'.join(parts))
+ except Exception as e:
+  BL.append('ERR L%d %s'%(idx,S(e)))

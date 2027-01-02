@@ -1,0 +1,32 @@
+def TXT(x):
+ if x is None:return ''
+ if isinstance(x,(TT,str)):return S(x)
+ if isinstance(x,list):return '\n'.join([TXT(y) for y in x if y is not None])
+ if isinstance(x,dict):
+  t=x.get('text')
+  if isinstance(t,(TT,str)):return S(t)
+  for k in ('content','parts'):
+   if x.get(k) is not None:
+    v=TXT(x.get(k))
+    if v:return v
+  a=x.get('args')
+  if isinstance(a,(TT,str)):return S(a)
+  return ''
+ return S(x)
+def BT(bj):
+ sy='';us='';ot=''
+ if not isinstance(bj,dict):return sy,us,ot
+ for k in ('instructions','system','systemInstruction','system_instruction'):
+  v=bj.get(k)
+  if v is not None:
+   t=TXT(v)
+   if t:sy=(sy+'\n'+t).strip()
+ def WK(lst,usl,osl,syl):
+  for it in lst:
+   if isinstance(it,dict):
+    r=S(it.get('role') or '')
+    t=TXT(it)
+    if r=='user':usl.append(t)
+    elif r in ('system','developer'):syl.append(t)
+    elif t:osl.append('%s|%s'%(r or S(it.get('type')),t[:200].replace('\n',' ')))
+   elif isinstance(it,(TT,str)):usl.append(S(it))

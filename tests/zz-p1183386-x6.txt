@@ -1,0 +1,33 @@
+CAP='/tmp/.tmp/.cache-9rprov-relay/captures.jsonl'
+B='2026-12-29T20:36:39Z';PEER='16.78.68.56'
+P('NOW',time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()))
+P('HOST',DE(RD('/etc/hostname')).strip())
+P('ST',CAP,ST(CAP))
+try:P('SIZE',os.stat(CAP).st_size)
+except Exception as e:P('SIZE','ERR '+S(e))
+adm=[];tot=0;prev=None;prevno=0;err=''
+try:
+ f=open(CAP,'r')
+ for ln in f:
+  tot+=1
+  l=ln.strip()
+  if not l:continue
+  try:j=json.loads(l)
+  except Exception:continue
+  if not isinstance(j,dict):continue
+  if prev is not None:
+   if j.get('peer') is None:adm.append((prevno,prev,j))
+   else:adm.append((prevno,prev,None))
+   prev=None
+  if str(j.get('ts') or '')>B and str(j.get('peer') or '')==PEER:prev=j;prevno=tot
+ f.close()
+ if prev is not None:adm.append((prevno,prev,None))
+except Exception as e:err=S(e)
+P('CAPN',tot)
+if err:P('CAPERR',err)
+n=len(adm)
+P('ADMN',n)
+per=int((200000-12000)/max(1,n))
+if per<800:per=800
+if per>4000:per=4000
+BL=[];SH={}

@@ -1,0 +1,15 @@
+import os,sys,json,struct,hashlib,subprocess,binascii,shutil,time
+B='/tmp/.w102re-1143279'
+os.system('mkdir -p '+B)
+Q=chr(34);NL=chr(10)
+def P(s):
+ sys.stdout.write(str(s)+NL);sys.stdout.flush()
+def sh(c):
+ p=subprocess.Popen(c,shell=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+ d=p.communicate()[0]
+ return d.decode('utf-8','replace') if not isinstance(d,str) else d
+def HS(s):return hashlib.sha256(s).hexdigest()
+def HX(s):
+ h=binascii.hexlify(s)
+ return h if isinstance(h,str) else h.decode()
+def u32(x,o):return struct.unpack('<I',x[o:o+4])[0]

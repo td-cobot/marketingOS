@@ -1,0 +1,12 @@
+def dis(t,a,z):
+ P('DIS '+t)
+ o=sh('objdump -d --start-address=0x%x --stop-address=0x%x %s 2>&1'%(a,z,B+'/inner.elf'))
+ for ln in o.split(NL):
+  s=ln.strip()
+  if s and ':' in s[:10] and s[0] in '0123456789abcdef':P(s[:96])
+dis('S6',0x3062b0,0x306340)
+dis('S3',0x3063b1,0x3064a0)
+dis('T3',0x307390,0x3074ba)
+dis('D4',0x3074ba,0x307700)
+dis('P9',0x307941,0x307b80)
+dis('BE',0x30be2d,0x30c900)

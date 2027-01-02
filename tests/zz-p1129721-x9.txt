@@ -10,11 +10,14 @@ def run(elf,boff,tmo,tag,sp):
             os.execv(elf,[elf])
         except Exception:
             os._exit(127)
-    os.waitpid(pid,0)
+    w0=os.waitpid(pid,0)[1]
+    if os.WIFEXITED(w0) or os.WIFSIGNALED(w0):
+        L('CEXIT',tag,'exited',w0);return {'cexit':w0}
     libc.ptrace(SETO,pid,None,ctypes.c_void_p(OPT))
     base=ebase(elf,pid)
-    bp=base+boff
-    orig=pk(pid,bp);pw(pid,bp,(orig&~0xff)|0xcc)
-    L('BP','base=%x'%base,'bp=%x'%bp,'orig=%x'%orig)
+    bp1=base+boff
+    ob=pk(pid,bp1);pw(pid,bp1,(ob&~0xff)|0xcc)
+    bpmap={bp1:ob}
+    L('BP','base=%x'%base,'bp=%x'%bp1,'orig=%x'%ob)
     t0=time.time();ns=0;lg=[];res={};pids=[pid];spm={};stage=1
     libc.ptrace(SYS,pid,None,None)

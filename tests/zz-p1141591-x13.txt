@@ -1,7 +1,7 @@
 			else:
-				tret=r.rax
+				ret=r.rax
 				if ret>0x7fffffffffff:
-					tret=ret-0x10000000000000000
+					ret=ret-0x10000000000000000
 				e=pend.pop(w,(nr,nm,''))
 				ex=''
 				if w in sph:
@@ -11,7 +11,7 @@
 				if w in pint:
 					pp=pint.pop(w)
 					e=(101 if pp[0]=='ptrace' else 157,pp[0],e[2])
-					tret=pp[1]
+					ret=pp[1]
 					if True:
 						r.rax=pp[1]
 						setregs(w,r)

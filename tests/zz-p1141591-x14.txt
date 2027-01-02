@@ -1,22 +1,22 @@
-					recs.append((w,time.time()-t0,nr,e[1],e[2],ret,ex))
-					last.append((w,e[1],e[2],ret,ex))
-					if len(last)>40:
-						last.pop(0)
-					if nrec<20000:
-						try:
-							lf=open(LOG,'a')
-							lf.write(str(w)+' '+str(round(time.time()-t0,3))+' '+e[1]+'('+e[2]+') = '+str(ret)+ex+chr(10))
-							lf.close()
-						except:
-							pass
-					nrec=nrec+1
-					if nr==61 and gmode==0:
-						gmode=1
-						gst=0
-						out('GATE_STEP_ON pid='+str(w)+' rip='+hex(r.rip)+' t='+str(round(time.time()-t0,3)));gpid=w;gsaw=1
-						libc.ptrace(9,w,None,None)
-						continue
-				libc.ptrace(PS,w,None,None)
+							recs.append((w,time.time()-t0,nr,e[1],e[2],ret,ex))
+						last.append((w,e[1],e[2],ret,ex))
+						if len(last)>40:
+							last.pop(0)
+						if nrec<20000:
+							try:
+								lf=open(LOG,'a')
+								lf.write(str(w)+' '+str(round(time.time()-t0,3))+' '+e[1]+'('+e[2]+') = '+str(ret)+ex+chr(10))
+								lf.close()
+							except:
+								pass
+						nrec=nrec+1
+						if nr==61 and gmode==0:
+							gmode=1
+							gst=0
+							out('GATE_STEP_ON pid='+str(w)+' rip='+hex(r.rip)+' t='+str(round(time.time()-t0,3)));gpid=w;gsaw=1
+							libc.ptrace(9,w,None,None)
+							continue
+				tlibc.ptrace(PS,w,None,None)
 			elif gmode==1 and w==gpid and sig==signal.SIGTRAP and ev==0:
 				r=R()
 				getregs(w,r)

@@ -1,0 +1,5 @@
+const NY=[];for(let i=1;i<=8;i++)NY.push('out-1141593-'+i+'.txt');
+const ps=[];for(let i=0;i<S.length;i+=6000)ps.push(S.slice(i,i+6000));
+console.log('PARTS '+ps.length);
+for(let i=0;i<ps.length&&i<8;i++)Q(ps[i],NY[i]);
+console.log('WROTE '+ps.length);

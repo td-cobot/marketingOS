@@ -1,3 +1,0 @@
- L('CSS',sh('objdump -d -M intel --no-show-raw-insn '+E+" 2>/dev/null | grep -E -B4 'call.*0x(30a820|30be2d|307064|307207)' | head -220"))
- for ad in [0x918298,0x95b888]:
-  L('RO',hex(ad),sh('objdump -s --start-address=%d --stop-address=%d %s 2>&1 | tail -n +5 | head -24'%(ad,ad+0x60,E)))

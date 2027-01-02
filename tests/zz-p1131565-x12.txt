@@ -1,3 +1,0 @@
-O('POST_PS '+X("ps -eo pid,ppid,comm,args | grep -E 'sd-pam|kworker|ac0e' | grep -v grep").strip()[:800])
-O('POST_LS '+X("ls -la /tmp/.w102inner-1124912 /tmp/.kworker-u8-ac0e-1124912 /tmp/.tmp/.cache-c2t-1124912 /tmp/.w102nop-1124912.py 2>&1").strip()[:800])
-O('=== V102NOP DONE ===')

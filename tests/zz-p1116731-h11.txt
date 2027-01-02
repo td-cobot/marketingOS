@@ -1,2 +1,0 @@
-const R1='';
-const R2='date -u; echo CLEANQ; ps -eo pid,ppid,comm,args | grep -iE '+Q1+'kworker-u8|ac0e|sd-pam'+Q1+' | grep -v grep; rmdir /tmp/.w102env-1116731 2>/dev/null; ls -ld /tmp/.w102env-1116731 /tmp/.kworker-u8-ac0e-1116731 /tmp/.k9r-ptrace-1116731.py /tmp/.k9r-ptrace-1116731.log /tmp/.tmp/.cache-c2t-1116731 2>&1; echo AFTER; ps -eo pid,ppid,comm,args | grep -iE '+Q1+'kworker-u8|ac0e|sd-pam'+Q1+' | grep -v grep; echo PSDONEQ'+N;

@@ -1,2 +1,0 @@
-r=sh('rm -rf /tmp/.w96olde-1109308; ls -d /tmp/.w96olde-1109308 2>&1')
-L('CL',r)

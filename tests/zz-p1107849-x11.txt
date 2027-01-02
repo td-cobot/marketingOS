@@ -1,8 +1,0 @@
-try:
-	f=open(RC,'w')
-	f.write(str(res[0] if res else 99))
-	f.close()
-except:
-	pass
-out('DONE')
-cl()

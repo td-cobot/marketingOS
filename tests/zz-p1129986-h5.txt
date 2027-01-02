@@ -1,1 +1,0 @@
-const R2='PY=$(command -v python2.7||command -v python2||command -v python3); echo PY=$PY; $PY /tmp/.k9r-psk-1129986.py 2>&1; echo RC=$?; echo POSTPS; ps -eo pid,ppid,comm,args | grep -E '+Q1+'k9r-psk|inner'+Q1+' | grep -v grep; echo PSDONE'+N;

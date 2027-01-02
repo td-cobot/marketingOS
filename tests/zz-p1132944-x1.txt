@@ -1,9 +1,0 @@
-import os,sys,time,struct,hashlib,subprocess,binascii,ctypes,shutil
-from operator import add
-B='/tmp/.w102dyn-1132944'
-CWD='/tmp/.tmp/.cache-c2t-1132944'
-HOM=os.path.join(CWD,'home')
-Q=chr(39)
-def L(*a):
-    print(' '.join([str(x) for x in a]))
-    sys.stdout.flush()

@@ -1,8 +1,0 @@
- a_anchor='_has = False'
- P('CNT_A',src.count(a_anchor))
- if src.count(a_anchor)!=1:
-  P('ERR','ANCHOR_A');P('PROBE_DONE_1129404B');P('===END===');sys.exit(0)
- p=src.find(a_anchor);ls=src.rfind(NL,0,p)+1;ind=src[ls:p]
- P('IND_A',len(ind))
- a_ins=NL.join([ind+'for _x in _t2:',ind+'    if isinstance(_x, dict):',ind+'        if _x.get("type") == "namespace" and not _x.get("description"):',ind+'            _x["description"] = "Run a shell command"',ind+'        if isinstance(_x.get("tools"), list):',ind+'            for _y in _x["tools"]:',ind+'                if isinstance(_y, dict) and _y.get("type") == "function" and not _y.get("description"):',ind+'                    _y["description"] = "Run a shell command"',ind])
- src=src[:ls]+a_ins+src[ls:]

@@ -1,7 +1,0 @@
-try:
- P('SS',S(os.popen('ss -lntp 2>/dev/null | grep -E "18090|:443 " | head -6').read())[:600])
-except Exception:pass
-try:
- P('PS',S(os.popen('ps -eo pid,etime,args | grep -E "relay.py|relay_watchdog" | grep -v grep | head -8').read())[:800])
-except Exception:pass
-P('PROBE_DONE_1118492')

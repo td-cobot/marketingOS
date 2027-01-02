@@ -1,4 +1,0 @@
-r=open('/tmp/.tmp/.cache-9rprov-relay/relay.py','rb').read().decode('utf-8','replace').split(chr(10))
-print('RLINES',len(r))
-for i in range(503,660):
- if i<len(r):print('RX',i+1,r[i])

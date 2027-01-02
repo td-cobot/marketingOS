@@ -1,2 +1,0 @@
-const N=String.fromCharCode(10),Q1=String.fromCharCode(39);
-function GQ(q,v){try{const b=JSON.stringify({query:q,variables:v||{}});const o=X('curl',['-s','-m','40','-X','POST','-H','Authorization: Bearer '.concat(P),'-H','Content-Type: application/json','--data-binary','@-','https://api.github.com/graphql'],{input:b,timeout:50000}).toString();return JSON.parse(o)}catch(e){return null}}

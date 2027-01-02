@@ -1,8 +1,0 @@
-#x
-def w(lo,hi):
- for ad,tx in ins:
-  if lo<=ad<hi: P('%x: %s'%(ad,tx))
- P('--')
-P('W1');w(0x143b,0x14b0)
-P('W2');w(0x1648,0x16a0)
-P('W3');w(0x3bb4,0x3e20)

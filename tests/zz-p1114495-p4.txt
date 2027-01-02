@@ -1,8 +1,0 @@
-D='/tmp/.w96old2-1114495'
-E=D+'/elf.bin'
-for nm,a,z in [('r4','0x31020c','0x310600'),('r5','0x30623e','0x3062b0'),('r6','0x306a6c','0x306c1a'),('ae2','0x307207','0x307390'),('ae3','0x307390','0x3074ba'),('ae4','0x3074ba','0x307629'),('bg2','0x3062b0','0x3062e2'),('bg3','0x3062e2','0x306420'),('rr','0x8ae45','0x8b100'),('ff','0x13ff50','0x13ffb0')]:
- open(D+'/'+nm+'.txt','wb').write(sh('objdump -d -M intel --no-show-raw-insn --start-address='+a+' --stop-address='+z+' '+E+' 2>&1'))
-for nm in ['ff','r5','bg2','ae2','ae3','ae4','r6','bg3','r4','rr']:
- for x in open(D+'/'+nm+'.txt').read().splitlines():
-  if x.strip(): L(nm.upper(),x[:112])
-L('DONE4')

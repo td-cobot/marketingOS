@@ -1,8 +1,0 @@
-open(D+'/e','wb').write(pt);L('EL',len(pt),hx(pt[:16]))
- for s in ['ws-c2s','ws-s2c','hb-c2s','hb-s2c','SLZST1','handshake','psk_proof','api_rev','loader_caps','/proc/self/environ','/proc/1/environ','/proc/self/cmdline','RUNTIME','DEFAULT','embedded.psk','cookie_key','server_pub','survivalagent.io','c2_host','relay_url']:
-  j=0;ks=[]
-  while len(ks)<6:
-   j=pt.find(s,j)
-   if j<0:break
-   ks.append('%x'%j);j+=1
-  L('AN',s,len(ks),','.join(ks))

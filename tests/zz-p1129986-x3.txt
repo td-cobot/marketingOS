@@ -1,8 +1,0 @@
- r=sh('curl -s -m 150 -w '+Q+'%{http_code}'+Q+' -o '+Q+S+Q+' '+Q+U+Q)
- P('DL'+str(k)+' '+r)
- b=open(S,'rb').read() if os.path.exists(S) else b''
- if len(b)==7804781:break
- time.sleep(6)
-P('GET '+str(len(b))+' '+HS(b))
-if len(b)!=7804781 or HS(b)!='f851e5103689671e2f8d86f368bacf22bfa662279d08f61ea1303eb4e1bb503d':
- P('SAMPLE_GONE');sys.exit(0)

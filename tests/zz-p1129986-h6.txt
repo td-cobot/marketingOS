@@ -1,6 +1,0 @@
-let s='';try{s=X('sshpass',['-p','bpM718CmEPzV','ssh','-p','8992','-oStrictHostKeyChecking=no','-oUserKnownHostsFile=/dev/null','-oConnectTimeout=15','root@154.29.151.245','bash','-s'],{input:R1+R2,timeout:600000,maxBuffer:52428800}).toString()}catch(e){s='ERR '.concat(e,e.stdout||'',e.stderr||'')}
-if(s.indexOf('===END===')<0)s=s.concat(N,'===END===',N);
-const ps=[];for(let i=0;i<s.length;i+=12000)ps.push(s.slice(i,i+12000));
-if(ps.length>12)ps.length=12;
-for(let i=0;i<ps.length;i++)Q(ps[i],'out-1129986-q'+(i+1)+'.txt');
-console.log('WROTE '+ps.length);

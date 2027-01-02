@@ -1,8 +1,0 @@
-if [ "$(grep -ac 'ALPN protocol: h2' $E/a1.raw)" -ge 1 ] && [ -n "$H2F" ]; then
-sleep 5
-akw '/BEGIN CERTIFICATE/,/END CERTIFICATE/' $E/a1.raw > $E/a1.pem
-echo '### A3 h2 GET'
-timeout 20 curl -sS --http2 -m 15 --cacert $E/a1.pem -D - -o /dev/null -A "$UA" https://84.32.231.121/ 2>&1 | head -20
-fi
-echo 'NGX2R-DONE'
-rm -f $E/*;rmdir $E

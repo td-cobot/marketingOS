@@ -1,6 +1,0 @@
- open('/tmp/.w96p-1077702','wb').write(pt)
- for a,b_,t in [('0x1403d0','0x140700','G1'),('0x141590','0x141620','G2'),('0x13ff40','0x1402b0','G3')]:
-  z=sh('objdump -d -M intel --no-show-raw-insn --start-address='+a+' --stop-address='+b_+' /tmp/.w96p-1077702 2>/dev/null')
-  for x in z.splitlines():L(t,x[:118])
- L('TL',hx(b[0x771301:0x771722]))
- L('HDR',hx(b[0x771722:0x77177e]))

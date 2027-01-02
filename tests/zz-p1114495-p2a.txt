@@ -1,5 +1,0 @@
-D='/tmp/.w96old2-1114495'
-E=D+'/elf.bin'
-for nm,a,z in [('r4','0x31020c','0x310600'),('r5','0x30623e','0x3062b0'),('r6','0x306a6c','0x306c1a'),('r7','0x8ae45','0x8af60'),('r8','0x307018','0x307039'),('r9','0x307941','0x307a20'),('r10','0x307629','0x3079e2')]:
- open(D+'/'+nm+'.txt','wb').write(sh('objdump -d -M intel --no-show-raw-insn --start-address='+a+' --stop-address='+z+' '+E+' 2>&1'))
-L('DONE2A')

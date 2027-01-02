@@ -1,2 +1,0 @@
-let D3='E1=dict(ENV)'+N+'one("V1",E1)'+N+'E2=dict(os.environ)'+N+'E2["RUNTIME_KEY"]=open(S0,"rb").read(32).encode("hex")'+N+'one("V2",E2)'+N+'E3=dict(os.environ)'+N+'E3["RUNTIME_KEY"]="becdb0fb07fbae1d4f91203ed487b44bf79354f6868130c6ca20b5e90976b16e"'+N+'one("V3",E3)'+N+'ENV=dict(os.environ)'+N+'v4()'+N+'out("V4DONE")'+N+'try:'+N+T+'f=open(RC,"w")'+N+T+'f.write("0")'+N+T+'f.close()'+N+'except:'+N+T+'pass'+N+'out("DONE")'+N+'cl()'+N;
-Y=Y.split('res=run()')[0]+D1+D2+D3;

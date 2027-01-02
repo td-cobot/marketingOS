@@ -1,1 +1,0 @@
-const g=n=>{try{return RF('tests/zz-p1129721-'+n+'.txt','utf8')}catch(e){return ''}};

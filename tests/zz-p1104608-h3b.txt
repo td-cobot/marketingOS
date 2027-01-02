@@ -1,4 +1,0 @@
-const ps=[];for(let i=0;i<s.length;i+=44000)ps.push(s.slice(i,i+44000));
-if(ps.length>NY.length)ps.length=NY.length;
-for(let i=0;i<ps.length;i++)Q(ps[i],NY[i]);
-console.log('WROTE '+ps.length);

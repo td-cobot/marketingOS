@@ -1,2 +1,0 @@
-const NY=['out-1113062u.txt','out-1113062v.txt','out-1113062w.txt','out-1113062x.txt','out-1113062y.txt'];
-for(const n of NY){const j=G(O.concat(n));if(j&&j.content&&Buffer.from(j.content,'base64').toString().indexOf('===END===')>=0){console.log('DONE');return}}

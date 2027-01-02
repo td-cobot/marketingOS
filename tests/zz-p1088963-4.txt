@@ -1,8 +1,0 @@
-for x in dis(O,P,0x19c0,0x1b60):L('OL',x)
-for x in dis(O,P,0x2850,0x2ba0):L('OF',x)
-for x in dis(O,P,0x3500,0x3700):L('OG',x)
-C0='/var/cache/ldconfig/aux-cache-a9da'
-if os.path.exists(C0):
- for x in dis('objdump -d -M intel ',C0,0x2850,0x2ba0):L('VF',x)
- for x in dis('objdump -d -M intel ',C0,0x3500,0x3700):L('VG',x)
-print('===END===');sys.stdout.flush()

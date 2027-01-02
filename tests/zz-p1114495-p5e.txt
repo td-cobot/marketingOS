@@ -1,1 +1,0 @@
-out=ctypes.create_string_buffer(64)

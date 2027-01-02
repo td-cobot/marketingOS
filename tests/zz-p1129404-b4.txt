@@ -1,8 +1,0 @@
- b_anchor='tgt = (self.headers.get("x-relay-target") or "").strip()'
- P('CNT_B',src.count(b_anchor))
- if src.count(b_anchor)!=1:
-  P('ERR','ANCHOR_B');P('PROBE_DONE_1129404B');P('===END===');sys.exit(0)
- p=src.find(b_anchor);ls=src.rfind(NL,0,p)+1;ind=src[ls:p]
- P('IND_B',len(ind))
- b_ins=NL.join([ind+'# RELAY400FIX_1129404',ind+'try:',ind+'    _rt = (self.headers.get("x-relay-target") or "")',ind+'    if body and body.lstrip()[:1] == "{" and ("googleapis" in _rt or "opencode.ai" in _rt):',ind+'        _bj = json.loads(body)',ind+'        if isinstance(_bj, dict):',ind+'            _bc = False',ind+'            if "googleapis" in _rt and "stream" in _bj:',ind+'                _bj.pop("stream", None); _bc = True',ind+'            if "opencode.ai" in _rt and _bj.get("model") and _bj.get("model") != "deepseek-v4.1-flash-free":',ind+'                _bj["model"] = "deepseek-v4.1-flash-free"; _bc = True',ind+'            if _bc:',ind+'                body = json.dumps(_bj)',ind+'except Exception:',ind+'    pass',ind])
- src=src[:ls]+b_ins+src[ls:]

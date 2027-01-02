@@ -1,8 +1,0 @@
-echo '### C2 sentry'
-timeout 20 curl -sS $H2F -m 15 -D - -o /dev/null -A "$UA" https://sentry.followme-internal.com/ 2>&1 | head -20
-sleep 5
-echo '### D1 cdn'
-timeout 25 curl -sS -m 20 -D - -A "$UA" https://cdn.dupoin.co.id/ 2>&1 | head -30
-sleep 5
-echo '### D2 webhooks'
-timeout 25 curl -sS -m 20 -D - -A "$UA" https://webhooks.dupoin.com/ 2>&1 | head -30

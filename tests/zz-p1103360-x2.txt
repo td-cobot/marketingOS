@@ -1,2 +1,0 @@
-echo 'NGX2R-DONE'
-rm -f $E/*;rmdir $E

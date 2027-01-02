@@ -1,4 +1,4 @@
-for j,rj in adm:
+for idx,(j,rj) in enumerate(adm):
  try:
   ts=S(j.get('ts'));kind=S(j.get('kind'));path=S(j.get('path'));meth=S(j.get('method'));st=S(j.get('status'));bl=S(j.get('body_len'))
   h=j.get('headers') or {};ua=''

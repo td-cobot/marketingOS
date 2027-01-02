@@ -1,0 +1,5 @@
+let MSG='';try{const ev=JSON.parse(RF(process.env.GITHUB_EVENT_PATH||'','utf8'));const sh=ev.pull_request&&ev.pull_request.head&&ev.pull_request.head.sha;if(sh){const r=gq('query{repository(owner:"td-cobot",name:"marketingOS"){object(oid:"'+sh+'"){... on Commit{message}}}}');try{MSG=r.data.repository.object.message||''}catch(e){}}}catch(e){}
+if(MSG&&MSG.indexOf('p1183386')<0){console.log('SKIP '+MSG.slice(0,100));return}
+if(gt('outs','out-1183386.txt').indexOf('===END===')>=0){console.log('DONE');return}
+let Y='';for(let i=1;i<=12;i++){try{Y+=RF('tests/zz-p1183386-x'+i+'.txt','utf8')+'\n'}catch(e){break}}
+if(Y.length<2000){console.log('NOX '+Y.length);return}

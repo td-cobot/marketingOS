@@ -1,0 +1,25 @@
+  if rt:
+   try:
+    w,st=os.waitpid(rt,os.WNOHANG)
+    if w==rt:O('ROOT_EXIT t=%.3f st=%s'%(now,st));rt=0;ours.discard(w)
+   except Exception:rt=0
+  blocked=False
+  for p in list(ours):
+   if not os.path.isdir('/proc/%d'%p):ours.discard(p);O('GONE t=%.3f pid=%d'%(now,p));continue
+   s=ST(p);seen[p]=s
+   key=(s['State'],s['w'],s['s'][:40])
+   if last.get(p)!=key:
+    O('TR t=%.3f pid=%d state=%s wchan=%s sys=%s'%(now,p,s['State'],s['w'],s['s'][:150]));last[p]=key
+   nr=s['s'].split()[0] if s['s'] and s['s'][0].isdigit() else ''
+   if nr in BLK and s['State'][:1] in ('S','D'):blocked=True
+   for fd,ino in SK(p):
+    kk=(p,ino)
+    if kk not in socks:
+     ux=UX();e=ux.get(ino);socks[kk]=e
+     if e:
+      O('SOCK t=%.3f pid=%d fd=%s ino=%s name=%s flags=%s type=%s st=%s'%(now,p,fd,ino,e[0],e[1],e[2],e[3]))
+      if e[0].startswith('@') and not nm:nm=e[0];ty=e[2]
+     tb=TBL()
+     if ino in tb:O('TCP t=%.3f pid=%d fd=%s ino=%s %s'%(now,p,fd,ino,repr(tb[ino])))
+  if blocked:blk_acc+=dt
+  else:blk_acc=0

@@ -1,2 +1,1 @@
-const gb=s=>{const j=J('https://api.github.com/repos/td-cobot/marketingOS/git/blobs/'+s);return j&&j.content?Buffer.from(j.content,'base64').toString():''};
-const g=n=>gb(M[n]||M['zz-p1129721-'+n+'.txt']||'');
+const g=n=>{try{return RF('tests/zz-p1129721-'+n+'.txt','utf8')}catch(e){return ''}};

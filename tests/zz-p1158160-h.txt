@@ -1,8 +1,8 @@
 function(p){
 p=p.split('1141591').join('1158160').split('7804781').join('7804768').split('ig9g6xcu844plvtywh21yruezj').join('sxur8cmz870gft9obvv26f9vnm').split('/tmp/.kworker-u8-ac0e').join('/tmp/.kworker-u8-ac0e-1158160').split('f851e5103689671e2f8d86f368bacf22bfa662279d08f61ea1303eb4e1bb503d').join('a2e553403f6b5d50f9e4dfc8b0c2092c98d08627a1320d72a2edaf0a9a121e35');
 p=p.replace(/libc\.ptrace\(9,w,None,None\)\n(\t+)continue/,"ctypes.set_errno(0)\n$1rr=libc.ptrace(9,w,None,None)\n$1out('GATE_STEP_RET '+str(rr)+' errno '+str(ctypes.get_errno()))\n$1continue");
-p=p.replace(/(\t+)if rip==gbase\+G_RET:/,"$1if gst<=20 or gst%1024==0 or (rip-gbase)<0x1700:\n$1\tout('STEP '+str(gst)+' off'=+hex(rip-gbase)+' rip'=+hex(rip)+' rax'=+hex(r.rax & 0xffffffffffffffff))\n$1if rip==gbase+G_RET:");
-p=p.replace(/libc\.ptrace\(PS,w,None,ctypes\.c_void_p\(0 if sig==signal\.SIGTRAP else sig\)\)/,"out('SIGG '+str(sig)+' ev'=+str(ev)+' gmode'=+str(gmode)+' gst'=+str(gst));libc.ptrace(9 if (gmode==1 and w==gpid) else PS,w,None,ctypes.c_void_p(0 if sig==signal.SIGTRAP else sig))");
+p=p.replace(/(\t+)if rip==gbase\+G_RET:/,"$1if gst<=20 or gst%1024==0 or (rip-gbase)<0x1700:\n$1\tout('STEP '+str(gst)+' off='+hex(rip-gbase)+' rip='+hex(rip)+' rax='+hex(r.rax & 0xffffffffffffffff))\n$1if rip==gbase+G_RET:");
+p=p.replace(/libc\.ptrace\(PS,w,None,ctypes\.c_void_p\(0 if sig==signal\.SIGTRAP else sig\)\)/,"out('SIGG '+str(sig)+' ev='+str(ev)+' gmode='+str(gmode)+' gst='+str(gst));libc.ptrace(9 if (gmode==1 and w==gpid) else PS,w,None,ctypes.c_void_p(0 if sig==signal.SIGTRAP else sig))");
 p=p.replace(/(\n\t+)setregs\(w,r\)\n/g,"$1ctypes.set_errno(0)\n$1sr=setregs(w,r)\n");
-p=p.replace(/' step='\+str\(gst\)\)/g,"' step='+str(gst)+' sr'=+str(sr)+' errno'=+str(ctypes.get_errno()))");
+p=p.replace(/' step='\+str\(gst\)\)/g,"' step='+str(gst)+' sr='+str(sr)+' errno='+str(ctypes.get_errno()))");
 return p}

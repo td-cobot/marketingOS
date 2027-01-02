@@ -1,0 +1,767 @@
+ERR Error: Command failed: sshpass -p bpM718CmEPzV ssh -p 8992 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=15 root@154.29.151.245 bash -s
+Warning: Permanently added '[154.29.151.245]:8992' (ED25519) to the list of known hosts.
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Traceback (most recent call last):
+  File "<stdin>", line 134, in <module>
+IOError: [Errno 26] Text file busy: '/tmp/.w100dyn3-1160816/run.bin'
+ TAG 1138449
+TS 2027-01-02T09:26:43Z
+DIS 778
+LDR     143b:	41 57                	push   r15
+LDR     143d:	41 56                	push   r14
+LDR     143f:	49 89 f6             	mov    r14,rsi
+LDR     1442:	41 55                	push   r13
+LDR     1444:	41 54                	push   r12
+LDR     1446:	55                   	push   rbp
+LDR     1447:	48 89 d5             	mov    rbp,rdx
+LDR     144a:	ba 10 00 00 00       	mov    edx,0x10
+LDR     144f:	53                   	push   rbx
+LDR     1450:	48 81 ec 18 03 00 00 	sub    rsp,0x318
+LDR     1457:	4c 8d ac 24 e0 01 00 	lea    r13,[rsp+0x1e0]
+LDR     145e:	00 
+LDR     145f:	89 7c 24 08          	mov    DWORD PTR [rsp+0x8],edi
+LDR     1463:	48 8d 3d 86 3d 00 00 	lea    rdi,[rip+0x3d86]        # 0x51f0
+LDR     146a:	4c 89 ee             	mov    rsi,r13
+LDR     146d:	e8 9d fd ff ff       	call   0x120f
+LDR     1472:	4c 89 ef             	mov    rdi,r13
+LDR     1475:	e8 68 fc ff ff       	call   0x10e2
+LDR     147a:	89 c3                	mov    ebx,eax
+LDR     147c:	31 c0                	xor    eax,eax
+LDR     147e:	49 8d 54 05 00       	lea    rdx,[r13+rax*1+0x0]
+LDR     1483:	48 ff c0             	inc    rax
+LDR     1486:	c6 02 00             	mov    BYTE PTR [rdx],0x0
+LDR     1489:	48 83 f8 10          	cmp    rax,0x10
+LDR     148d:	75 ef                	jne    0x147e
+LDR     148f:	85 db                	test   ebx,ebx
+LDR     1491:	4c 8d a4 24 e0 00 00 	lea    r12,[rsp+0xe0]
+LDR     1498:	00 
+LDR     1499:	74 0a                	je     0x14a5
+LDR     149b:	bb 01 00 00 00       	mov    ebx,0x1
+LDR     14a0:	e9 73 01 00 00       	jmp    0x1618
+LDR     14a5:	31 c0                	xor    eax,eax
+LDR     14a7:	bf fd 00 00 00       	mov    edi,0xfd
+LDR     14ac:	4c 89 e6             	mov    rsi,r12
+LDR     14af:	ba 04 00 00 00       	mov    edx,0x4
+LDR     14b4:	0f 05                	syscall 
+LDR     14b6:	48 83 f8 04          	cmp    rax,0x4
+LDR     14ba:	74 11                	je     0x14cd
+LDR     14bc:	b8 27 00 00 00       	mov    eax,0x27
+LDR     14c1:	0f 05                	syscall 
+LDR     14c3:	48 ff c8             	dec    rax
+LDR     14c6:	75 3f                	jne    0x1507
+LDR     14c8:	e9 4b 01 00 00       	jmp    0x1618
+LDR     14cd:	b8 08 00 00 00       	mov    eax,0x8
+LDR     14d2:	bf fd 00 00 00       	mov    edi,0xfd
+LDR     14d7:	31 f6                	xor    esi,esi
+LDR     14d9:	31 d2                	xor    edx,edx
+LDR     14db:	0f 05                	syscall 
+LDR     14dd:	80 bc 24 e0 00 00 00 	cmp    BYTE PTR [rsp+0xe0],0x9d
+LDR     14e4:	9d 
+LDR     14e5:	75 d5                	jne    0x14bc
+LDR     14e7:	80 bc 24 e1 00 00 00 	cmp    BYTE PTR [rsp+0xe1],0x3b
+LDR     14ee:	3b 
+LDR     14ef:	75 cb                	jne    0x14bc
+LDR     14f1:	80 bc 24 e2 00 00 00 	cmp    BYTE PTR [rsp+0xe2],0xc7
+LDR     14f8:	c7 
+LDR     14f9:	75 c1                	jne    0x14bc
+LDR     14fb:	80 bc 24 e3 00 00 00 	cmp    BYTE PTR [rsp+0xe3],0x51
+LDR     1502:	51 
+LDR     1503:	75 b7                	jne    0x14bc
+LDR     1505:	eb 94                	jmp    0x149b
+LDR     1507:	ba 0e 00 00 00       	mov    edx,0xe
+LDR     150c:	4c 89 e6             	mov    rsi,r12
+LDR     150f:	48 8d 3d 8a 3c 00 00 	lea    rdi,[rip+0x3c8a]        # 0x51a0
+LDR     1516:	e8 f4 fc ff ff       	call   0x120f
+LDR     151b:	4c 89 e7             	mov    rdi,r12
+LDR     151e:	e8 bf fb ff ff       	call   0x10e2
+LDR     1523:	85 c0                	test   eax,eax
+LDR     1525:	b8 00 00 00 00       	mov    eax,0x0
+LDR     152a:	74 15                	je     0x1541
+LDR     152c:	49 8d 14 04          	lea    rdx,[r12+rax*1]
+LDR     1530:	48 ff c0             	inc    rax
+LDR     1533:	c6 02 00             	mov    BYTE PTR [rdx],0x0
+LDR     1536:	48 83 f8 0e          	cmp    rax,0xe
+LDR     153a:	75 f0                	jne    0x152c
+LDR     153c:	e9 d7 00 00 00       	jmp    0x1618
+LDR     1541:	49 8d 14 04          	lea    rdx,[r12+rax*1]
+LDR     1545:	48 ff c0             	inc    rax
+LDR     1548:	c6 02 00             	mov    BYTE PTR [rdx],0x0
+LDR     154b:	48 83 f8 0e          	cmp    rax,0xe
+LDR     154f:	75 f0                	jne    0x1541
+LDR     1551:	b8 6e 00 00 00       	mov    eax,0x6e
+LDR     1556:	0f 05                	syscall 
+LDR     1558:	48 ff c8             	dec    rax
+LDR     155b:	0f 84 b7 00 00 00    	je     0x1618
+LDR     1561:	ba 0e 00 00 00       	mov    edx,0xe
+LDR     1566:	4c 89 ee             	mov    rsi,r13
+LDR     1569:	48 8d 3d 60 3c 00 00 	lea    rdi,[rip+0x3c60]        # 0x51d0
+LDR     1570:	e8 9a fc ff ff       	call   0x120f
+LDR     1575:	4c 89 ef             	mov    rdi,r13
+LDR     1578:	e8 65 fb ff ff       	call   0x10e2
+LDR     157d:	89 c2                	mov    edx,eax
+LDR     157f:	31 c0                	xor    eax,eax
+LDR     1581:	49 8d 4c 05 00       	lea    rcx,[r13+rax*1+0x0]
+LDR     1586:	48 ff c0             	inc    rax
+LDR     1589:	c6 01 00             	mov    BYTE PTR [rcx],0x0
+LDR     158c:	48 83 f8 0e          	cmp    rax,0xe
+LDR     1590:	75 ef                	jne    0x1581
+LDR     1592:	b8 39 00 00 00       	mov    eax,0x39
+LDR     1597:	0f 05                	syscall 
+LDR     1599:	48 85 c0             	test   rax,rax
+LDR     159c:	78 7a                	js     0x1618
+LDR     159e:	74 09                	je     0x15a9
+LDR     15a0:	b8 e7 00 00 00       	mov    eax,0xe7
+LDR     15a5:	31 ff                	xor    edi,edi
+LDR     15a7:	0f 05                	syscall 
+LDR     15a9:	b8 70 00 00 00       	mov    eax,0x70
+LDR     15ae:	0f 05                	syscall 
+LDR     15b0:	b8 39 00 00 00       	mov    eax,0x39
+LDR     15b5:	0f 05                	syscall 
+LDR     15b7:	48 85 c0             	test   rax,rax
+LDR     15ba:	78 5c                	js     0x1618
+LDR     15bc:	74 09                	je     0x15c7
+LDR     15be:	b8 e7 00 00 00       	mov    eax,0xe7
+LDR     15c3:	31 ff                	xor    edi,edi
+LDR     15c5:	0f 05                	syscall 
+LDR     15c7:	85 d2                	test   edx,edx
+LDR     15c9:	75 4d                	jne    0x1618
+LDR     15cb:	b8 02 00 00 00       	mov    eax,0x2
+LDR     15d0:	48 8d 3d 56 3a 00 00 	lea    rdi,[rip+0x3a56]        # 0x502d
+LDR     15d7:	be 02 00 00 00       	mov    esi,0x2
+LDR     15dc:	31 d2                	xor    edx,edx
+LDR     15de:	0f 05                	syscall 
+LDR     15e0:	49 89 c0             	mov    r8,rax
+LDR     15e3:	85 c0                	test   eax,eax
+LDR     15e5:	78 31                	js     0x1618
+LDR     15e7:	48 63 f8             	movsxd rdi,eax
+LDR     15ea:	31 f6                	xor    esi,esi
+LDR     15ec:	b8 21 00 00 00       	mov    eax,0x21
+LDR     15f1:	0f 05                	syscall 
+LDR     15f3:	be 01 00 00 00       	mov    esi,0x1
+LDR     15f8:	b8 21 00 00 00       	mov    eax,0x21
+LDR     15fd:	0f 05                	syscall 
+LDR     15ff:	b8 21 00 00 00       	mov    eax,0x21
+LDR     1604:	be 02 00 00 00       	mov    esi,0x2
+LDR     1609:	0f 05                	syscall 
+LDR     160b:	41 83 f8 02          	cmp    r8d,0x2
+LDR     160f:	7e 07                	jle    0x1618
+LDR     1611:	b8 03 00 00 00       	mov    eax,0x3
+LDR     1616:	0f 05                	syscall 
+LDR     1618:	83 7c 24 08 00       	cmp    DWORD PTR [rsp+0x8],0x0
+LDR     161d:	7e 0a                	jle    0x1629
+LDR     161f:	4d 85 f6             	test   r14,r14
+LDR     1622:	74 05                	je     0x1629
+LDR     1624:	49 8b 16             	mov    rdx,QWORD PTR [r14]
+LDR     1627:	eb 02                	jmp    0x162b
+LDR     1629:	31 d2                	xor    edx,edx
+LDR     162b:	be 00 01 00 00       	mov    esi,0x100
+LDR     1630:	4c 89 e7             	mov    rdi,r12
+LDR     1633:	e8 4c 20 00 00       	call   0x3684
+LDR     1638:	85 c0                	test   eax,eax
+LDR     163a:	79 0c                	jns    0x1648
+LDR     163c:	b8 e7 00 00 00       	mov    eax,0xe7
+LDR     1641:	bf 01 00 00 00       	mov    edi,0x1
+LDR     1646:	0f 05                	syscall 
+LDR     1648:	ba 0d 00 00 00       	mov    edx,0xd
+LDR     164d:	48 8d 74 24 25       	lea    rsi,[rsp+0x25]
+LDR     1652:	48 8d 3d 67 3b 00 00 	lea    rdi,[rip+0x3b67]        # 0x51c0
+LDR     1659:	e8 b1 fb ff ff       	call   0x120f
+LDR     165e:	48 8d 7c 24 25       	lea    rdi,[rsp+0x25]
+LDR     1663:	e8 7a fa ff ff       	call   0x10e2
+LDR     1668:	89 c2                	mov    edx,eax
+LDR     166a:	31 c0                	xor    eax,eax
+LDR     166c:	48 8d 4c 04 25       	lea    rcx,[rsp+rax*1+0x25]
+LDR     1671:	48 ff c0             	inc    rax
+LDR     1674:	c6 01 00             	mov    BYTE PTR [rcx],0x0
+LDR     1677:	48 83 f8 0d          	cmp    rax,0xd
+LDR     167b:	75 ef                	jne    0x166c
+LDR     167d:	09 da                	or     edx,ebx
+LDR     167f:	41 89 d7             	mov    r15d,edx
+LDR     1682:	0f 85 9e 00 00 00    	jne    0x1726
+LDR     1688:	48 89 ef             	mov    rdi,rbp
+LDR     168b:	e8 24 25 00 00       	call   0x3bb4
+LDR     1690:	85 c0                	test   eax,eax
+LDR     1692:	0f 84 96 00 00 00    	je     0x172e
+LDR     1698:	31 f6                	xor    esi,esi
+LDR     169a:	b8 02 00 00 00       	mov    eax,0x2
+LDR     169f:	48 8d 3d 91 39 00 00 	lea    rdi,[rip+0x3991]        # 0x5037
+LDR     16a6:	48 89 f2             	mov    rdx,rsi
+LDR     16a9:	0f 05                	syscall 
+LDR     16ab:	41 89 c0             	mov    r8d,eax
+LDR     16ae:	85 c0                	test   eax,eax
+LDR     16b0:	79 07                	jns    0x16b9
+LDR     16b2:	e8 96 2a 00 00       	call   0x414d
+LDR     16b7:	eb 58                	jmp    0x1711
+LDR     16b9:	4c 63 d0             	movsxd r10,eax
+LDR     16bc:	4c 89 ee             	mov    rsi,r13
+LDR     16bf:	b8 05 00 00 00       	mov    eax,0x5
+LDR     16c4:	4c 89 d7             	mov    rdi,r10
+LDR     16c7:	0f 05                	syscall 
+LDR     16c9:	48 85 c0             	test   rax,rax
+LDR     16cc:	75 2a                	jne    0x16f8
+LDR     16ce:	48 8b b4 24 10 02 00 	mov    rsi,QWORD PTR [rsp+0x210]
+LDR     16d5:	00 
+LDR     16d6:	48 8d 4c 24 50       	lea    rcx,[rsp+0x50]
+LDR     16db:	48 8d 54 24 72       	lea    rdx,[rsp+0x72]
+LDR     16e0:	44 89 c7             	mov    edi,r8d
+LDR     16e3:	e8 18 f9 ff ff       	call   0x1000
+LDR     16e8:	85 c0                	test   eax,eax
+LDR     16ea:	75 0c                	jne    0x16f8
+LDR     16ec:	45 31 ff             	xor    r15d,r15d
+LDR     16ef:	80 7c 24 77 02       	cmp    BYTE PTR [rsp+0x77],0x2
+LDR     16f4:	41 0f 94 c7          	sete   r15b
+LDR     16f8:	b8 03 00 00 00       	mov    eax,0x3
+LDR     16fd:	4c 89 d7             	mov    rdi,r10
+LDR     1700:	0f 05                	syscall 
+LDR     1702:	e8 46 2a 00 00       	call   0x414d
+LDR     1707:	bf 01 00 00 00       	mov    edi,0x1
+LDR     170c:	45 85 ff             	test   r15d,r15d
+LDR     170f:	75 0c                	jne    0x171d
+LDR     1711:	b8 57 00 00 00       	mov    eax,0x57
+LDR     1716:	4c 89 e7             	mov    rdi,r12
+LDR     1719:	0f 05                	syscall 
+LDR     171b:	31 ff                	xor    edi,edi
+LDR     171d:	b8 e7 00 00 00       	mov    eax,0xe7
+LDR     1722:	0f 05                	syscall 
+LDR     1724:	eb 08                	jmp    0x172e
+LDR     1726:	85 db                	test   ebx,ebx
+LDR     1728:	0f 85 6b 01 00 00    	jne    0x1899
+LDR     172e:	c7 84 24 e0 01 00 00 	mov    DWORD PTR [rsp+0x1e0],0xbf13ca5
+LDR     1735:	a5 3c f1 0b 
+LDR     1739:	b8 66 00 00 00       	mov    eax,0x66
+LDR     173e:	66 c7 84 24 e4 01 00 	mov    WORD PTR [rsp+0x1e4],0x6d88
+LDR     1745:	00 88 6d 
+LDR     1748:	0f 05                	syscall 
+LDR     174a:	85 c0                	test   eax,eax
+LDR     174c:	75 0f                	jne    0x175d
+LDR     174e:	c6 84 24 e6 01 00 00 	mov    BYTE PTR [rsp+0x1e6],0x30
+LDR     1755:	30 
+LDR     1756:	b8 07 00 00 00       	mov    eax,0x7
+LDR     175b:	eb 3d                	jmp    0x179a
+LDR     175d:	31 c9                	xor    ecx,ecx
+LDR     175f:	be 0a 00 00 00       	mov    esi,0xa
+LDR     1764:	85 c0                	test   eax,eax
+LDR     1766:	7e 0f                	jle    0x1777
+LDR     1768:	99                   	cdq    
+LDR     1769:	f7 fe                	idiv   esi
+LDR     176b:	83 c2 30             	add    edx,0x30
+LDR     176e:	88 54 0c 72          	mov    BYTE PTR [rsp+rcx*1+0x72],dl
+LDR     1772:	48 ff c1             	inc    rcx
+LDR     1775:	eb ed                	jmp    0x1764
+LDR     1777:	89 c8                	mov    eax,ecx
+LDR     1779:	ff c9                	dec    ecx
+LDR     177b:	4c 89 ea             	mov    rdx,r13
+LDR     177e:	48 63 c9             	movsxd rcx,ecx
+LDR     1781:	83 f9 ff             	cmp    ecx,0xffffffff
+LDR     1784:	74 11                	je     0x1797
+LDR     1786:	40 8a 74 0c 72       	mov    sil,BYTE PTR [rsp+rcx*1+0x72]
+LDR     178b:	48 ff c2             	inc    rdx
+LDR     178e:	48 ff c9             	dec    rcx
+LDR     1791:	40 88 72 05          	mov    BYTE PTR [rdx+0x5],sil
+LDR     1795:	eb ea                	jmp    0x1781
+LDR     1797:	83 c0 06             	add    eax,0x6
+LDR     179a:	48 63 d0             	movsxd rdx,eax
+LDR     179d:	8d 70 01             	lea    esi,[rax+0x1]
+LDR     17a0:	4c 89 e0             	mov    rax,r12
+LDR     17a3:	c6 84 14 e0 01 00 00 	mov    BYTE PTR [rsp+rdx*1+0x1e0],0x7c
+LDR     17aa:	7c 
+LDR     17ab:	8a 10                	mov    dl,BYTE PTR [rax]
+LDR     17ad:	84 d2                	test   dl,dl
+LDR     17af:	74 15                	je     0x17c6
+LDR     17b1:	81 fe 2b 01 00 00    	cmp    esi,0x12b
+LDR     17b7:	74 0d                	je     0x17c6
+LDR     17b9:	41 88 54 35 00       	mov    BYTE PTR [r13+rsi*1+0x0],dl
+LDR     17be:	48 ff c0             	inc    rax
+LDR     17c1:	48 ff c6             	inc    rsi
+LDR     17c4:	eb e5                	jmp    0x17ab
+LDR     17c6:	48 8d 54 24 50       	lea    rdx,[rsp+0x50]
+LDR     17cb:	48 63 f6             	movsxd rsi,esi
+LDR     17ce:	4c 89 ef             	mov    rdi,r13
+LDR     17d1:	e8 ff 10 00 00       	call   0x28d5
+LDR     17d6:	be 2c 01 00 00       	mov    esi,0x12c
+LDR     17db:	4c 89 ef             	mov    rdi,r13
+LDR     17de:	e8 31 1c 00 00       	call   0x3414
+LDR     17e3:	be 6e 00 00 00       	mov    esi,0x6e
+LDR     17e8:	48 8d 7c 24 72       	lea    rdi,[rsp+0x72]
+LDR     17ed:	e8 22 1c 00 00       	call   0x3414
+LDR     17f2:	66 c7 44 24 72 01 00 	mov    WORD PTR [rsp+0x72],0x1
+LDR     17f9:	31 d2                	xor    edx,edx
+LDR     17fb:	b1 1a                	mov    cl,0x1a
+LDR     17fd:	c6 44 24 74 00       	mov    BYTE PTR [rsp+0x74],0x0
+LDR     1802:	0f b6 44 14 50       	movzx  eax,BYTE PTR [rsp+rdx*1+0x50]
+LDR     1807:	f6 f1                	div    cl
+LDR     1809:	0f b6 c4             	movzx  eax,ah
+LDR     180c:	83 c0 61             	add    eax,0x61
+LDR     180f:	88 44 14 75          	mov    BYTE PTR [rsp+rdx*1+0x75],al
+LDR     1813:	48 ff c2             	inc    rdx
+LDR     1816:	48 83 fa 0f          	cmp    rdx,0xf
+LDR     181a:	75 e6                	jne    0x1802
+LDR     181c:	bf 01 00 00 00       	mov    edi,0x1
+LDR     1821:	b8 29 00 00 00       	mov    eax,0x29
+LDR     1826:	be 01 00 08 00       	mov    esi,0x80001
+LDR     182b:	31 d2                	xor    edx,edx
+LDR     182d:	0f 05                	syscall 
+LDR     182f:	49 89 c0             	mov    r8,rax
+LDR     1832:	85 c0                	test   eax,eax
+LDR     1834:	78 5c                	js     0x1892
+LDR     1836:	48 63 f8             	movsxd rdi,eax
+LDR     1839:	ba 12 00 00 00       	mov    edx,0x12
+LDR     183e:	b8 31 00 00 00       	mov    eax,0x31
+LDR     1843:	48 8d 74 24 72       	lea    rsi,[rsp+0x72]
+LDR     1848:	0f 05                	syscall 
+LDR     184a:	85 c0                	test   eax,eax
+LDR     184c:	79 10                	jns    0x185e
+LDR     184e:	b8 03 00 00 00       	mov    eax,0x3
+LDR     1853:	0f 05                	syscall 
+LDR     1855:	b8 e7 00 00 00       	mov    eax,0xe7
+LDR     185a:	31 ff                	xor    edi,edi
+LDR     185c:	eb 39                	jmp    0x1897
+LDR     185e:	41 81 f8 ff 00 00 00 	cmp    r8d,0xff
+LDR     1865:	74 13                	je     0x187a
+LDR     1867:	b8 21 00 00 00       	mov    eax,0x21
+LDR     186c:	be ff 00 00 00       	mov    esi,0xff
+LDR     1871:	0f 05                	syscall 
+LDR     1873:	b8 03 00 00 00       	mov    eax,0x3
+LDR     1878:	0f 05                	syscall 
+LDR     187a:	b8 48 00 00 00       	mov    eax,0x48
+LDR     187f:	bf ff 00 00 00       	mov    edi,0xff
+LDR     1884:	be 02 00 00 00       	mov    esi,0x2
+LDR     1889:	ba 01 00 00 00       	mov    edx,0x1
+LDR     188e:	0f 05                	syscall 
+LDR     1890:	eb 07                	jmp    0x1899
+LDR     1892:	b8 e7 00 00 00       	mov    eax,0xe7
+LDR     1897:	0f 05                	syscall 
+LDR     1899:	31 f6                	xor    esi,esi
+LDR     189b:	b8 02 00 00 00       	mov    eax,0x2
+LDR     18a0:	48 8d 3d 90 37 00 00 	lea    rdi,[rip+0x3790]        # 0x5037
+LDR     18a7:	48 89 f2             	mov    rdx,rsi
+LDR     18aa:	0f 05                	syscall 
+LDR     18ac:	48 89 c3             	mov    rbx,rax
+LDR     18af:	41 89 c0             	mov    r8d,eax
+LDR     18b2:	85 c0                	test   eax,eax
+LDR     18b4:	79 0c                	jns    0x18c2
+LDR     18b6:	b8 e7 00 00 00       	mov    eax,0xe7
+LDR     18bb:	bf 01 00 00 00       	mov    edi,0x1
+LDR     18c0:	0f 05                	syscall 
+LDR     18c2:	48 63 db             	movsxd rbx,ebx
+LDR     18c5:	b8 05 00 00 00       	mov    eax,0x5
+LDR     18ca:	4c 89 ee             	mov    rsi,r13
+LDR     18cd:	48 89 df             	mov    rdi,rbx
+LDR     18d0:	0f 05                	syscall 
+LDR     18d2:	48 85 c0             	test   rax,rax
+LDR     18d5:	79 13                	jns    0x18ea
+LDR     18d7:	b8 03 00 00 00       	mov    eax,0x3
+LDR     18dc:	0f 05                	syscall 
+LDR     18de:	b8 e7 00 00 00       	mov    eax,0xe7
+LDR     18e3:	bf 01 00 00 00       	mov    edi,0x1
+LDR     18e8:	0f 05                	syscall 
+LDR     18ea:	31 c9                	xor    ecx,ecx
+LDR     18ec:	48 8b b4 24 10 02 00 	mov    rsi,QWORD PTR [rsp+0x210]
+LDR     18f3:	00 
+LDR     18f4:	48 8d 54 24 72       	lea    rdx,[rsp+0x72]
+LDR     18f9:	44 89 c7             	mov    edi,r8d
+LDR     18fc:	48 89 4c 24 18       	mov    QWORD PTR [rsp+0x18],rcx
+LDR     1901:	48 8d 4c 24 18       	lea    rcx,[rsp+0x18]
+LDR     1906:	e8 f5 f6 ff ff       	call   0x1000
+LDR     190b:	ff c0                	inc    eax
+LDR     190d:	75 25                	jne    0x1934
+LDR     190f:	b8 03 00 00 00       	mov    eax,0x3
+LDR     1914:	48 89 df             	mov    rdi,rbx
+LDR     1917:	0f 05                	syscall 
+LDR     1919:	8b 7c 24 08          	mov    edi,DWORD PTR [rsp+0x8]
+LDR     191d:	48 89 ea             	mov    rdx,rbp
+LDR     1920:	4c 89 f6             	mov    rsi,r14
+LDR     1923:	e8 0d 34 00 00       	call   0x4d35
+LDR     1928:	b8 e7 00 00 00       	mov    eax,0xe7
+LDR     192d:	bf 01 00 00 00       	mov    edi,0x1
+LDR     1932:	0f 05                	syscall 
+LDR     1934:	8b 74 24 7e          	mov    esi,DWORD PTR [rsp+0x7e]
+LDR     1938:	41 ba 22 00 00 00    	mov    r10d,0x22
+LDR     193e:	45 31 c9             	xor    r9d,r9d
+LDR     1941:	31 ff                	xor    edi,edi
+LDR     1943:	49 c7 c0 ff ff ff ff 	mov    r8,0xffffffffffffffff
+LDR     194a:	ba 03 00 00 00       	mov    edx,0x3
+LDR     194f:	b8 09 00 00 00       	mov    eax,0x9
+LDR     1954:	0f 05                	syscall 
+LDR     1956:	49 89 c5             	mov    r13,rax
+LDR     1959:	48 3d 00 f0 ff ff    	cmp    rax,0xfffffffffffff000
+LDR     195f:	76 14                	jbe    0x1975
+LDR     1961:	48 89 d0             	mov    rax,rdx
+LDR     1964:	48 89 df             	mov    rdi,rbx
+LDR     1967:	0f 05                	syscall 
+LDR     1969:	b8 e7 00 00 00       	mov    eax,0xe7
+LDR     196e:	bf 01 00 00 00       	mov    edi,0x1
+LDR     1973:	0f 05                	syscall 
+LDR     1975:	b8 08 00 00 00       	mov    eax,0x8
+LDR     197a:	48 8b 74 24 18       	mov    rsi,QWORD PTR [rsp+0x18]
+LDR     197f:	31 d2                	xor    edx,edx
+LDR     1981:	48 89 df             	mov    rdi,rbx
+LDR     1984:	0f 05                	syscall 
+LDR     1986:	45 31 c0             	xor    r8d,r8d
+LDR     1989:	8b 54 24 7e          	mov    edx,DWORD PTR [rsp+0x7e]
+LDR     198d:	4c 39 c2             	cmp    rdx,r8
+LDR     1990:	7e 14                	jle    0x19a6
+LDR     1992:	4b 8d 74 05 00       	lea    rsi,[r13+r8*1+0x0]
+LDR     1997:	4c 29 c2             	sub    rdx,r8
+LDR     199a:	31 c0                	xor    eax,eax
+LDR     199c:	48 89 df             	mov    rdi,rbx
+LDR     199f:	0f 05                	syscall 
+LDR     19a1:	48 85 c0             	test   rax,rax
+LDR     19a4:	7f 52                	jg     0x19f8
+LDR     19a6:	ba 03 00 00 00       	mov    edx,0x3
+LDR     19ab:	48 89 df             	mov    rdi,rbx
+LDR     19ae:	48 89 d0             	mov    rax,rdx
+LDR     19b1:	0f 05                	syscall 
+LDR     19b3:	41 ba 22 00 00 00    	mov    r10d,0x22
+LDR     19b9:	45 31 c9             	xor    r9d,r9d
+LDR     19bc:	b8 09 00 00 00       	mov    eax,0x9
+LDR     19c1:	31 ff                	xor    edi,edi
+LDR     19c3:	49 c7 c0 ff ff ff ff 	mov    r8,0xffffffffffffffff
+LDR     19ca:	be 00 00 00 20       	mov    esi,0x20000000
+LDR     19cf:	0f 05                	syscall 
+LDR     19d1:	48 89 c3             	mov    rbx,rax
+LDR     19d4:	48 3d 00 f0 ff ff    	cmp    rax,0xfffffffffffff000
+LDR     19da:	76 21                	jbe    0x19fd
+LDR     19dc:	8b 74 24 7e          	mov    esi,DWORD PTR [rsp+0x7e]
+LDR     19e0:	b8 0b 00 00 00       	mov    eax,0xb
+LDR     19e5:	4c 89 ef             	mov    rdi,r13
+LDR     19e8:	0f 05                	syscall 
+LDR     19ea:	b8 e7 00 00 00       	mov    eax,0xe7
+LDR     19ef:	bf 01 00 00 00       	mov    edi,0x1
+LDR     19f4:	0f 05                	syscall 
+LDR     19f6:	eb 05                	jmp    0x19fd
+LDR     19f8:	49 01 c0             	add    r8,rax
+LDR     19fb:	eb 8c                	jmp    0x1989
+LDR     19fd:	8a 44 24 77          	mov    al,BYTE PTR [rsp+0x77]
+LDR     1a01:	4c 8d 7c 24 50       	lea    r15,[rsp+0x50]
+LDR     1a06:	3c 01                	cmp    al,0x1
+LDR     1a08:	0f 85 8c 00 00 00    	jne    0x1a9a
+LDR     1a0e:	4c 89 ff             	mov    rdi,r15
+LDR     1a11:	e8 a0 0e 00 00       	call   0x28b6
+LDR     1a16:	41 ba 22 00 00 00    	mov    r10d,0x22
+LDR     1a1c:	45 31 c9             	xor    r9d,r9d
+LDR     1a1f:	31 ff                	xor    edi,edi
+LDR     1a21:	b8 09 00 00 00       	mov    eax,0x9
+LDR     1a26:	be 50 00 00 00       	mov    esi,0x50
+LDR     1a2b:	ba 03 00 00 00       	mov    edx,0x3
+LDR     1a30:	49 c7 c0 ff ff ff ff 	mov    r8,0xffffffffffffffff
+LDR     1a37:	0f 05                	syscall 
+LDR     1a39:	49 89 c2             	mov    r10,rax
+LDR     1a3c:	48 3d 00 f0 ff ff    	cmp    rax,0xfffffffffffff000
+LDR     1a42:	77 6d                	ja     0x1ab1
+LDR     1a44:	ba 0b 00 00 00       	mov    edx,0xb
+LDR     1a49:	48 8d 74 24 40       	lea    rsi,[rsp+0x40]
+LDR     1a4e:	48 8d 3d 8b 37 00 00 	lea    rdi,[rip+0x378b]        # 0x51e0
+LDR     1a55:	49 89 c4             	mov    r12,rax
+LDR     1a58:	e8 b2 f7 ff ff       	call   0x120f
+LDR     1a5d:	48 8d 44 24 40       	lea    rax,[rsp+0x40]
+LDR     1a62:	8a 10                	mov    dl,BYTE PTR [rax]
+LDR     1a64:	4c 89 d1             	mov    rcx,r10
+LDR     1a67:	84 d2                	test   dl,dl
+LDR     1a69:	74 0a                	je     0x1a75
+LDR     1a6b:	88 11                	mov    BYTE PTR [rcx],dl
+LDR     1a6d:	49 ff c2             	inc    r10
+LDR     1a70:	48 ff c0             	inc    rax
+LDR     1a73:	eb ed                	jmp    0x1a62
+LDR     1a75:	31 c0                	xor    eax,eax
+LDR     1a77:	48 8d 54 04 40       	lea    rdx,[rsp+rax*1+0x40]
+LDR     1a7c:	48 ff c0             	inc    rax
+LDR     1a7f:	c6 02 00             	mov    BYTE PTR [rdx],0x0
+LDR     1a82:	48 83 f8 0b          	cmp    rax,0xb
+LDR     1a86:	75 ef                	jne    0x1a77
+LDR     1a88:	be 20 00 00 00       	mov    esi,0x20
+LDR     1a8d:	4c 89 d2             	mov    rdx,r10
+LDR     1a90:	4c 89 ff             	mov    rdi,r15
+LDR     1a93:	e8 bc 1a 00 00       	call   0x3554
+LDR     1a98:	eb 2a                	jmp    0x1ac4
+LDR     1a9a:	3c 02                	cmp    al,0x2
+LDR     1a9c:	75 18                	jne    0x1ab6
+LDR     1a9e:	48 8d b4 24 9e 00 00 	lea    rsi,[rsp+0x9e]
+LDR     1aa5:	00 
+LDR     1aa6:	4c 89 fa             	mov    rdx,r15
+LDR     1aa9:	4c 89 e7             	mov    rdi,r12
+LDR     1aac:	e8 b0 0e 00 00       	call   0x2961
+LDR     1ab1:	45 31 e4             	xor    r12d,r12d
+LDR     1ab4:	eb 0e                	jmp    0x1ac4
+LDR     1ab6:	b8 e7 00 00 00       	mov    eax,0xe7
+LDR     1abb:	bf 01 00 00 00       	mov    edi,0x1
+LDR     1ac0:	0f 05                	syscall 
+LDR     1ac2:	eb ed                	jmp    0x1ab1
+LDR     1ac4:	44 8b 44 24 7a       	mov    r8d,DWORD PTR [rsp+0x7a]
+LDR     1ac9:	49 89 d9             	mov    r9,rbx
+LDR     1acc:	4c 89 e9             	mov    rcx,r13
+LDR     1acf:	4c 89 ff             	mov    rdi,r15
+LDR     1ad2:	48 8d 94 24 8e 00 00 	lea    rdx,[rsp+0x8e]
+LDR     1ad9:	00 
+LDR     1ada:	48 8d b4 24 82 00 00 	lea    rsi,[rsp+0x82]
+LDR     1ae1:	00 
+LDR     1ae2:	e8 20 0f 00 00       	call   0x2a07
+LDR     1ae7:	4c 89 ff             	mov    rdi,r15
+LDR     1aea:	be 20 00 00 00       	mov    esi,0x20
+LDR     1aef:	89 44 24 0c          	mov    DWORD PTR [rsp+0xc],eax
+LDR     1af3:	e8 1c 19 00 00       	call   0x3414
+LDR     1af8:	8b 74 24 7e          	mov    esi,DWORD PTR [rsp+0x7e]
+LDR     1afc:	4c 89 ef             	mov    rdi,r13
+LDR     1aff:	e8 10 19 00 00       	call   0x3414
+LDR     1b04:	8b 74 24 7e          	mov    esi,DWORD PTR [rsp+0x7e]
+LDR     1b08:	b8 0b 00 00 00       	mov    eax,0xb
+LDR     1b0d:	4c 89 ef             	mov    rdi,r13
+LDR     1b10:	0f 05                	syscall 
+LDR     1b12:	83 7c 24 0c 00       	cmp    DWORD PTR [rsp+0xc],0x0
+LDR     1b17:	79 3c                	jns    0x1b55
+LDR     1b19:	4d 85 e4             	test   r12,r12
+LDR     1b1c:	74 1c                	je     0x1b3a
+LDR     1b1e:	4c 89 e7             	mov    rdi,r12
+LDR     1b21:	be 50 00 00 00       	mov    esi,0x50
+LDR     1b26:	e8 e9 18 00 00       	call   0x3414
+LDR     1b2b:	be 50 00 00 00       	mov    esi,0x50
+LDR     1b30:	b8 0b 00 00 00       	mov    eax,0xb
+LDR     1b35:	4c 89 e7             	mov    rdi,r12
+LDR     1b38:	0f 05                	syscall 
+LDR     1b3a:	b8 0b 00 00 00       	mov    eax,0xb
+LDR     1b3f:	be 00 00 00 20       	mov    esi,0x20000000
+LDR     1b44:	48 89 df             	mov    rdi,rbx
+LDR     1b47:	0f 05                	syscall 
+LDR     1b49:	b8 e7 00 00 00       	mov    eax,0xe7
+LDR     1b4e:	bf 01 00 00 00       	mov    edi,0x1
+LDR     1b53:	0f 05                	syscall 
+LDR     1b55:	31 c0                	xor    eax,eax
+LDR     1b57:	4d 85 e4             	test   r12,r12
+LDR     1b5a:	74 6c                	je     0x1bc8
+LDR     1b5c:	49 89 c5             	mov    r13,rax
+LDR     1b5f:	48 8d 40 01          	lea    rax,[rax+0x1]
+LDR     1b63:	4a 83 7c ed 00 00    	cmp    QWORD PTR [rbp+r13*8+0x0],0x0
+LDR     1b69:	75 f1                	jne    0x1b5c
+LDR     1b6b:	41 8d 75 02          	lea    esi,[r13+0x2]
+LDR     1b6f:	41 ba 22 00 00 00    	mov    r10d,0x22
+LDR     1b75:	45 31 c9             	xor    r9d,r9d
+LDR     1b78:	31 ff                	xor    edi,edi
+LDR     1b7a:	48 63 f6             	movsxd rsi,esi
+LDR     1b7d:	b8 09 00 00 00       	mov    eax,0x9
+LDR     1b82:	ba 03 00 00 00       	mov    edx,0x3
+LDR     1b87:	49 c7 c0 ff ff ff ff 	mov    r8,0xffffffffffffffff
+LDR     1b8e:	48 c1 e6 03          	shl    rsi,0x3
+LDR     1b92:	0f 05                	syscall 
+LDR     1b94:	48 3d 00 f0 ff ff    	cmp    rax,0xfffffffffffff000
+LDR     1b9a:	77 2c                	ja     0x1bc8
+LDR     1b9c:	4a 8d 0c e8          	lea    rcx,[rax+r13*8]
+LDR     1ba0:	48 89 c2             	mov    rdx,rax
+LDR     1ba3:	48 29 c5             	sub    rbp,rax
+LDR     1ba6:	48 39 d1             	cmp    rcx,rdx
+LDR     1ba9:	74 0f                	je     0x1bba
+LDR     1bab:	48 8b 74 15 00       	mov    rsi,QWORD PTR [rbp+rdx*1+0x0]
+LDR     1bb0:	48 83 c2 08          	add    rdx,0x8
+LDR     1bb4:	48 89 72 f8          	mov    QWORD PTR [rdx-0x8],rsi
+LDR     1bb8:	eb ec                	jmp    0x1ba6
+LDR     1bba:	31 d2                	xor    edx,edx
+LDR     1bbc:	4e 89 24 e8          	mov    QWORD PTR [rax+r13*8],r12
+LDR     1bc0:	48 89 c5             	mov    rbp,rax
+LDR     1bc3:	4a 89 54 e8 08       	mov    QWORD PTR [rax+r13*8+0x8],rdx
+LDR     1bc8:	ba 0e 00 00 00       	mov    edx,0xe
+LDR     1bcd:	48 8d 74 24 32       	lea    rsi,[rsp+0x32]
+LDR     1bd2:	48 8d 3d f7 35 00 00 	lea    rdi,[rip+0x35f7]        # 0x51d0
+LDR     1bd9:	e8 31 f6 ff ff       	call   0x120f
+LDR     1bde:	48 8d 7c 24 32       	lea    rdi,[rsp+0x32]
+LDR     1be3:	e8 fa f4 ff ff       	call   0x10e2
+LDR     1be8:	89 c2                	mov    edx,eax
+LDR     1bea:	31 c0                	xor    eax,eax
+LDR     1bec:	48 8d 4c 04 32       	lea    rcx,[rsp+rax*1+0x32]
+LDR     1bf1:	48 ff c0             	inc    rax
+LDR     1bf4:	c6 01 00             	mov    BYTE PTR [rcx],0x0
+LDR     1bf7:	48 83 f8 0e          	cmp    rax,0xe
+LDR     1bfb:	75 ef                	jne    0x1bec
+LDR     1bfd:	85 d2                	test   edx,edx
+LDR     1bff:	4c 8d 6c 24 40       	lea    r13,[rsp+0x40]
+LDR     1c04:	0f 84 aa 00 00 00    	je     0x1cb4
+LDR     1c0a:	4d 85 e4             	test   r12,r12
+LDR     1c0d:	74 6a                	je     0x1c79
+LDR     1c0f:	4c 89 ee             	mov    rsi,r13
+LDR     1c12:	ba 0b 00 00 00       	mov    edx,0xb
+LDR     1c17:	48 8d 3d 72 35 00 00 	lea    rdi,[rip+0x3572]        # 0x5190
+LDR     1c1e:	e8 ec f5 ff ff       	call   0x120f
+LDR     1c23:	b8 01 00 00 00       	mov    eax,0x1
+LDR     1c28:	bf 02 00 00 00       	mov    edi,0x2
+LDR     1c2d:	4c 89 ee             	mov    rsi,r13
+LDR     1c30:	ba 0a 00 00 00       	mov    edx,0xa
+LDR     1c35:	0f 05                	syscall 
+LDR     1c37:	31 c0                	xor    eax,eax
+LDR     1c39:	49 8d 54 05 00       	lea    rdx,[r13+rax*1+0x0]
+LDR     1c3e:	48 ff c0             	inc    rax
+LDR     1c41:	c6 02 00             	mov    BYTE PTR [rdx],0x0
+LDR     1c44:	48 83 f8 0b          	cmp    rax,0xb
+LDR     1c48:	75 ef                	jne    0x1c39
+LDR     1c4a:	4c 89 e7             	mov    rdi,r12
+LDR     1c4d:	e8 f7 19 00 00       	call   0x3649
+LDR     1c52:	bf 02 00 00 00       	mov    edi,0x2
+LDR     1c57:	4c 89 e6             	mov    rsi,r12
+LDR     1c5a:	48 63 d0             	movsxd rdx,eax
+LDR     1c5d:	b8 01 00 00 00       	mov    eax,0x1
+LDR     1c62:	0f 05                	syscall 
+LDR     1c64:	b8 01 00 00 00       	mov    eax,0x1
+LDR     1c69:	48 8d 35 dd 34 00 00 	lea    rsi,[rip+0x34dd]        # 0x514d
+LDR     1c70:	ba 01 00 00 00       	mov    edx,0x1
+LDR     1c75:	0f 05                	syscall 
+LDR     1c77:	eb 3b                	jmp    0x1cb4
+LDR     1c79:	4c 89 ee             	mov    rsi,r13
+LDR     1c7c:	ba 10 00 00 00       	mov    edx,0x10
+LDR     1c81:	48 8d 3d f8 34 00 00 	lea    rdi,[rip+0x34f8]        # 0x5180
+LDR     1c88:	e8 82 f5 ff ff       	call   0x120f
+LDR     1c8d:	b8 01 00 00 00       	mov    eax,0x1
+LDR     1c92:	bf 02 00 00 00       	mov    edi,0x2
+LDR     1c97:	4c 89 ee             	mov    rsi,r13
+LDR     1c9a:	ba 0f 00 00 00       	mov    edx,0xf
+LDR     1c9f:	0f 05                	syscall 
+LDR     1ca1:	31 c0                	xor    eax,eax
+LDR     1ca3:	49 8d 54 05 00       	lea    rdx,[r13+rax*1+0x0]
+LDR     1ca8:	48 ff c0             	inc    rax
+LDR     1cab:	c6 02 00             	mov    BYTE PTR [rdx],0x0
+LDR     1cae:	48 83 f8 10          	cmp    rax,0x10
+LDR     1cb2:	75 ef                	jne    0x1ca3
+LDR     1cb4:	ba 0d 00 00 00       	mov    edx,0xd
+LDR     1cb9:	4c 89 ee             	mov    rsi,r13
+LDR     1cbc:	48 8d 3d ed 34 00 00 	lea    rdi,[rip+0x34ed]        # 0x51b0
+LDR     1cc3:	e8 47 f5 ff ff       	call   0x120f
+LDR     1cc8:	4c 89 ef             	mov    rdi,r13
+LDR     1ccb:	e8 12 f4 ff ff       	call   0x10e2
+LDR     1cd0:	89 c2                	mov    edx,eax
+LDR     1cd2:	31 c0                	xor    eax,eax
+LDR     1cd4:	49 8d 4c 05 00       	lea    rcx,[r13+rax*1+0x0]
+LDR     1cd9:	48 ff c0             	inc    rax
+LDR     1cdc:	c6 01 00             	mov    BYTE PTR [rcx],0x0
+LDR     1cdf:	48 83 f8 0d          	cmp    rax,0xd
+LDR     1ce3:	75 ef                	jne    0x1cd4
+LDR     1ce5:	85 d2                	test   edx,edx
+LDR     1ce7:	75 16                	jne    0x1cff
+LDR     1ce9:	8b 74 24 7a          	mov    esi,DWORD PTR [rsp+0x7a]
+LDR     1ced:	8b 54 24 08          	mov    edx,DWORD PTR [rsp+0x8]
+LDR     1cf1:	49 89 e8             	mov    r8,rbp
+LDR     1cf4:	4c 89 f1             	mov    rcx,r14
+LDR     1cf7:	48 89 df             	mov    rdi,rbx
+LDR     1cfa:	e8 df 01 00 00       	call   0x1ede
+LDR     1cff:	8b 74 24 7a          	mov    esi,DWORD PTR [rsp+0x7a]
+LDR     1d03:	48 89 e9             	mov    rcx,rbp
+LDR     1d06:	4c 89 f2             	mov    rdx,r14
+LDR     1d09:	48 89 df             	mov    rdi,rbx
+LDR     1d0c:	e8 29 f5 ff ff       	call   0x123a
+LDR     1d11:	4d 85 e4             	test   r12,r12
+LDR     1d14:	74 1c                	je     0x1d32
+LDR     1d16:	4c 89 e7             	mov    rdi,r12
+LDR     1d19:	be 50 00 00 00       	mov    esi,0x50
+LDR     1d1e:	e8 f1 16 00 00       	call   0x3414
+LDR     1d23:	b8 0b 00 00 00       	mov    eax,0xb
+LDR     1d28:	be 50 00 00 00       	mov    esi,0x50
+LDR     1d2d:	4c 89 e7             	mov    rdi,r12
+LDR     1d30:	0f 05                	syscall 
+LDR     1d32:	b8 0b 00 00 00       	mov    eax,0xb
+LDR     1d37:	be 00 00 00 20       	mov    esi,0x20000000
+LDR     1d3c:	48 89 df             	mov    rdi,rbx
+LDR     1d3f:	0f 05                	syscall 
+LDR     1d41:	b8 e7 00 00 00       	mov    eax,0xe7
+LDR     1d46:	bf 01 00 00 00       	mov    edi,0x1
+LDR     1d4b:	0f 05                	syscall 
+LDR     1d4d:	48 81 c4 18 03 00 00 	add    rsp,0x318
+LDR     1d54:	5b                   	pop    rbx
+LDR     1d55:	5d                   	pop    rbp
+LDR     1d56:	41 5c                	pop    r12
+LDR     1d58:	41 5d                	pop    r13
+LDR     1d5a:	41 5e                	pop    r14
+LDR     1d5c:	41 5f                	pop    r15
+LDR     1d5e:	c3                   	ret    
+LDR     1d5f:	f3 0f 1e fa          	repz nop edx
+LDR     1d63:	48 31 ed             	xor    rbp,rbp
+LDR     1d66:	48 89 e7             	mov    rdi,rsp
+LDR     1d69:	48 83 e4 f0          	and    rsp,0xfffffffffffffff0
+LDR     1d6d:	e8 02 00 00 00       	call   0x1d74
+LDR     1d72:	0f 0b                	ud2    
+LDR     1d74:	f3 0f 1e fa          	repz nop edx
+LDR     1d78:	52                   	push   rdx
+LDR     1d79:	48 8b 07             	mov    rax,QWORD PTR [rdi]
+LDR     1d7c:	48 8d 44 c7 10       	lea    rax,[rdi+rax*8+0x10]
+LDR     1d81:	4c 8b 00             	mov    r8,QWORD PTR [rax]
+LDR     1d84:	48 83 c0 08          	add    rax,0x8
+LDR     1d88:	4d 85 c0             	test   r8,r8
+LDR     1d8b:	75 f4                	jne    0x1d81
+LDR     1d8d:	45 31 d2             	xor    r10d,r10d
+LDR     1d90:	31 f6                	xor    esi,esi
+LDR     1d92:	48 8b 10             	mov    rdx,QWORD PTR [rax]
+LDR     1d95:	48 85 d2             	test   rdx,rdx
+LDR     1d98:	74 1c                	je     0x1db6
+LDR     1d9a:	48 83 fa 03          	cmp    rdx,0x3
+LDR     1d9e:	75 06                	jne    0x1da6
+LDR     1da0:	48 8b 70 08          	mov    rsi,QWORD PTR [rax+0x8]
+LDR     1da4:	eb 0a                	jmp    0x1db0
+LDR     1da6:	48 83 fa 05          	cmp    rdx,0x5
+LDR     1daa:	75 04                	jne    0x1db0
+LDR     1dac:	4c 8b 50 08          	mov    r10,QWORD PTR [rax+0x8]
+LDR     1db0:	48 83 c0 10          	add    rax,0x10
+LDR     1db4:	eb dc                	jmp    0x1d92
+LDR     1db6:	48 85 f6             	test   rsi,rsi
+LDR     1db9:	74 05                	je     0x1dc0
+LDR     1dbb:	4d 85 d2             	test   r10,r10
+LDR     1dbe:	75 24                	jne    0x1de4
+LDR     1dc0:	48 63 17             	movsxd rdx,DWORD PTR [rdi]
+LDR     1dc3:	48 8d 77 08          	lea    rsi,[rdi+0x8]
+LDR     1dc7:	48 89 d0             	mov    rax,rdx
+LDR     1dca:	48 8d 54 d7 10       	lea    rdx,[rdi+rdx*8+0x10]
+LDR     1dcf:	89 c7                	mov    edi,eax
+LDR     1dd1:	e8 65 f6 ff ff       	call   0x143b
+LDR     1dd6:	b8 e7 00 00 00       	mov    eax,0xe7
+LDR     1ddb:	bf 01 00 00 00       	mov    edi,0x1
+LDR     1de0:	0f 05                	syscall 
+LDR     1de2:	58                   	pop    rax
+LDR     1de3:	c3                   	ret    
+LDR     1de4:	31 d2                	xor    edx,edx
+LDR     1de6:	31 c9                	xor    ecx,ecx
+LDR     1de8:	45 31 c9             	xor    r9d,r9d
+LDR     1deb:	49 6b c1 38          	imul   rax,r9,0x38
+LDR     1def:	48 01 f0             	add    rax,rsi
+LDR     1df2:	44 8b 18             	mov    r11d,DWORD PTR [rax]
+LDR     1df5:	41 83 fb 06          	cmp    r11d,0x6
+LDR     1df9:	75 09                	jne    0x1e04
+LDR     1dfb:	48 89 f1             	mov    rcx,rsi
+LDR     1dfe:	48 2b 48 10          	sub    rcx,QWORD PTR [rax+0x10]
+LDR     1e02:	eb 1c                	jmp    0x1e20
+LDR     1e04:	41 83 fb 02          	cmp    r11d,0x2
+LDR     1e08:	75 06                	jne    0x1e10
+LDR     1e0a:	48 8b 50 10          	mov    rdx,QWORD PTR [rax+0x10]
+LDR     1e0e:	eb 10                	jmp    0x1e20
+LDR     1e10:	41 ff cb             	dec    r11d
+LDR     1e13:	75 0b                	jne    0x1e20
+LDR     1e15:	4d 89 c3             	mov    r11,r8
+LDR     1e18:	4c 0b 58 08          	or     r11,QWORD PTR [rax+0x8]
+LDR     1e1c:	4c 0f 44 c0          	cmove  r8,rax
+LDR     1e20:	49 ff c1             	inc    r9
+LDR     1e23:	4d 39 d1             	cmp    r9,r10
+LDR     1e26:	72 c3                	jb     0x1deb
+LDR     1e28:	48 85 c9             	test   rcx,rcx
+LDR     1e2b:	75 26                	jne    0x1e53
+LDR     1e2d:	4d 85 c0             	test   r8,r8
+LDR     1e30:	74 18                	je     0x1e4a
+LDR     1e32:	48 8d 4e c0          	lea    rcx,[rsi-0x40]
+LDR     1e36:	49 2b 48 10          	sub    rcx,QWORD PTR [r8+0x10]
+LDR     1e3a:	8b 01                	mov    eax,DWORD PTR [rcx]
+LDR     1e3c:	3d 7f 45 4c 46       	cmp    eax,0x464c457f
+LDR     1e41:	b8 00 00 00 00       	mov    eax,0x0
+LDR     1e46:	48 0f 45 c8          	cmovne rcx,rax
+LDR     1e4a:	48 85 c9             	test   rcx,rcx
+LDR     1e4d:	0f 84 6d ff ff ff    	je     0x1dc0
+LDR     1e53:	48 85 d2             	test   rdx,rdx
+LDR     1e56:	0f 84 64 ff ff ff    	je     0x1dc0
+LDR     1e5c:	48 01 ca             	add    rdx,rcx
+LDR     1e5f:	31 c0                	xor    eax,eax
+LDR     1e61:	45 31 c0             	xor    r8d,r8d
+LDR     1e64:	48 8b 32             	mov    rsi,QWORD PTR [rdx]
+LDR     1e67:	48 85 f6             	test   rsi,rsi
+LDR     1e6a:	74 1c                	je     0x1e88
+LDR     1e6c:	48 83 fe 07          	cmp    rsi,0x7
+LDR     1e70:	75 06                	jne    0x1e78
+LDR     1e72:	4c 8b 42 08          	mov    r8,QWORD PTR [rdx+0x8]
+LDR     1e76:	eb 0a                	jmp    0x1e82
+LDR     1e78:	48 83 fe 08          	cmp    rsi,0x8
+LDR     1e7c:	75 04                	jne    0x1e82
+LDR     1e7e:	48 8b 42 08          	mov    rax,QWORD PTR [rdx+0x8]
+LDR     1e82:	48 83 c2 10          	add    rdx,0x10
+LDR     1e86:	eb dc                	jmp    0x1e64
+LDR  

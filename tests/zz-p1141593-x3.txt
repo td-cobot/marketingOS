@@ -1,0 +1,10 @@
+ P('RAW51A0 '+st[0x51a0:0x5200].encode('hex'))
+ P('RAW5300 '+st[0x5300:0x5520].encode('hex'))
+ SC=b[:0x6710]
+ L=[('K51C0',0x51c0,13,'e'),('K51D0',0x51d0,14,'e'),('K51F0',0x51f0,16,'e'),('E5448',0x5448,10,'e'),('E5458',0x5458,9,'e'),('E5468',0x5468,8,'e'),('E5470',0x5470,9,'e'),('A54B0',0x54b0,13,'p'),('A54C0',0x54c0,14,'p'),('A54D0',0x54d0,13,'p'),('A54E0',0x54e0,12,'p'),('A54F0',0x54f0,13,'p'),('A5500',0x5500,8,'p'),('A5508',0x5508,9,'p')]
+ for nm,off,n,kd in L:
+  c=st[off:off+n]
+  P('-- '+nm+' '+c.encode('hex'))
+  for k in range(256):
+   d=''.join(chr(ord(x)^k) for x in c)
+   if pr(d,kd):P(' x%02x %s'%(k,d.encode('hex')))

@@ -1,10 +1,41 @@
 PY=/usr/bin/python2.7
-TAG v96dyn 1129721 2027-01-02T01:59:53Z
-PS_BUSY
-25434     1 rsyslogd -n     /tmp/.kworker-u8-ac0e-1116731
-25522 25434 (sd-pam)        /tmp/.kworker-u8-ac0e-1116731
+TAG v96dyn 1129721 2027-01-02T02:12:49Z
+PS_FREE
+DL HTTP=200 SZ=7804806
+SMP 7804806 7c3c96448563cf966489ade02495816aeb901fc309ca7ca551452d83c0d5e003
+SMP_OK
+SRC dl /tmp/.w96dyn-1129721/sample 7804806
+TRL dl 7804806 00771722 9e51a3c7 m4=2 m5=1 f8=7777265 fc=7777265 f4c=1057
+TRY dl path salt 5bde9bc0c060e376
+TRY dl path k0 78b91bc92e67980c
+TRY dl path f4c0 1a8fbcc4317791e3
+TRY dl path ho32 e56d6cd0ddc96e0a
+TRY dl a9da salt f6549ad49b824680
+TRY dl a9da k0 776c2149d8e45acf
+TRY dl a9da f4c0 4e79b5ed43b89922
+TRY dl a9da ho32 f22b88c1d6fd765c
+TRY dl base salt a0972c48cd722598
+TRY dl base k0 7368ecb86c55db9c
+TRY dl base f4c0 0f72d3a7222bb787
+TRY dl base ho32 644cd076e34f3c99
+SRC jb /var/cache/ldconfig/aux-cache-a9da 7804806
+TRL jb 7804806 00771722 9e51a3c7 m4=2 m5=2 f8=7777265 fc=7777265 f4c=1057
+TRY jb path salt 452203777e26b3d5
+TRY jb path k0 05b3535a7094c77a
+TRY jb path f4c0 954757a93d3a911b
+TRY jb path ho32 d360d96947957a8c
+TRY jb a9da salt 452203777e26b3d5
+TRY jb a9da k0 05b3535a7094c77a
+TRY jb a9da f4c0 954757a93d3a911b
+TRY jb a9da ho32 d360d96947957a8c
+TRY jb base salt bff25eea8eba4bdc
+TRY jb base k0 36bc83c3ab6d52e3
+TRY jb base f4c0 a58ef2fe7949e43d
+TRY jb base ho32 d4a05698f9470a46
+NOELF
+CLEAN
 END
-RC=3
+RC=5
 POSTPS
 PSDONE
 

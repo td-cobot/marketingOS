@@ -3,14 +3,25 @@ B='2026-12-29T20:36:39Z';PEER='16.78.68.56'
 P('NOW',time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()))
 P('HOST',DE(RD('/etc/hostname')).strip())
 P('ST',CAP,ST(CAP))
-raw=RD(CAP)
-L=[x for x in DE(raw).split('\n') if x.strip()] if raw else []
-P('CAPN',len(L))
 adm=[]
-for i,l in enumerate(L):
- try:j=json.loads(l)
- except Exception:continue
- if str(j.get('ts') or '')>B and str(j.get('peer') or '')==PEER:adm.append((i+1,j))
+f=None
+try:f=open(CAP,'rb')
+except Exception as e:P('OPENERR',S(e))
+if f is not None:
+ i=0
+ while True:
+  l=f.readline()
+  if not l:break
+  i+=1
+  if PEER not in l:continue
+  try:j=json.loads(l)
+  except Exception:continue
+  if str(j.get('ts') or '')>B and str(j.get('peer') or '')==PEER:
+   r0=None
+   try:r0=json.loads(f.readline())
+   except Exception:pass
+   adm.append((j,r0))
+ f.close()
 n=len(adm)
 P('ADMN',n)
 per=int((200000-12000)/max(1,n))

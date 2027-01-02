@@ -3,7 +3,7 @@
 ~~d=open(p,'rb').read();h=hashlib.sha256(d).hexdigest();print('F',i,len(d),h,flush=True)
 ~~if~b~is~None~or~h.startswith('f851e510'):b=d
 if~not~b:print('===END===',flush=True);raise~SystemExit
-st=b[:0x5ff8b];sf=D+'/s.bin';open(sf,'wb').write(st)
+st=b[:0x5ff8];sf=D+'/s.bin';open(sf,'wb').write(st)
 print('STUB',len(st),hashlib.sha1(st).hexdigest(),flush=True)
 i=st.find(bytes([199,132,36,224,1,0,0]));j=-1
 if~i>=0:

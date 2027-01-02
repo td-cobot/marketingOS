@@ -1,0 +1,3 @@
+try: P(D(0x307207,0x307390))
+except Exception as ex: P('DE '+repr(ex)[:80])
+P('===END2===')

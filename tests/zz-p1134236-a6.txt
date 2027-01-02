@@ -1,0 +1,1 @@
+for a in ADM[-4:]: P('ADMIN',a[1],a[0],a[2][:70],'st='+S(a[4]),'ua='+a[3][:50])@@if ADM: P('ADMINLAST',ADM[-1][0])@@for ln,j in J[-3:]:@@    if isinstance(j,dict): P('TAIL',ln,S(j.get('ts')),S(j.get('kind')),S(j.get('path'))[:60],S(j.get('status')),S(j.get('peer')))@@P('DONE')

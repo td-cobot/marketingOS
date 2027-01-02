@@ -1,0 +1,20 @@
+ while time.time()-t0<30:
+  cur=set(int(x) for x in os.listdir('/proc') if x.isdigit());nw=cur-bs;nw.add(rt)
+  for p in sorted(nw):
+   if p in sn or p==os.getpid():continue
+   if not os.path.isdir('/proc/%d'%p):continue
+   s=SN(p);s['t']=round(time.time()-t0,3);sn[p]=s
+   if len(sn)<=60:
+    O('NEW t=%.3f pid=%d comm=%s ppid=%s tracer=%s exe=%s nmap=%s mem=%s'%(s['t'],p,s['c'],s['PPid'],s['TracerPid'],s['x'],s['n'],s['f']))
+    O('NEW_CMD %d %s'%(p,s['m']))
+    k2=SK(p)
+    if k2:O('NEW_SOCK %d %s'%(p,' | '.join([str(x) for x in k2[:8]])))
+   if s['x'].startswith('/') and ('memfd' in s['x'] or 'deleted' in s['x'] or s['x']!=S) and IE(p):EL(p,'NEW')
+  for p,s in list(sn.items()):
+   if not os.path.isdir('/proc/%d'%p):continue
+   if ('ac0e-'+I in s['m']) or s['c']=='(sd-pam)' or ('memfd' in s['x']):
+    for fd,ino,e in SK(p):
+     if e and e[2]!='0A':
+      k=(p,e[1])
+      if k not in cn:cn[k]=[round(time.time()-t0,3),round(time.time()-t0,3),e[0],ino]
+      else:cn[k][1]=round(time.time()-t0,3)

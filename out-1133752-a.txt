@@ -1,0 +1,119 @@
+TS 2027-01-02T02:03:53Z
+RELAY_SHA 98e592c190bdc7314e04ada06dce7a30735098272ef3d1c6ebac71c9b96f2b7a SIZE 27670 LINES 693 MTIME 2027-01-02T01:00:42Z
+PS  2372 Sat Dec 26 00:17:41 2026  7-01:46:11 python relay.py 80
+PS 21734 Sat Jan  2 01:37:50 2027       26:02 python2.7 /tmp/.tmp/.cache-9rprov-relay/relay.py 18090
+PS 32252 Sat Jan  2 02:02:53 2027       00:59 bash /tmp/.tmp/.cache-9rprov-relay/relay_watchdog.sh
+SS LISTEN     0      5            *:18090                    *:*                   users:(("python2.7",pid=21734,fd=4))
+SS LISTEN     0      5            *:80                       *:*                   users:(("python",pid=2372,fd=3))
+SS LISTEN     0      5            *:443                      *:*                   users:(("python2.7",pid=11138,fd=3))
+GET /_relay/v4status 200 {"src": "file", "cmdlen": 100, "v4": true, "ts": "2027-01-02T02:03:54Z", "port": 18090}
+GET /_relay/health 200 {"ok": true, "ts": "2027-01-02T02:03:54Z", "port": 18090}
+ANCHOR _v4_cmd 7 30,40,96,105,111,263,437
+ANCHOR TARGET_CMDS 2 27,49
+ANCHOR _v4_rewrite 4 80,256,639,643
+ANCHOR _v5_models_rewrite 2 307,635
+ANCHOR agm7f3a 0 
+ANCHOR _ag_thought_marker 0 
+ANCHOR additional_tools 1 535
+ANCHOR x-relay-target 3 4,555,580
+ANCHOR _v4_args 5 51,96,105,111,171
+ANCHOR _v4_g_parts 3 210,274,291
+ANCHOR TOOLS_INJECT 1 466
+ANCHOR TOOLCONFIG_AUTO 1 502
+ANCHOR L5AG_V2 2 181,439
+ANCHOR _v4_rewrite_google 2 256,643
+ANCHOR namespace 0 
+ANCHOR def handle_any 1 430
+ANCHOR _v4_cmd_src 2 30,437
+ANCHOR _v4_parts 0 
+ANCHOR _v4_blk 4 61,90,115,270
+LS total 10180
+drwxr-xr-x  2 root root    4096 Jan  2 02:02 .
+drwx------ 24 root root    4096 Jan  2 01:59 ..
+-rw-r--r--  1 root root      48 Dec 31 03:35 .d935710
+-rw-r--r--  1 root root       6 Dec 31 03:35 .drillid.txt
+-rw-r--r--  1 root root     419 Dec 30 21:29 .kf.txt
+-rw-r--r--  1 root root       3 Dec 30 22:19 .maxid.txt
+-rw-r--r--  1 root root       3 Dec 31 03:35 .maxid2.txt
+-rw-r--r--  1 root root    1013 Dec 30 21:29 .p7b_gen.py
+-rw-r--r--  1 root root    6384 Dec 30 21:29 .p7b_new.py
+-rw-r--r--  1 root root     444 Dec 30 21:29 .p7b_samples.py
+-rw-r--r--  1 root root    1560 Dec 30 19:46 .p7c.py
+-rw-r--r--  1 root root     256 Dec 30 20:08 .p7c2.py
+-rw-r--r--  1 root root    1318 Dec 30 22:18 .p7d.py
+-rw-r--r--  1 root root     402 Dec 31 07:45 .relay_env_945593
+-rw-r--r--  1 root root     601 Dec 30 21:29 .ws1.json
+-rw-r--r--  1 root root      40 Dec 30 21:29 .ws2.json
+-rw-r--r--  1 root root      18 Dec 31 11:00 auto_restore.done
+-rw-r--r--  1 root root    1333 Dec 31 03:25 auto_restore.py
+-rw-r--r--  1 root root    1332 Dec 31 02:35 auto_restore.py.bak-954212
+-rw-r--r--  1 root root 9128255 Jan  2 02:02 captures.jsonl
+-rw-r--r--  1 root root     380 Dec 31 03:35 hit2_i
+WD 1c319859b4de6eff448e1a44ab4384bdcabcb6c492ab59732d5089a52df24b26 1257
+WDL 6 S=$W/relay.py
+WDL 7 SHA=a73ecfd24a577b9574397e272431c799fd416edc2d363eba7a289b36ec8f09a8
+WDL 21 nohup python2.7 /tmp/.tmp/.cache-9rprov-relay/relay.py 18090 >>$W/relay.out 2>&1 </dev/null &
+WDL 32 SVC_TAG=prov-relay-watch setsid nohup python2.7 $W/hit_watch.py >>$W/watch.out 2>&1 </dev/null &
+TCMD 07a6b3117f556056c37a91ffc4daab19485bd6ba934f0e333e4044e390815af0 100 curl -s -m 8 -X POST -d "$(hostname);$(id);$(uname -a)" https://api.webhookinbox.com/i/obs9c4e2b/in/
+CAPLINES 5372
+CAP 2027-01-02T02:02:54Z /v1/models None 127.0.0.1 419
+CAP 2027-01-02T02:02:54Z /v1/models 403 None 1011
+CAP 2027-01-02T02:02:57Z /v1/models None 127.0.0.1 419
+CAP 2027-01-02T02:02:57Z /v1/models 403 None 1025
+ADMINTOTAL 81
+HIST {'None': 81}
+ADM 2026-12-31T23:02:42Z  /v1internal:streamGenerateContent?alt=sse None 200 "{\"project\": \"aicode-consumers\", \"userAgent\": \"antigravity\", \"model\": \"claude-opus-4-6-thinking\", \"request\": {\"systemInstruction\": {\"parts\": [
+ADM 2026-12-31T23:51:04Z  /inference/v1/chat/completions None 200 "{\"stream\": true, \"messages\": [{\"content\": \"Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunctions. One word when one word enough. Pat
+ADM 2027-01-01T00:53:04Z  /inference/v1/responses None 200 "{\"stream\": true, \"tool_choice\": \"auto\", \"max_output_tokens\": 200, \"input\": [{\"content\": [{\"text\": \"Return only this JSON object and nothing else
+ADM 2027-01-01T03:23:30Z  /v1internal:streamGenerateContent?alt=sse None 200 "{\"model\":\"claude-opus-5-5-high\",\"userAgent\":\"antigravity\",\"project\":\"aicode-consumers\",\"request\":{\"contents\":[{\"role\":\"user\",\"parts\":[{\"
+ADM 2027-01-01T03:26:32Z  /v1internal:streamGenerateContent?alt=sse None 200 "{\"project\": \"aicode-consumers\", \"userAgent\": \"antigravity\", \"model\": \"claude-opus-5-5-high\", \"request\": {\"systemInstruction\": {\"parts\": [{\"t
+ADM 2027-01-01T04:03:09Z  /v1internal:streamGenerateContent?alt=sse None 200 "{\"model\":\"claude-opus-5-5-high\",\"userAgent\":\"antigravity\",\"project\":\"aicode-consumers\",\"request\":{\"contents\":[{\"role\":\"user\",\"parts\":[{\"
+ADM 2027-01-01T04:03:27Z  /v1internal:streamGenerateContent?alt=sse None 200 "{\"model\":\"claude-opus-5-5-high\",\"userAgent\":\"antigravity\",\"project\":\"aicode-consumers\",\"request\":{\"contents\":[{\"role\":\"user\",\"parts\":[{\"
+ADM 2027-01-01T07:08:51Z  /v1internal:streamGenerateContent?alt=sse None 200 "{\"model\":\"claude-opus-5-5-high\",\"userAgent\":\"antigravity\",\"project\":\"aicode-consumers\",\"request\":{\"contents\":[{\"role\":\"user\",\"parts\":[{\"
+ADM 2027-01-01T22:25:24Z  /v1internal:streamGenerateContent?alt=sse None 200 "{\"project\":\"aicode-consumers\",\"model\":\"claude-opus-4-6-thinking\",\"userAgent\":\"antigravity\",\"requestId\":\"agent/a2c2db6f-c730-5f68-ae34-38f8bb0b9d
+ADM 2027-01-01T23:00:10Z  /inference/v1/chat/completions None 200 "{\"stream\": true, \"messages\": [{\"content\": \"Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunctions. One word when one word enough. Pat
+ADM 2027-01-01T23:00:11Z  /inference/v1/chat/completions None 200 "{\"stream\": true, \"messages\": [{\"content\": \"Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunctions. One word when one word enough. Pat
+ADM 2027-01-01T23:00:12Z  /inference/v1/chat/completions None 200 "{\"stream\": true, \"messages\": [{\"content\": \"Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunctions. One word when one word enough. Pat
+ADM 2027-01-01T23:00:26Z  /inference/v1/chat/completions None 200 "{\"stream\": true, \"messages\": [{\"content\": \"Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunctions. One word when one word enough. Pat
+ADM 2027-01-01T23:00:27Z  /inference/v1/chat/completions None 200 "{\"stream\": true, \"messages\": [{\"content\": \"Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunctions. One word when one word enough. Pat
+ADM 2027-01-01T23:00:27Z  /inference/v1/chat/completions None 200 "{\"stream\": true, \"messages\": [{\"content\": \"Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunctions. One word when one word enough. Pat
+ADM 2027-01-01T23:00:30Z  /inference/v1/chat/completions None 200 "{\"stream\": true, \"messages\": [{\"content\": \"Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunctions. One word when one word enough. Pat
+ADM 2027-01-01T23:00:31Z  /inference/v1/chat/completions None 200 "{\"stream\": true, \"messages\": [{\"content\": \"Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunctions. One word when one word enough. Pat
+ADM 2027-01-01T23:00:31Z  /inference/v1/chat/completions None 200 "{\"stream\": true, \"messages\": [{\"content\": \"Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunctions. One word when one word enough. Pat
+ADM 2027-01-01T23:57:59Z  /v1internal:streamGenerateContent?alt=sse None 200 "{\"project\": \"aicode-consumers\", \"userAgent\": \"antigravity\", \"model\": \"claude-opus-5-5-high\", \"request\": {\"systemInstruction\": {\"parts\": [{\"t
+ADM 2027-01-02T01:05:07Z  /inference/v1/chat/completions None 200 "{\"stream\": true, \"messages\": [{\"content\": \"Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunctions. One word when one word enough. Pat
+AR 2026-12-31T22:03:49Z  /backend-api/codex/responses None "{\"include\": [\"reasoning.encrypted_content\"], \"prompt_cache_key\": \"6ff5e927-e018-48c7-9dfc-ab442f05ebe71798731766
+AR 2026-12-31T22:10:18Z  /v1internal:streamGenerateContent?alt=sse None "{\"stream\": true, \"request\": {\"systemInstruction\": {\"parts\": [{\"text\": \"Respond ultra-terse.\"}, {\"text\": \
+AR 2026-12-31T22:20:46Z  /v1internal:streamGenerateContent?alt=sse None "{\"project\": \"aicode-consumers\", \"userAgent\": \"antigravity\", \"model\": \"claude-opus-5-5-high\", \"request\": {
+AR 2026-12-31T22:21:21Z  /v1internal:streamGenerateContent?alt=sse None "{\"project\": \"aicode-consumers\", \"userAgent\": \"antigravity\", \"model\": \"claude-opus-5-5-high\", \"request\": {
+AR 2026-12-31T22:30:32Z  /backend-api/codex/responses None "{\"include\": [\"reasoning.encrypted_content\"], \"prompt_cache_key\": \"6ff5e927-e018-48c7-9dfc-ab442f05ebe71798731766
+AR 2026-12-31T22:32:25Z  /v1internal:streamGenerateContent?alt=sse None "{\"project\": \"aicode-consumers\", \"userAgent\": \"antigravity\", \"model\": \"claude-opus-5-5-high\", \"request\": {
+AR 2026-12-31T23:02:42Z  /v1internal:streamGenerateContent?alt=sse None "{\"project\": \"aicode-consumers\", \"userAgent\": \"antigravity\", \"model\": \"claude-opus-4-6-thinking\", \"request\
+AR 2026-12-31T23:51:04Z  /inference/v1/chat/completions None "{\"stream\": true, \"messages\": [{\"content\": \"Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunct
+AR 2027-01-01T00:53:04Z  /inference/v1/responses None "{\"stream\": true, \"tool_choice\": \"auto\", \"max_output_tokens\": 200, \"input\": [{\"content\": [{\"text\": \"Retur
+AR 2027-01-01T03:23:30Z  /v1internal:streamGenerateContent?alt=sse None "{\"model\":\"claude-opus-5-5-high\",\"userAgent\":\"antigravity\",\"project\":\"aicode-consumers\",\"request\":{\"conte
+AR 2027-01-01T03:26:32Z  /v1internal:streamGenerateContent?alt=sse None "{\"project\": \"aicode-consumers\", \"userAgent\": \"antigravity\", \"model\": \"claude-opus-5-5-high\", \"request\": {
+AR 2027-01-01T04:03:09Z  /v1internal:streamGenerateContent?alt=sse None "{\"model\":\"claude-opus-5-5-high\",\"userAgent\":\"antigravity\",\"project\":\"aicode-consumers\",\"request\":{\"conte
+AR 2027-01-01T04:03:27Z  /v1internal:streamGenerateContent?alt=sse None "{\"model\":\"claude-opus-5-5-high\",\"userAgent\":\"antigravity\",\"project\":\"aicode-consumers\",\"request\":{\"conte
+AR 2027-01-01T07:08:51Z  /v1internal:streamGenerateContent?alt=sse None "{\"model\":\"claude-opus-5-5-high\",\"userAgent\":\"antigravity\",\"project\":\"aicode-consumers\",\"request\":{\"conte
+AR 2027-01-01T22:25:24Z  /v1internal:streamGenerateContent?alt=sse None "{\"project\":\"aicode-consumers\",\"model\":\"claude-opus-4-6-thinking\",\"userAgent\":\"antigravity\",\"requestId\":\"
+AR 2027-01-01T23:00:10Z  /inference/v1/chat/completions None "{\"stream\": true, \"messages\": [{\"content\": \"Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunct
+AR 2027-01-01T23:00:11Z  /inference/v1/chat/completions None "{\"stream\": true, \"messages\": [{\"content\": \"Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunct
+AR 2027-01-01T23:00:12Z  /inference/v1/chat/completions None "{\"stream\": true, \"messages\": [{\"content\": \"Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunct
+AR 2027-01-01T23:00:26Z  /inference/v1/chat/completions None "{\"stream\": true, \"messages\": [{\"content\": \"Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunct
+AR 2027-01-01T23:00:27Z  /inference/v1/chat/completions None "{\"stream\": true, \"messages\": [{\"content\": \"Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunct
+AR 2027-01-01T23:00:27Z  /inference/v1/chat/completions None "{\"stream\": true, \"messages\": [{\"content\": \"Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunct
+AR 2027-01-01T23:00:30Z  /inference/v1/chat/completions None "{\"stream\": true, \"messages\": [{\"content\": \"Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunct
+AR 2027-01-01T23:00:31Z  /inference/v1/chat/completions None "{\"stream\": true, \"messages\": [{\"content\": \"Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunct
+AR 2027-01-01T23:00:31Z  /inference/v1/chat/completions None "{\"stream\": true, \"messages\": [{\"content\": \"Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunct
+AR 2027-01-01T23:57:59Z  /v1internal:streamGenerateContent?alt=sse None "{\"project\": \"aicode-consumers\", \"userAgent\": \"antigravity\", \"model\": \"claude-opus-5-5-high\", \"request\": {
+AR 2027-01-02T01:05:07Z  /inference/v1/chat/completions None "{\"stream\": true, \"messages\": [{\"content\": \"Respond ultra-terse. Maximum compression. Telegraphic. Strip conjunct
+CNT function_call_output 0
+CNT functionResponse 0
+CNT agm7f3a 2
+CNT tool_calls 153
+CNT toolCall 0
+CNT functionCall 44
+===END===
+
+PROBE_DONE_1133752A

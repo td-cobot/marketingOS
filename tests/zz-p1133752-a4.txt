@@ -1,0 +1,1 @@
+try:@@ CAP=[]@@ for l in RD(D+'/captures.jsonl').split(chr(10).encode()):@@  l=l.strip()@@  if not l:continue@@  try:CAP.append(json.loads(l))@@  except Exception:pass@@ P('CAPLINES',len(CAP))@@ for e in CAP[-4:]:@@  P('CAP',e.get('ts'),e.get('path'),e.get('status'),e.get('peer'),len(json.dumps(e)))@@except Exception as e:P('CAPERR',S(e))

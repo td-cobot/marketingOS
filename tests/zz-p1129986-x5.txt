@@ -1,0 +1,6 @@
+open(B+'/ct.bin','wb').write(b[Oo:Oo+L2])
+sh('openssl enc -aes-256-ctr -K '+K0+' -iv '+nz+'00000002 -in '+B+'/ct.bin -out '+B+'/inner.elf')
+e=open(B+'/inner.elf','rb').read() if os.path.exists(B+'/inner.elf') else b''
+P('INNER '+str(len(e))+' '+HS(e)+' '+HX(e[:4]))
+if len(e)!=7777265 or HS(e)!='e3bc96faa947859607a83ea368f5c7309f8aa365bcb9599b87d524ed927930b8':
+ P('INNER_BAD');sys.exit(0)

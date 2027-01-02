@@ -1,9 +1,10 @@
 PY=/usr/bin/python2.7
-  File "/tmp/.k9r-ptrace-1129721.py", line 18
-    def u32(b,o):return struct.unpack('<I',b[o:o 4])[0]
-                                                 ^
-SyntaxError: invalid syntax
-RC=1
+TAG v96dyn 1129721 2027-01-02T01:59:53Z
+PS_BUSY
+25434     1 rsyslogd -n     /tmp/.kworker-u8-ac0e-1116731
+25522 25434 (sd-pam)        /tmp/.kworker-u8-ac0e-1116731
+END
+RC=3
 POSTPS
 PSDONE
 

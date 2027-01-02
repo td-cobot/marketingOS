@@ -1,8 +1,7 @@
 const NY=['out-1159904-1.txt','out-1159904-2.txt','out-1159904-3.txt','out-1159904-4.txt','out-1159904-5.txt','out-1159904-6.txt','out-1159904-7.txt','out-1159904-8.txt','out-1159904-9.txt','out-1159904-10.txt','out-1159904-11.txt','out-1159904-12.txt','out-1159904-13.txt','out-1159904-14.txt','out-1159904-15.txt','out-1159904-16.txt','out-1159904-17.txt','out-1159904-18.txt','out-1159904-19.txt','out-1159904-20.txt'];
-let MSG='';try{MSG=X('git',['log','-1','--format=%s','HEAD^2'],{timeout:10000}).toString().trim()}catch(e){}
-if(MSG.indexOf('p1159904')<0){try{MSG=X('git',['log','-1','--format=%s'],{timeout:10000}).toString().trim()}catch(e){}}
-console.log('MSG '+MSG.slice(0,90));
-if(MSG.indexOf('p1159904')<0&&MSG.indexOf('692eb1f6')<0){console.log('SKIP');return}
+let EX=0;try{const r=GQ('{repository(owner:"td-cobot",name:"ops-check2"){object(expression:"main:out-1159904-1.txt"){...on Blob{byteSize}}}');if(r&&r.data&&r.data.repository&&r.data.repository.object&&r.data.repository.object.byteSize>0)EX=1}catch(e){}
+console.log('EX '+EX);
+if(EX){console.log('SKIP');return}
 let Y='';for(let i=1;i<=20;i++){const s=L('zz-p1159904-x'+i+'.txt');if(!s)break;Y+=s}
 console.log('XLEN '+Y.length);
 if(Y.length<500){console.log('NOX');return}

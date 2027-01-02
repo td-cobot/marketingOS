@@ -1,0 +1,13 @@
+b=open(S,'rb').read() if os.path.exists(S) else b''
+P('GET %d %s'%(len(b),HS(b)))
+if len(b)!=7804768 or HS(b)!='a2e553403f6b5d50f9e4dfc8b0c2092c98d08627a1320d72a2edaf0a9a121e35':
+ P('SAMPLE_GONE');sys.exit(0)
+ho=u32(b,len(b)-8);hdr=b[ho:ho+92];L2=u32(hdr,0xc);T=b[ho-1057:ho];Oo=ho-1057-L2
+P('HO %x MG %x M4 %d M5 %d L2 %x OO %x'%(ho,u32(hdr,0),u32(hdr,4),u32(hdr,8),L2,Oo))
+Pd=T[10:]
+P('PLEN %d P16 %s PTAG %s'%(len(Pd),HX(Pd[:16]),HX(Pd[-16:])))
+P('PHEX '+HX(Pd))
+K0=HX(b[0x5160:0x5180]);nz=HX(hdr[0x10:0x1c])
+P('K0 '+K0+' NZ '+nz)
+open(B+'/ct.bin','wb').write(b[Oo:Oo+L2]);open(B+'/P.bin','wb').write(Pd)
+sh('openssl enc -aes-256-ctr -K '+K0+' -iv '+nz+'00000002 -in '+B+'/ct.bin -out '+B+'/inner.elf')

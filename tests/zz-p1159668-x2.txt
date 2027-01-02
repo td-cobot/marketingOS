@@ -1,0 +1,24 @@
+def ST(pid):
+ r={}
+ d='/proc/%d'%pid
+ r['c']=R(d+'/comm',64).decode('utf-8','replace').strip()
+ r['m']=R(d+'/cmdline',2048).replace(bytes([0]),b' ').decode('utf-8','replace').strip()[:200]
+ st=R(d+'/status',4096).decode('utf-8','replace')
+ for k in ('PPid','TracerPid','State','Uid'):
+  r[k]='?'
+  for ln in st.splitlines():
+   if ln.startswith(k+':'):r[k]=ln.split(':',1)[1].strip()
+ try:r['x']=os.readlink(d+'/exe')
+ except Exception:r['x']='ERR'
+ r['w']=R(d+'/wchan',64).decode('utf-8','replace').strip()
+ r['s']=R(d+'/syscall',256).decode('utf-8','replace').strip()
+ return r
+def SK(pid):
+ r=[]
+ try:fds=os.listdir('/proc/%d/fd'%pid)
+ except Exception:return r
+ for f in fds:
+  try:t=os.readlink('/proc/%d/fd/%s'%(pid,f))
+  except Exception:continue
+  if t.startswith('socket:[') and t.endswith(']'):r.append((f,t[8:-1]))
+ return r

@@ -1,4 +1,4 @@
-for idx,j in adm:
+for j,rj in adm:
  try:
   ts=S(j.get('ts'));kind=S(j.get('kind'));path=S(j.get('path'));meth=S(j.get('method'));st=S(j.get('status'));bl=S(j.get('body_len'))
   h=j.get('headers') or {};ua=''

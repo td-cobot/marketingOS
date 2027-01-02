@@ -1,0 +1,29 @@
+seen={};dn={};dead=None
+while time.time()-t0<14:
+    ks=kids();el=time.time()-t0
+    for (d,pp,c,ex) in ks:
+        if d not in seen:
+            seen[d]=(pp,c,ex,round(el,2))
+            L('HIT','pid',d,'ppid',pp,'comm',c,'exe',ex,'t',round(el,2))
+            try: L('HIT','thr',len(os.listdir('/proc/'+d+'/task')),'fds',' '.join(os.listdir('/proc/'+d+'/fd'))[:150])
+            except: pass
+        k=dn.get(d,0)
+        if k<3 and el>=k*5:
+            n=dump(d,T+'/d%d_%s'%(k+1,d));dn[d]=k+1
+            L('DUMPED','pid',d,'round',k+1,'bytes',n,'t',round(el,2))
+    if p.poll() is not None and dead is None:
+        dead=round(time.time()-t0,2);L('PARENT_EXIT','rc',p.returncode,'t',dead)
+    time.sleep(0.25)
+L('STATE','seen',repr(seen)[:300],'dn',repr(dn)[:200])
+time.sleep(15)
+for d in seen: L('ALIVE15',d,os.path.exists('/proc/'+d))
+ls=[]
+if os.path.exists(LOG): ls=rd(LOG).decode('utf-8','replace').splitlines()
+L('SLOG','lines',len(ls),'bytes',os.path.getsize(LOG) if os.path.exists(LOG) else 0)
+def gg(pat,n,w=230):
+    r=[]
+    for l in ls:
+        if re.search(pat,l):
+            r.append(l[:w])
+            if len(r)>=n: break
+    return r

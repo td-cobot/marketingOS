@@ -1,0 +1,15 @@
+def dis(t,a,z):
+ o=sh('objdump -d --no-show-raw-insn --start-address=0x%x --stop-address=0x%x %s/inner.elf 2>&1'%(a,z,B))
+ P('== '+t+' %x-%x'%(a,z))
+ for l in o.split(NL):
+  if l.strip():P(l[:110])
+dis('M0',0x8a6d2,0x8ae45)
+dis('M1',0x8ae45,0x8bb0d)
+dis('M2',0x8bb0d,0x8bd73)
+dis('X1',0x2b7109,0x2b7300)
+dis('S2',0x3062e2,0x3063b1)
+dis('C1',0x306c1a,0x306f00)
+dis('S7',0x307207,0x307390)
+dis('D5',0x3075d2,0x307941)
+dis('BE',0x30be2d,0x30c100)
+dis('A8',0x30a820,0x30a8c0)

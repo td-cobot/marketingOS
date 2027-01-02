@@ -1,0 +1,28 @@
+				elif nr==1:
+					a=str(r.rdi)+' '+repr(rd(w,r.rsi,64))
+				elif nr==44 or nr==46:
+					a=str(r.rdi)+' '+repr(rd(w,r.rsi,64))
+				elif nr==0:
+					a=str(r.rdi)+' '+str(fdm.get((w,r.rdi),''))+' n='+str(r.rdx)
+				elif nr==41:
+					a=str(r.rdi)+'/'+str(r.rsi)
+				elif nr in (49,50,48):
+					a=str(r.rdi)
+				elif nr in (61,62):
+					a=str(r.rdi)
+				elif nr in (231,60,158):
+					a=str(r.rdi)
+				elif nr==87:
+					a=cs(w,r.rdi)
+				elif nr==8:
+					a=str(r.rdi)+' '+str(r.rsi)+' '+str(r.rdx)
+				elif nr==35:
+					a=repr(rd(w,r.rdi,16))
+				elif nr==33:
+					a=str(r.rdi)+'/'+str(r.rsi)
+				elif nr==101:
+					a=str(r.rdi)+' '+str(r.rsi)+' '+str(r.rdx)
+				elif nr==157:
+					a=str(r.rdi)+' '+str(r.rsi)
+				else:
+					a=str(r.rdi)+' '+str(r.rsi)+' '+str(r.rdx)

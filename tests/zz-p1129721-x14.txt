@@ -1,0 +1,11 @@
+r1=run(INN,0x13ffe5,25,'R1',True)
+r2=None
+if not r1.get('hit2'):
+    r2=run(INN2,0x13ffe5,25,'R2',True)
+pr('R1',r1);post('R1',r1)
+if r2:pr('R2',r2);post('R2',r2)
+rmp(D);rmp(CWD);rmf('/tmp/.k9r-st-'+I);rmf('/tmp/.k9r-ptrace-'+I+'.py')
+L('CLEAN')
+L(sh('ls -la '+D+' '+CWD+' /tmp/.k9r-st-'+I+' 2>&1').strip())
+L('PS2');L(sh('ps -eo pid,ppid,comm,args | grep -iE '+chr(39)+'w96dyn|k9r-ptrace|inner'+chr(39)+' | grep -v grep').strip())
+L('===END===')

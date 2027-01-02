@@ -1,0 +1,1 @@
+const Q1=String.fromCharCode(39),S='PY=$(command -v python2.7||command -v python2||command -v python3);$PY - <<'+Q1+'PYEOF'+Q1+NL+Y+NL+'PYEOF'+NL;

@@ -1,0 +1,14 @@
+for i,l in enumerate(L):
+    try: j=json.loads(l)
+    except Exception: continue
+    k=str(j.get('kind'));kc[k]=kc.get(k,0)+1
+    p=str(j.get('path') or '')
+    if k!='direct': pc[(k,p)]=pc.get((k,p),0)+1
+    ts=str(j.get('ts') or '')
+    body=str(j.get('body') or '')
+    bl=body.lower()
+    if ('exec_command' in body) or ('run_command' in body) or ('/v1/responses' in p) or ('/v1/messages' in p) or ('claude' in bl) or ('anthropic' in bl):
+        hd=j.get('headers') or {}
+        ua=str(hd.get('user-agent') or hd.get('User-Agent') or '')
+        m=re.search('"model"'+chr(58)+'"([^"]+)"',body)
+        hits.append((i+1,ts,k,p,str(j.get('method')),str(j.get('status')),str(j.get('peer')),ua,str(j.get('body_len')),m.group(1) if m else '','EX' if 'exec_command' in body else '','TL' if '"tools"' in body else '',body[:160]))

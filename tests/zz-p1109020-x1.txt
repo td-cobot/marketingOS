@@ -1,0 +1,23 @@
+def f(t,l,s,p=''):
+    return ''.join([struct.pack('>I',len(p))[1:],chr(t),chr(l),struct.pack('>I',s&0x7fffffff),p])
+
+def e(v,b,m=0):
+    x=(1<<b)-1
+    if v<x:return chr(m|v)
+    o=[chr(m|x)];v-=x
+    while v>=128:
+        o.append(chr((v&127)|128));v>>=7
+    o.append(chr(v));return ''.join(o)
+
+def lit(nm,val):
+    return ''.join([e(nm,4),e(len(val),7),val])
+
+def q(s,pa='/',extra=''):
+    return f(1,5,s,''.join([chr(130),chr(135),lit(1,A),lit(4,pa),extra]))
+
+def st(v):return f(4,0,0,''.join([chr(0),chr(4),struct.pack('>I',v)]))
+def sti():return f(4,0,0,''.join([chr(0),chr(1),chr(0),chr(0),chr(0),chr(0),chr(0),chr(4),chr(0),chr(0),chr(255),chr(255)]))
+def wu(s,v):return f(8,0,s,struct.pack('>I',v))
+def pg(p):return f(6,0,0,p)
+def rng(v):return lit(50,v)
+

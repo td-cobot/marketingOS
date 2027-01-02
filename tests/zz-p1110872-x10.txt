@@ -1,0 +1,8 @@
+P('===FD===')
+for pid in ['2372','5837']:
+ try:
+  for n in sorted(os.listdir('/proc/'+pid+'/fd')):
+   try:P('FD',pid,n,os.readlink('/proc/'+pid+'/fd/'+n))
+   except Exception as e:P('FDERR',pid,n,e)
+ except Exception as e:P('FDLSERR',pid,e)
+P('PROBE_DONE_1110872_OK')

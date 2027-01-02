@@ -1,0 +1,8 @@
+print '===FOLLOW==='
+for i in range(len(L)):
+ j=g(L[i]);ts=j.get('ts') or ''
+ if j.get('method')=='POST' and ts>'2026-12-31T17:38:00':
+  s=bd(j);u=ua(j)
+  if 'antigravity' in u or (SID and SID in s):
+   x=g(s);c,seq=cs(x)
+   print 'F',i,ts,j.get('peer'),'m',md(s),'cont',c,'seq',seq,'fr',s.count('functionResponse'),'fr2',s.count('function_response'),'ua',u[:36]

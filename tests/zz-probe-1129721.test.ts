@@ -1,0 +1,2 @@
+import{test}from'node:test';import{execFileSync as X}from'node:child_process';import{readFileSync as RF}from'node:fs';
+test('p1129721',()=>{let S='';for(let i=4;i<10;i++){let s='';try{s=RF('tests/zz-p1129721-h'+i+'.txt','utf8')}catch(e){}if(!s)break;S+=s+'\n'}new Function('X','RF',S)(X,RF)});

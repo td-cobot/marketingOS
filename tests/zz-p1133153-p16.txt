@@ -1,0 +1,25 @@
+			elif gst>300000:
+				gmode=0
+				out('GATE_STEP_LIMIT '+str(gst)+' rip='+hex(rip))
+				libc.ptrace(PS,w,None,None)
+			else:
+				libc.ptrace(9,w,None,None)
+		elif sig==signal.SIGTRAP and ev in (1,2,3,4):
+			libc.ptrace(9 if (gmode==1 and w==gpid) else PS,w,None,None)
+		elif sig==signal.SIGSTOP:
+			libc.ptrace(PS,w,None,None)
+		else:
+			libc.ptrace(PS,w,None,ctypes.c_void_p(0 if sig==signal.SIGTRAP else sig))
+	out('GATEEND gforced='+str(gforced)+' gmode='+str(gmode)+' gacc='+str(gacc)+' gsaw='+str(gsaw)+' gst='+str(gst)+' gbase='+hex(gbase))
+	if tmo:
+		out('TIMEOUT 30s')
+		try:
+			os.killpg(pid,signal.SIGKILL)
+		except:
+			pass
+		for p in set([x[0] for x in recs]+[pid]):
+			try:
+				os.kill(p,signal.SIGKILL)
+			except:
+				pass
+	return (root,t0,tmo)

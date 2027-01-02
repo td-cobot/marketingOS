@@ -1,0 +1,12 @@
+P('TS',time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()))
+rp=D+'/relay.py';ob=RD(rp);osha=SH(ob)
+P('SHA_OLD',osha,len(ob))
+if osha!='b70335e08e0d2f7cbe295499df7a1fa806e46d841d2a1dddb25bae8d51ea1c0d':
+ P('ERR','SHA_MISMATCH');P('PROBE_DONE_1129404B');P('===END===');sys.exit(0)
+bk=D+'/relay.py.bak-1129404'
+if not os.path.exists(bk):shutil.copy2(rp,bk)
+P('BACKUP',bk,SH(RD(bk)))
+src=ob.decode('utf-8','replace')
+if 'RELAY400FIX_1129404' in src:
+ P('PATCH','ALREADY');nsha=osha
+else:

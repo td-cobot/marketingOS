@@ -1,0 +1,5 @@
+   q,jj=rsp(i)
+   if q>=0:
+    rb=bd(jj)
+    print 'R',q,jj.get('ts'),jj.get('path'),'ST',jj.get('status'),'LEN',len(rb),'SSE',('data:' in rb)
+    print 'RC fc',rb.count('functionCall'),'rc',rb.count('run_command'),'wh',rb.count('webhookinbox'),'ob',rb.count('obs9c4e2b'),'tsig',rb.count('thoughtSignature'),'fin',rb.count('finishReason'),'cwd',rb.count('Cwd'),'cl',rb.count('CommandLine')

@@ -1,0 +1,17 @@
+rk=FOUND['rk'];SB=FOUND['SB'];U=FOUND['U'];ct=FOUND['ct'];J0=FOUND['J0'];b=FOUND['b'];ho=FOUND['ho'];fc=FOUND['fc']
+c=J0;out=[]
+for o in range(0,len(ct),16):
+    c=inc(c);ks=eb(rk,c,SB,U[0],U[1],U[2],U[3]);blk=ct[o:o+16];m=len(blk)
+    if m<16:blk=blk+chr(0)*(16-m)
+    x=struct.unpack('<IIII',blk);y=struct.unpack('<IIII',ks)
+    out.append(struct.pack('<IIII',x[0]^y[0],x[1]^y[1],x[2]^y[2],x[3]^y[3])[:m])
+pt=''.join(out)
+L('DEC',len(pt),hx(pt[:8]),sha(pt))
+if len(pt)!=7777265 or sha(pt)!=ISHA:
+    L('INNER_SHA_MISMATCH');rmp(D);rmp(CWD);L('CLEAN');L('END');sys.exit(6)
+open(INN,'wb').write(pt);os.chmod(INN,0o755)
+L('INNER_OK')
+T=b[ho-1057:ho]
+L('T',len(T),hx(T[:10]),hx(T[-16:]))
+open(INN2,'wb').write(pt+T);os.chmod(INN2,0o755)
+L('T_APPENDED',os.path.getsize(INN2))

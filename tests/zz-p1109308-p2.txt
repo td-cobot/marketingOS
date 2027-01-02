@@ -1,0 +1,13 @@
+sh('objdump -d -M intel --no-show-raw-insn '+E+' > '+D+'/d.txt 2>&1')
+sh('readelf -S '+E+' > '+D+'/sec.txt 2>&1')
+for ln in open(D+'/sec.txt'):
+ if 'PROGBITS' in ln or 'NOBITS' in ln: L('SEC',ln.strip()[:110])
+L('B5AD',hx(p[0x5adacc:0x5adacc+0x80]))
+L('B5AS',''.join([c if 32<=ord(c)<127 else '.' for c in p[0x5adacc:0x5adacc+0x80]]))
+L('B5AP',hx(p[0x5adacc-0x40:0x5adacc]))
+L('DEF',hx(p[0x4c9a20:0x4c9a40]))
+L('TAIL',len(p)-0x76a7d0,hx(p[0x76a7d0:0x76a7e0]))
+RG=[('EXTR',0x13c1c0,0x13c2a0),('CB',0x13ca80,0x13cc80),('F4',0x13f400,0x13f640),('F',0x13fe00,0x140100),('FN',0x347a00,0x347d00),('H',0x142640,0x142720),('S',0x143c80,0x143d00),('RK',0x141a80,0x141c00)]
+O={};X=[];SL=[];FS=[]
+PS=['rsp+0x278]','rsp+0x290]','rsp+0x294]','rsp+0x298]','rsp+0x2a0]','rsp+0x2a4]']
+for ln in open(D+'/d.txt'):

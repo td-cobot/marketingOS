@@ -1,0 +1,15 @@
+for kw in ['def _v4_blk(blk):','def _ag_text_marker(','self._send_chunk(rbody)','if rbody:','x-relay-target','_has = False','namespace','additional_tools','def handle_any','_v5_models_rewrite','AG_TEXT_MARKER','_v4_rewrite_google','_v4_parts','_ag_thought_marker','agm7f3a']:
+ L('KW',kw,s.count(kw))
+T=s.split(NL)
+def ctx(kw,n=3):
+ for i in range(len(T)):
+  if kw in T[i]:
+   L('CTX',kw,i+1)
+   for j in range(max(0,i-n),min(len(T),i+n+1)):L(' L',j+1,T[j][:220])
+ctx('x-relay-target',3)
+ctx('self._send_chunk',2)
+ctx('_has = False',2)
+ctx('def _v4_blk',2)
+ctx('def _v4_rewrite_google',2)
+ctx('additional_tools',1)
+ctx('def handle_any',1)

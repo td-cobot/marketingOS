@@ -1,0 +1,20 @@
+#2
+ R=D+'/f.txt'
+ if not os.path.exists(R):
+  sh('objdump -d -M intel --no-show-raw-insn --start-address=0x13a000 --stop-address=0x141c00 '+E+' > '+R+' 2>/dev/null')
+ L('V','FSZ',os.path.getsize(R))
+ ls=[]
+ for ln in open(R):
+  m=re.match('^[ ]*([0-9a-f]+):',ln)
+  if m:ls.append((int(m.group(1),16),ln.rstrip()))
+ L('V','NINS',len(ls))
+ SL=['rsp+0x328],','rsp+0x330],','rsp+0x278],','rsp+0x294],','rsp+0x290],','rsp+0x280],','rsp+0x298],','rsp+0x2a0],','rsp+0x2a4],']
+ for a,x in ls:
+  if any(s in x for s in SL):L('V','SL',x)
+ nh=0
+ for i,(a,x) in enumerate(ls):
+  if 0x13d014<=a<0x13f503 and any(s in x for s in SL) and nh<14:
+   nh+=1
+   for j in range(max(0,i-12),min(len(ls),i+4)):L('V','S',ls[j][1])
+ for a,x in ls:
+  if 0x13d014<=a<0x13f503 and 'call' in x:L('V','CF',x)

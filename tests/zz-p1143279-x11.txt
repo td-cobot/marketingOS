@@ -1,0 +1,4 @@
+try:shutil.rmtree(B)
+except Exception as ex:P('RMERR '+str(ex))
+P('CLEAN '+str(os.path.exists(B)))
+P('===END===')

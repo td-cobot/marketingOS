@@ -1,0 +1,17 @@
+def sm(fs):
+    o=[]
+    for t,l,i,p in fs:
+        if t==4:o.append('SET fl={} len={}'.format(l,len(p)))
+        elif t==1:
+            b=ord(p[0]) if p else -1
+            k=''
+            if b>=0x88 and b<=0x8e:k=' st={}'.format([200,204,206,304,400,404,500][b-0x88])
+            o.append('HDR s={} fl={} len={} b0={:02x}{}'.format(i,l,len(p),b&0xff,k))
+        elif t==0:o.append('DAT s={} fl={} len={}'.format(i,l,len(p)))
+        elif t==3:o.append('RST s={} err={}'.format(i,struct.unpack('>I',p)[0] if len(p)==4 else -1))
+        elif t==8:o.append('WU s={} inc={}'.format(i,struct.unpack('>I',p)[0] if len(p)==4 else -1))
+        elif t==7:o.append('GOAWAY len={} last={} err={}'.format(len(p),struct.unpack('>I',p[:4])[0]&0x7fffffff,struct.unpack('>I',p[4:8])[0]) if len(p)>=8 else 'GOAWAY')
+        elif t==6:o.append('PING fl={} pl={}'.format(l,p.encode('hex')))
+        else:o.append('T{} s={} fl={} len={}'.format(t,i,l,len(p)))
+    return o
+

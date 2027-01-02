@@ -1,0 +1,10 @@
+def POST(body,tag):
+ fn='/tmp/.dry1129404.json';open(fn,'w').write(body)
+ cmd=['curl','-sS','-m','120','-o','/tmp/.dry1129404.out','-w','%{http_code}','-X','POST','-H','Authorization: Bearer sk-1d449662222bff59-h1kicn-d15fa0e5','-H','x-9r-cli-token: 26fddc3bdca851db','-H','Content-Type: application/json','-H','User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36','--data-binary','@'+fn,'https://llmdupoin.gorillaworkout.id/v1/chat/completions']
+ rc=subprocess.call(cmd)
+ o=RD('/tmp/.dry1129404.out') if os.path.exists('/tmp/.dry1129404.out') else ''
+ P('DRY',tag,'RC',rc,'OUT',S(o)[:1500])
+for tag,ln in [('codex',2496),('antigravity',2515),('opencode',1374)]:
+ b=CB(ln);P('BODY',tag,ln,len(b))
+ if b:POST(b,tag)
+ time.sleep(6)

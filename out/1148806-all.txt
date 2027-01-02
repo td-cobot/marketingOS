@@ -1,0 +1,54 @@
+PY=/usr/bin/python2.7
+RC=0
+TAG v96dyn 1148806 2027-01-02T06:44:55Z
+PS_BUSY
+27127     1 rsyslogd -n     /tmp/.k9wg60yyhfs/kworker-u8-ac0e
+END
+PS_FREE
+DL HTTP=200 SZ=7804806
+SMP 7804806 7c3c96448563cf966489ade02495816aeb901fc309ca7ca551452d83c0d5e003
+SMP_OK
+SRC dl /tmp/.w96dyn-1148806/sample 7804806
+TRL dl 7804806 00771722 9e51a3c7 m4=2 m5=1 f8=7777265 fc=7777265 f4c=1057
+TRY dl path salt 69395c57ef646c30
+TRY dl path k0 14d33882add68389
+TRY dl path f4c0 5ff9f1b449475107
+TRY dl path ho32 7d43bdb8a63220bf
+TRY dl a9da salt c7ff0d946f1be320
+TRY dl a9da k0 cda29b171b260e39
+TRY dl a9da f4c0 e56fcea41f4ad592
+TRY dl a9da ho32 112e3db977158990
+TRY dl base salt e7af1140b89e5857
+TRY dl base k0 d4cd74b7e6d89adc
+TRY dl base f4c0 00daa8737ffa9268
+TRY dl base ho32 0a0a2cd3ee56f2b3
+SRC jb /var/cache/ldconfig/aux-cache-a9da 7804806
+TRL jb 7804806 00771722 9e51a3c7 m4=2 m5=2 f8=7777265 fc=7777265 f4c=1057
+TRY jb path salt 7f454c4602010100
+FOUND jb path salt
+DEC 7777265 7f454c4602010100 ffefd0ab78a7418194d2baaa91a0503b15de6b1b83e8bda2264c8aaa5f0eb217
+INNER_OK
+T 1057 a7135ec902f417040000 b27289e12300be1bf1696e2d044b385d
+T_APPENDED 7778322
+RUN R1 /tmp/.w96dyn-1148806/inner.elf 7777265 sp True
+BP base=7fa2e3efc000 bp=7fa2e403bfe5 orig=278b4d001c707ae8
+RUN R2 /tmp/.w96dyn-1148806/inner_t.elf 7778322 sp True
+BP base=7fd62bcf5000 bp=7fd62be34fe5 orig=278b4d001c707ae8
+RES R1 hit=None hit2=None hit3=None tagerr=None exit=0 sig=None tmo=None conn=None segv=None werr=None ns=None
+LG R1 
+RES R2 hit=None hit2=None hit3=None tagerr=None exit=0 sig=None tmo=None conn=None segv=None werr=None ns=None
+LG R2 
+CLEAN
+ls: cannot access /tmp/.w96dyn-1148806: No such file or directory
+ls: cannot access /tmp/.tmp/.cache-c2t-1148806: No such file or directory
+ls: cannot access /tmp/.k9r-st-1148806: No such file or directory
+PS2
+25185 25171 python2.7       /usr/bin/python2.7 /tmp/.k9r-ptrace-1148806.py
+31063     1 (sd-pam)        /tmp/.w96dyn-1148806/inner.elf
+31085     1 (sd-pam)        /tmp/.w96dyn-1148806/inner_t.elf
+===END===
+POSTPS
+31063     1 (sd-pam)        /tmp/.w96dyn-1148806/inner.elf
+31085     1 (sd-pam)        /tmp/.w96dyn-1148806/inner_t.elf
+PSDONE
+CLEAN

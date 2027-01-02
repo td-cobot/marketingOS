@@ -1,0 +1,10 @@
+#x
+P('INS %d'%len(ins))
+i=0x4f00
+while i<0x5600:
+ if 32<=ord(a[i])<127:
+  j=i
+  while j<0x5600 and 32<=ord(a[j])<127: j+=1
+  if j-i>=3: P('ST %x %s'%(i,a[i:j]))
+  i=j
+ else: i+=1

@@ -1,0 +1,30 @@
+def main():
+    L('TAG','1011743')
+    L('TS',time.asctime(time.gmtime()))
+    env={}
+    rp=None
+    o=sh('pgrep -f relay[.]py.18090').split()
+    if o:rp=int(o[0])
+    L('RELAY_PID',rp)
+    if rp:
+        try:
+            for kv in open('/proc/{0}/environ'.format(rp),'rb').read().split(chr(0)):
+                if '=' in kv:
+                    k,v=kv.split('=',1);env[k]=v
+            L('SVC_TAG',env.get('SVC_TAG',''))
+        except Exception as e:L('PRE_ERR',repr(e))
+    wd=D+'/relay_watchdog.sh'
+    s=open(P,'rb').read()
+    h=hashlib.sha256(s).hexdigest()
+    L('OLD_SIZE',len(s));L('OLD_SHA',h)
+    newsha=None
+    if (s.count(AJ)==0) and (s.count(AK)==0) and (s.count(AJR)==1) and (s.count(AKR)==2):
+        L('ALREADY_PATCHED_1011743',1);newsha=h
+    else:
+        if len(s)!=EXP_SIZE or h!=EXP_SHA:
+            L('GATE_FAIL_BASELINE',len(s),h);L('L6_TOOLCHOICE_REQUIRED_ABORT_SHA');return
+        L('BASELINE_25852',1)
+        c1=s.count(AJ);c2=s.count(AK);c3=s.count(AG);c4=s.count(AJR);c5=s.count(AKR)
+        L('ANCHOR_AUTO_J',c1);L('ANCHOR_AUTO_K',c2);L('ANCHOR_GOOGLE_AUTO',c3);L('ANCHOR_REQ_J',c4);L('ANCHOR_REQ_K',c5)
+        if (c1!=1) or (c2!=2) or (c3!=1) or (c4!=0) or (c5!=0) or ('_v4_hook_964437' not in s):
+            L('GATE_FAIL_ANCHOR');return

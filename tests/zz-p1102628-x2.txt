@@ -1,0 +1,20 @@
+P('===CODEXKIND===')
+try:
+    L=[x for x in open('/tmp/.tmp/.codex-relay-a1/requests.jsonl','rb').read().decode('utf-8','replace').split(chr(10)) if x.strip()]
+    kc={}
+    for i,l in enumerate(L):
+        try: j=json.loads(l)
+        except Exception: continue
+        k=str(j.get('kind'));kc[k]=kc.get(k,0)+1
+        if k!='ignored': P('NONIGN',i+1,j.get('ts'),k,j.get('path'),str(j.get('headers'))[:200])
+    P('KINDS',sorted(kc.items()))
+except Exception as e:
+    P('CODEXERR',e)
+P('===CAP===')
+try:
+    raw=open('/tmp/.tmp/.cache-9rprov-relay/captures.jsonl','rb').read().decode('utf-8','replace')
+except Exception as e:
+    P('CAPERR',e);raw=''
+L=[x for x in raw.split(chr(10)) if x.strip()]
+P('CAPN',len(L))
+kc={};pc={};hits=[]

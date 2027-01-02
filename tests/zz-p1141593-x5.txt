@@ -1,0 +1,19 @@
+  for w in range(1,17):
+   for o2 in range(len(SC)-w):
+    if kd=='p' and ord(c[0])^ord(SC[o2])!=47:continue
+    if kd=='e':
+     v=ord(c[0])^ord(SC[o2])
+     if not(65<=v<=90 or v==95 or 97<=v<=122):continue
+    dd='';ok=1
+    for i in range(n-1):
+     v=ord(c[i])^ord(SC[o2+i%w])
+     if v<32 or v>126:ok=0;break
+     dd+=chr(v)
+    if ok:
+     v=ord(c[n-1])^ord(SC[o2+(n-1)%w])
+     if v==0 or 32<=v<=126:
+      dd+=chr(v)
+      if pr(dd,kd):P(' w%d@%x %s'%(w,o2,dd.encode('hex')))
+ P('===END===')
+main()
+print(chr(10).join(O))

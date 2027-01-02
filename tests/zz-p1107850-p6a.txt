@@ -1,0 +1,28 @@
+L('R6')
+D='/tmp/.w96psk-1107850'
+E=D+'/v96.elf'
+b=open(E,'rb').read()
+n=len(b)
+ho=u32(b,n-8)
+T=b[ho-1057:ho]
+P=T[10:]
+tr=b[ho:n]
+hn1=tr[16:28]
+hn2=tr[28:44]
+hn3=tr[44:76]
+L('TR',len(tr),hx(tr))
+L('HN',hx(hn1),hx(hn2),hx(hn3))
+ls=[]
+for ln in open(D+'/d.txt'):
+ m=re.match('^[ 	]*[0-9a-f]+:',ln)
+ if m:ls.append(ln.rstrip())
+def A(s):return int(s.split(':')[0].strip(),16)
+for a0,a1,tg in [(0x307390,0x307600,'DTAG'),(0x3062b0,0x306420,'BLK'),(0x30a820,0x30ab40,'WRAP'),(0x30be2d,0x30c020,'SB')]:
+ for x in ls:
+  v=A(x)
+  if a0<=v<a1:L(tg,x)
+L('S950')
+for i,x in enumerate(ls):
+ if 0x13d014<=A(x)<0x140040 and ('0x950' in x or '0x3e0' in x or '0x3d8' in x or '0x6f0' in x):
+  for j in range(max(0,i-6),min(len(ls),i+4)):L('S950',ls[j])
+  L('S950','--')

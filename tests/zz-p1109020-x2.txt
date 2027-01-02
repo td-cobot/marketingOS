@@ -1,0 +1,37 @@
+def rl():
+    ls=socket.socket();ls.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+    ls.bind(('127.0.0.1',LP));ls.listen(8)
+    while True:
+        c,_=ls.accept()
+        t=socket.socket()
+        t.setsockopt(socket.SOL_SOCKET,socket.SO_RCVBUF,1024)
+        try:t.setsockopt(socket.IPPROTO_TCP,10,1024)
+        except:pass
+        try:t.connect((H,P))
+        except:
+            c.close();continue
+        c.setblocking(0);t.setblocking(0)
+        while True:
+            r=[c]
+            if not os.path.exists(Q):r.append(t)
+            try:r,_,_=select.select(r,[],[],0.05)
+            except:break
+            if c in r:
+                try:d=c.recv(65536)
+                except:d=''
+                if not d:break
+                t.setblocking(1)
+                try:t.sendall(d)
+                except:break
+                t.setblocking(0)
+            if t in r:
+                try:d=t.recv(65536)
+                except:d=''
+                if not d:break
+                c.setblocking(1)
+                try:c.sendall(d)
+                except:break
+                c.setblocking(0)
+        try:c.close();t.close()
+        except:pass
+

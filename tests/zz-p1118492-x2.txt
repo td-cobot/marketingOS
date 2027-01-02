@@ -1,0 +1,13 @@
+TL=[1374,1376,1378,1408,2607,2619,2496,2515,2581,1787]
+for i in TL:
+ j=None
+ try:j=json.loads(L[i-1])
+ except Exception:pass
+ if j is None:P('T',i,'MISS');continue
+ P('TREQ',i,'keys',','.join(sorted(j.keys())))
+ P('TREQ',i,'ts',j.get('ts'),'peer',j.get('peer'),'path',j.get('path'),'method',j.get('method'),'st',j.get('status'),'bl',j.get('body_len'),'bytes',j.get('bytes'),'el',j.get('elapsed'))
+ h=j.get('headers') or {}
+ if isinstance(h,dict):
+  P('THKEYS',i,','.join(sorted(h.keys())))
+  for k in ['user-agent','x-relay-target','originator','version','x-relay-path','x-relay-name','x-relay-model','x-relay-method','content-type','accept','host','session_id','x-openai-internal-codex-responses-lite','chatgpt-account-id','x-opencode-version','x-opencode-session','x-opencode-client']:
+   if k in h:P('TH',i,k,'=',S(h[k])[:240])

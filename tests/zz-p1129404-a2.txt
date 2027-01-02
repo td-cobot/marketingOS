@@ -1,0 +1,22 @@
+try:
+ t=RD(D+'/target_cmd.txt');P('TCMD',hashlib.sha256(t).hexdigest(),len(t),S(t[:200]))
+except Exception as e:P('TCMDERR',S(e))
+try:
+ w=RD(D+'/relay_watchdog.sh');P('WD',hashlib.sha256(w).hexdigest(),len(w))
+ for i,l in enumerate(w.split(chr(10))):
+  if l.startswith('SHA=') or 'relay.py' in l or 'SVC_TAG' in l:P('WDL',i+1,l[:200])
+except Exception as e:P('WDERR',S(e))
+L=RD(D+'/captures.jsonl').split(chr(10))
+P('CAPLINES',len(L))
+def msk(v):
+ v=S(v);return v[:12]+'...'+v[-4:]+'#'+str(len(v))
+AU=None;XK=None
+for i in [1374,1376,1378,1408,2607,2619]:
+ try:j=json.loads(L[i-1])
+ except Exception as e:P('CAPERR',i,S(e));continue
+ h=j.get('headers') or {}
+ P('CAP',i,'ts',j.get('ts'),'path',j.get('path'),'st',j.get('status'),'peer',j.get('peer'),'hk',','.join(sorted(h.keys()))[:300])
+ for k in ['authorization','x-api-key','x-relay-target','x-relay-path','x-relay-model','x-opencode-client','x-opencode-version','x-opencode-session','user-agent','content-type']:
+  if k in h:P('CH',i,k,msk(h[k]))
+ if AU is None and 'authorization' in h:AU=h['authorization']
+ if XK is None and 'x-api-key' in h:XK=h['x-api-key']

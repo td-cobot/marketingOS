@@ -1,0 +1,10 @@
+print("KEY0",ctypes.string_at(ctypes.addressof(key),32).encode("hex"))
+print("KEY3c0",ctypes.string_at(ctypes.addressof(key)+0x3c0,32).encode("hex"))
+print("KEY3d8",ctypes.string_at(ctypes.addressof(key)+0x3d8,32).encode("hex"))
+ct=b[0x6766:0x6766+0x76abf1]
+tag=b[0x771778+0x1c:0x771778+0x2c]
+data=ct+tag
+buf=ctypes.create_string_buffer(data,len(data))
+print("BUF",len(data))
+nonce=ctypes.create_string_buffer(chr(0x35)+chr(0xb3)+chr(0x7b)+chr(0xf9)+chr(0xfb)+chr(0x15)+chr(0x25)+chr(0x3f)+chr(0x61)+chr(0xb9)+chr(0x6a)+chr(0xde),16)
+print("NONCE",nonce.raw.encode("hex"))

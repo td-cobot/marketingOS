@@ -1,0 +1,36 @@
+import os,sys,json,time,hashlib,re
+try:TT=unicode
+except NameError:TT=str
+def S(x):
+ if isinstance(x,TT):return x
+ try:return str(x)
+ except Exception:return repr(x)
+BU=[0]
+def P(*a):
+ s=' '.join([S(x) for x in a]);BU[0]+=len(s)+1
+ if BU[0]>150000:return
+ try:sys.stdout.write(s+chr(10))
+ except Exception:sys.stdout.write(s.encode('utf-8','replace')+chr(10))
+def RD(p):
+ try:
+  f=open(p,'rb');d=f.read();f.close();return d
+ except Exception:return None
+def DE(b):
+ if b is None:return ''
+ try:return b.decode('utf-8','replace')
+ except Exception:return S(b)
+P('NOW',time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()))
+raw=RD('/tmp/.tmp/.cache-9rprov-relay/captures.jsonl')
+P('CAP',len(raw) if raw else -1)
+L=DE(raw).split('\n')
+P('CAPLINES',len(L))
+NR=[]
+for i,l in enumerate(L):
+ if not l.strip():continue
+ try:j=json.loads(l)
+ except Exception:continue
+ st=j.get('status')
+ if st is not None and st!=200:NR.append((i+1,j))
+P('NON200N',len(NR))
+for i,j in NR[:80]:
+ P('N200',i,'ts',j.get('ts'),'path',j.get('path'),'st',j.get('status'),'bytes',j.get('bytes'),'el',j.get('elapsed'),'bl',len(S(j.get('body') or '')))

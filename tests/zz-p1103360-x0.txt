@@ -1,0 +1,5 @@
+export HISTFILE=/dev/null
+E=/tmp/.ngx2r-1103360
+rm -f $E/*;mkdir -p $E
+GP='^(subject|issuer|ALPN|No ALPN|Protocol|Cipher|Verify|verify|New,|depth|error|connect|SSL)'
+echo "TAG2 1103360 $(date -u +%FT%TZ) $(hostname)"

@@ -1,0 +1,2 @@
+Y=F(Y,"SN={0:'read'","SN={8:'lseek',33:'dup2',35:'nanosleep',87:'unlink',110:'getppid',112:'setsid',0:'read'");
+Y=F(Y,'elif nr==41:','elif nr==87:'+N+T+T+T+T+T+'a=cs(w,r.rdi)'+N+T+T+T+T+'elif nr==8:'+N+T+T+T+T+T+"a='fd='+str(r.rdi)+' off='+str(r.rsi)+' wh='+str(r.rdx)"+N+T+T+T+T+'elif nr==35:'+N+T+T+T+T+T+'a=repr(rd(w,r.rdi,16))'+N+T+T+T+T+'elif nr==33:'+N+T+T+T+T+T+"a='old='+str(r.rdi)+' new='+str(r.rsi)"+N+T+T+T+T+'elif nr==41:');

@@ -1,0 +1,20 @@
+print '===PRE==='
+n=0;sh=0
+for i in range(len(L)):
+ j=g(L[i]);ts=j.get('ts') or ''
+ if j.get('method')=='POST' and ts<'2026-12-31T15:58' and SID and SID in bd(j):
+  n+=1
+  if sh<2:
+   s=bd(j);x=g(s);c,seq=cs(x)
+   print 'P',i,ts,'m',md(s),'cont',c,'seq',seq,'fr',s.count('functionResponse')
+   sh+=1
+print 'PRE_N',n
+print '===RELAY==='
+for p in sorted(glob.glob(D+'/relay.py.bak-*')):
+ b=open(p,'rb').read();st=os.stat(p)
+ print 'BAK',os.path.basename(p),len(b),hashlib.sha256(b).hexdigest()[:12],time.strftime('%m-%dT%H:%MZ',time.gmtime(st.st_mtime)),'ch',b.count("'Cwd': '/home/ubuntu'"),'cr',b.count("'Cwd': '/'")
+rb=open(D+'/relay.py','rb').read()
+print 'CUR',len(rb),hashlib.sha256(rb).hexdigest()[:12],'ch',rb.count("'Cwd': '/home/ubuntu'"),'cr',rb.count("'Cwd': '/'")
+for p in sorted(glob.glob('/root/captures*.jsonl')):
+ print 'CAPF',p,os.path.getsize(p)
+print '===END==='

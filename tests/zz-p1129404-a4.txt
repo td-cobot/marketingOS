@@ -1,0 +1,8 @@
+for k in range(655,801):
+ P('RL',k,S(T[k-1])[:260])
+for k in range(460,570):
+ P('RLG',k,S(T[k-1])[:260])
+for k in range(280,361):
+ P('RLV',k,S(T[k-1])[:260])
+P('PROBE_DONE_1129404A')
+P('===END===')

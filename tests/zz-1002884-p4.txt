@@ -1,0 +1,1 @@
+`    for s in mgl: print 'MG',s`,`    for k in cp: print 'CP',cp[k],k`,`    for s in cs2: print 'CS',s`,`    print 'C159',c159`,`    for s in c159l: print 'C159L',s`,`    print 'LASTRESP',len(lr)`,`    for s in lr[-3:]: print 'LR',s`,`print 'END'`,`PYEOF`].join(N);test(`p1002884`,()=>{`,

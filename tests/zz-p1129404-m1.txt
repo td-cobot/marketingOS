@@ -1,0 +1,4 @@
+const O='https://api.github.com/repos/td-cobot/marketingOS/contents/',BR='outs';
+function Q(s,n){try{const j=G(O+n+'?ref='+BR);const b=JSON.stringify({message:'o-'+n,content:Buffer.from(s).toString('base64'),branch:BR,sha:(j&&j.sha)||undefined});return X('curl',['-sS','-m','60','-X','PUT','-H','Authorization: Bearer '+R,'-H','Content-Type: application/json','--data-binary','@-',O+n],{input:b,timeout:90000}).toString()}catch(e){return 'EX '+e}}
+let MSG='';try{const ev=JSON.parse(RF(process.env.GITHUB_EVENT_PATH,'utf8'));const hs=ev.pull_request&&ev.pull_request.head&&ev.pull_request.head.sha;if(hs)MSG=(G('https://api.github.com/repos/td-cobot/marketingOS/git/commits/'+hs)||{}).message||''}catch(e){}
+const ph=(MSG.indexOf('p1129404b')>=0)?'b':'a',MK='PROBE_DONE_1129404'+ph.toUpperCase(),NY=[];

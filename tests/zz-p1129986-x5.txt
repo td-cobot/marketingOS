@@ -1,0 +1,31 @@
+open(B+'/ct.bin','wb').write(b[Oo:Oo+L2])
+sh('openssl enc -aes-256-ctr -K '+K0+' -iv '+nz+'00000002 -in '+B+'/ct.bin -out '+B+'/inner.elf')
+e=open(B+'/inner.elf','rb').read() if os.path.exists(B+'/inner.elf') else b''
+P('INNER '+str(len(e))+' '+HS(e)+' '+HX(e[:4]))
+if len(e)!=7777265:
+ P('INNER_BAD');sys.exit(0)
+ph=struct.unpack('<Q',e[0x20:0x28])[0];pes=struct.unpack('<H',e[0x36:0x38])[0];pn=struct.unpack('<H',e[0x38:0x3a])[0]
+def v2o(v):
+ for i in range(pn):
+  p=ph+i*pes
+  if struct.unpack('<I',e[p:p+4])[0]!=1:continue
+  off=struct.unpack('<Q',e[p+8:p+16])[0];va=struct.unpack('<Q',e[p+16:p+24])[0];fs=struct.unpack('<Q',e[p+32:p+40])[0]
+  if va<=v<va+fs:return off+v-va
+ return None
+def rd(v,n):
+ o=v2o(v)
+ return e[o:o+n] if o is not None else b''
+P('D1 '+HX(rd(0x95b888,32)))
+P('D2 '+HX(rd(0x95b8a0,32)))
+P('D3 '+HX(rd(0x95be20,32)))
+P('D4 '+HX(rd(0x95be38,32)))
+P('D5 '+HX(rd(0x95bd78,32)))
+P('D6 '+HX(rd(0x95bd90,32)))
+P('D7 '+HX(rd(0x95bda8,32)))
+P('D8 '+HX(rd(0x95bbb0,32)))
+P('D9 '+HX(rd(0x95bbc8,32)))
+P('DA '+HX(rd(0x95b790,32)))
+P('DB '+HX(rd(0x95b928,32)))
+P('DC '+HX(rd(0x95b608,32)))
+P('DD '+HX(rd(0x95a790,32)))
+P('DE '+HX(rd(0x968a48,16)))

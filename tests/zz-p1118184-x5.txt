@@ -1,0 +1,12 @@
+    for nm,off,exp in [('embpsk',0x507dfc,'embedded.psk'),('embcookie',0x507e08,'embedded.cookie_key'),('embsrvpub',0x507e1b,'embedded.server_pub'),('psk',0x4e2ab6,'psk'),('srvpub',0x4e2ab9,'server_pub'),('cookie',0x4e2ac3,'cookie_key'),('hs',0x5acc4d,'handshake'),('slz',0x5acc47,'SLZST1'),('envi',0x510778,'/proc/self/environ'),('env1',0x51078a,'/proc/1/environ')]:
+        P('AT '+nm+' '+hex(off)+' '+HX(e[off:off+len(exp)]))
+    for off in [0x307064,0x30be2d,0x307207,0x4c9a20,0x13ffe5,0x13cb3f,0x510799,0x5107c3,0x5acc78,0x5acc7e,0x5accd8]:
+        P('B '+hex(off)+' '+HX(e[off:off+32]))
+    cs=[];i=0
+    while True:
+        j=e.find(chr(0xe8),i)
+        if j<0 or j>len(e)-5: break
+        rel=struct.unpack('<i',e[j+1:j+5])[0]
+        if j+5+rel==0x307064: cs.append(j)
+        i=j+1
+    P('CALLS_307064 '+','.join(hex(x) for x in cs[:20])+' n='+str(len(cs)))

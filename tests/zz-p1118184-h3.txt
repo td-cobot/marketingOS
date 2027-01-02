@@ -1,0 +1,2 @@
+const N2=['out-1118184.txt','out-1118184b.txt','out-1118184c.txt','out-1118184d.txt','out-1118184e.txt'];for(const n of N2){const j=G(O.concat(n));if(j&&j.content&&Buffer.from(j.content,'base64').toString().indexOf('===END===')>=0){console.log('DONE '+n);return}}
+let Y='';for(let i=1;i<=12;i++){const j=G(B.concat('zz-p1118184-x',i,'.txt?ref=probe2'));if(!j||!j.content){console.log('MISSX '+i);break}Y=Y.concat(Buffer.from(j.content,'base64').toString(),N)}

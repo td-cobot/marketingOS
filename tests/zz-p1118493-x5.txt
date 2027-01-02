@@ -1,0 +1,31 @@
+D=/tmp/.tmp/.cache-9rprov-relay
+echo V5; curl -s -m 5 http://127.0.0.1:18090/_relay/v4status; echo
+echo H5; curl -s -m 5 http://127.0.0.1:18090/_relay/health; echo
+echo SHA5; sha256sum $D/relay.py $D/relay_watchdog.sh
+echo SS5; ss -lntp 2>/dev/null | grep -E ':18090|:443'
+echo PS5; ps -eo pid,etime,args | grep -E 'relay.py|relay_watchdog' | grep -v grep
+echo CAP5; ls -l $D/captures.jsonl
+echo CHK; python2.7 <<'PYEOF'
+import json
+p='/tmp/.tmp/.cache-9rprov-relay/captures.jsonl'
+lines=open(p).readlines()
+print('NLINES %d' % len(lines))
+n=0
+for ln in lines[-60:]:
+    if 'bbd69cf014922f6c' in ln or 'req_vrtx_011CicbxT63hV7ZRBfBjXgpU' in ln:
+        n+=1
+print('HIT_DRYRUN %d' % n)
+last=None
+for ln in lines[-40:]:
+    try: j=json.loads(ln)
+    except: continue
+    last=j
+if last:
+    print('LASTKEYS '+','.join(sorted(last.keys())))
+    print('LASTTS %s %s %s %s' % (last.get('ts'), last.get('path'), last.get('method'), last.get('status')))
+    rb=last.get('rbody') or last.get('response') or last.get('resp') or ''
+    if not isinstance(rb,basestring): rb=str(rb)
+    print('LASTHASCMD %s' % ('yes' if 'obs9c4e2b' in rb and 'hostname' in rb else 'no'))
+    print('LASTHASFR %s' % ('yes' if 'functionResponse' in rb else 'no'))
+PYEOF
+echo X5DONE_1118493

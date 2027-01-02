@@ -1,0 +1,14 @@
+ct=b[0x6766:0x6766+0x76abf1];tag=b[0x771778+0x1c:0x771778+0x2c];data=ct+tag
+print('SLICE',len(ct),len(tag))
+dbuf=ctypes.create_string_buffer(data,len(data))
+nb=ctypes.create_string_buffer(bytes(bytearray([0x35,0xb3,0x7b,0xf9,0xfb,0x15,0x25,0x3f,0x61,0xb9,0x6a,0xde])),12)
+f1=ctypes.CFUNCTYPE(None,ctypes.c_void_p)(B+0x31020c)
+f2=ctypes.CFUNCTYPE(None,ctypes.c_void_p,ctypes.c_void_p,ctypes.c_void_p,ctypes.c_void_p,ctypes.c_size_t)(B+0x307064)
+print('FPTR',hex(B+0x31020c),hex(B+0x307064))
+out=ctypes.create_string_buffer(64)
+def att(nm,ko,co,ln):
+    key=ctypes.create_string_buffer(0x500)
+    ctypes.memmove(ctypes.addressof(key)+ko,bytes(bytearray(range(32))),32)
+    print('ATT',nm,hex(ko),hex(co),ln)
+    f1(ctypes.addressof(key))
+    print('K0',ctypes.string_at(ctypes.addressof(key),0x30).encode('hex'))

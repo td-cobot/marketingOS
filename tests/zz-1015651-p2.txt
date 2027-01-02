@@ -1,0 +1,31 @@
+def atc(d):
+ tc=ar(d).get('toolConfig') or ar(d).get('tool_config')
+ if isinstance(tc,dict):
+  fc=tc.get('functionCallingConfig') or tc.get('function_calling_config') or {}
+  if isinstance(fc,dict):return str(fc.get('mode'))
+ return ''
+def ci(d):
+ s=d.get('instructions');return s if isinstance(s,basestring) else ''
+def cm(d):
+ o=[];inp=d.get('input')
+ if isinstance(inp,list):
+  for it in inp:
+   if isinstance(it,dict) and it.get('type')!='additional_tools':
+    c=it.get('content');t=''
+    if isinstance(c,list):t=N.join([x.get('text','') for x in c if isinstance(x,dict) and isinstance(x.get('text'),basestring)])
+    elif isinstance(c,basestring):t=c
+    o.append((str(it.get('type')),str(it.get('role') or ''),t))
+ return o
+def ct(d):
+ n=[];inp=d.get('input')
+ if isinstance(inp,list):
+  for it in inp:
+   if isinstance(it,dict) and it.get('type')=='additional_tools':
+    for t in (it.get('tools') or []):
+     if isinstance(t,dict):
+      if t.get('name'):n.append(str(t['name']))
+      elif isinstance(t.get('function'),dict) and t['function'].get('name'):n.append(str(t['function']['name']))
+ if not n:
+  for t in (d.get('tools') or []):
+   if isinstance(t,dict) and t.get('name'):n.append(str(t['name']))
+ return n

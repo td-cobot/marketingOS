@@ -1,0 +1,43 @@
+L('R5')
+D='/tmp/.w96psk-1107850'
+E=D+'/v96.elf'
+b=open(E,'rb').read()
+phoff=struct.unpack('<Q',b[0x20:0x28])[0]
+phents=struct.unpack('<H',b[0x36:0x38])[0]
+phnum=struct.unpack('<H',b[0x38:0x3a])[0]
+PH=[]
+for i in range(phnum):
+ o=phoff+i*phents
+ t,fl=struct.unpack('<II',b[o:o+8])
+ off,va,pa,fs,ms,al=struct.unpack('<QQQQQQ',b[o+8:o+8+48])
+ PH.append((t,off,va,fs,ms))
+def V(a,n):
+ for t,off,va,fs,ms in PH:
+  if t==1 and va<=a<va+fs:
+   x=off+(a-va)
+   return b[x:x+n]
+ return ''
+mk=V(0x5080dc,6)
+L('MK',hx(mk),hx(V(0x5080d0,0x20)))
+s=open(p,'rb').read()
+L('SZ',len(s))
+i=0;cnt=0
+while cnt<6:
+ j=s.find(mk,i)
+ if j<0:break
+ L('MKH',j)
+ z=s[max(0,j-200):j+300]
+ L('MKZ',hx(z[:48]),''.join([c if 32<=ord(c)<127 else '.' for c in z]))
+ i=j+1;cnt+=1
+L('TRL2',hx(s[-128:]),''.join([c if 32<=ord(c)<127 else '.' for c in s[-128:]]))
+for k in ['"psk"','psk"','cookie_key"','server_pub"']:
+ L('F',k,s.find(k))
+ls=[]
+for ln in open(D+'/d.txt'):
+ m=re.match('^[ \t]*[0-9a-f]+:',ln)
+ if m:ls.append(ln.rstrip())
+L('CG')
+for i,x in enumerate(ls):
+ if 'call' in x and '0x13c06a' in x:
+  for j in range(max(0,i-30),min(len(ls),i+8)):L('CG',ls[j])
+L('DONE5')

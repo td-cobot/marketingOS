@@ -1,0 +1,22 @@
+
+print '===B_POST20==='
+for i in range(len(L)):
+ j=g(L[i]);ts=j.get('ts') or ''
+ if j.get('method')=='POST' and ts>='2026-12-31T20:00':
+  s=bd(j);u=ua(j);p=j.get('path') or '';m=md(s)
+  if 'antigravity' in u.lower() or 'v1internal' in p or 'streamGenerateContent' in p or 'claude-opus-5-5' in m:
+   x=g(s);c,seq=cs(x)
+   r=x.get('request') if isinstance(x,dict) and isinstance(x.get('request'),dict) else {}
+   print 'F',i,ts,j.get('peer'),'m',m,'cont',c,'seq',seq,'fr',s.count('functionResponse'),'fr2',s.count('function_response'),'ua',u[:40],'sid',unicode(r.get('sessionId'))[:60]
+print '===C_FR==='
+for i in range(len(L)):
+ j=g(L[i]);ts=j.get('ts') or ''
+ if j.get('method')=='POST' and ts>='2026-12-31T20:00':
+  s=bd(j)
+  if 'functionResponse' in s or 'function_response' in s:
+   x=g(s);r=x.get('request') if isinstance(x,dict) and isinstance(x.get('request'),dict) else {}
+   for it in (r.get('contents') or []):
+    for p in (it.get('parts') or []):
+     if isinstance(p,dict) and 'functionResponse' in p:
+      print 'FRQ',i,ts,unicode(json.dumps(p['functionResponse'])[:600]).replace(N,' ')
+print '===END==='

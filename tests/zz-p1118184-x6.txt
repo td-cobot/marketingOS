@@ -1,0 +1,16 @@
+    T=b[ho-f4c:ho]
+    P('TAIL len='+str(len(T))+' first6='+HX(T[:6]))
+    P('TAIL lenfield='+str(U32(T,6))+' Plen='+str(len(T)-10))
+    PP=T[10:]
+    P('P first16='+HX(PP[:16])+' last16='+HX(PP[-16:]))
+    P('P head64='+repr(PP[:64]))
+    P('P isjson='+str(PP[:1]=='{'))
+if e[:4]!=chr(127)+'ELF':
+    P('OBJ1 '+sh('objdump -d --start-address=0x1a00 --stop-address=0x1a24 '+S+' 2>&1 | head -30'))
+    P('OBJ2 '+sh('objdump -d --start-address=0x28b6 --stop-address=0x28f0 '+S+' 2>&1 | head -40'))
+shutil.rmtree(B,True)
+try: os.remove('/tmp/.k9r-w102prep-1118184.py')
+except: pass
+P('CLEAN '+str(os.path.exists(B)))
+P('===END===')
+print(NL.join(O))

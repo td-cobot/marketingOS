@@ -1,0 +1,10 @@
+wr(T+'/ct.bin',d[off:off+fc]);iv=nonce+b'\x00\x00\x00\x02'
+subprocess.call(['openssl','enc','-d','-aes-256-ctr','-K',hexlify(key).decode(),'-iv',hexlify(iv).decode(),'-in',T+'/ct.bin','-out',T+'/elf.bin'])
+e=rd(T+'/elf.bin');es=hashlib.sha256(e).hexdigest()
+print('ELF len=%d sha=%s ok=%s'%(len(e),es,es==ESHA))
+for nm in ['/proc/self/environ','/proc/1/environ','TLANG','RUNTIME_KEY','DEFAULT','ws-c2s','SLZST1']:
+    print('STR %s off=%d cnt=%d'%(nm,e.find(nm.encode()),e.count(nm.encode())))
+i=e.find(b'RUNTIME_KEY')
+if i>0: print('RKWIN '+repr(e[i-24:i+120]))
+j=e.find(b'DEFAULT')
+if j>0: print('DEFWIN '+repr(e[j-24:j+160]))

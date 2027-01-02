@@ -1,0 +1,20 @@
+P('SAMPLE len='+str(len(b))+' sha='+HS(b)+' elf4='+HX(b[:4]))
+if len(b)<1000:
+    P('NO_SAMPLE'); P('===END==='); print(NL.join(O)); sys.exit(0)
+n=len(b)
+ho=U32(b,n-8); magic=U32(b,n-4)
+h=b[ho:ho+92]
+P('TRAILER ho='+hex(ho)+' magic='+hex(magic))
+P('HDR magic='+hex(U32(h,0))+' m4='+str(ord(h[4]))+' m5='+str(ord(h[5]))+' len='+hex(U32(h,8))+' len2='+hex(U32(h,12))+' f4c='+hex(U32(h,0x4c)))
+nonce=h[16:28]; tag=h[28:44]
+P('NONCE '+HX(nonce)+' TAG '+HX(tag))
+k0=b[0x5160:0x5180]
+P('K0 '+HX(k0))
+P('C44 '+HX(b[0x6710:0x6710+44]))
+f4c=U32(h,0x4c); ln=U32(h,8); ln2=U32(h,12)
+O0=ho-f4c-ln2
+P('OFFCHK O0='+hex(O0)+' ho-f4c-ln='+hex(ho-f4c-ln))
+open(B+'/ct.bin','wb').write(b[O0:O0+ln])
+if O0!=0x6710:
+    open(B+'/ct2.bin','wb').write(b[0x6710:0x6710+ln])
+iv=HX(nonce)+'00000002'

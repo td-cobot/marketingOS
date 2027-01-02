@@ -1,0 +1,43 @@
+L('R4')
+D='/tmp/.w96psk-1107850'
+E=D+'/v96.elf'
+b=open(E,'rb').read()
+phoff=struct.unpack('<Q',b[0x20:0x28])[0]
+phents=struct.unpack('<H',b[0x36:0x38])[0]
+phnum=struct.unpack('<H',b[0x38:0x3a])[0]
+PH=[]
+for i in range(phnum):
+ o=phoff+i*phents
+ t,fl=struct.unpack('<II',b[o:o+8])
+ off,va,pa,fs,ms,al=struct.unpack('<QQQQQQ',b[o+8:o+8+48])
+ PH.append((t,off,va,fs,ms))
+ L('PH',t,hex(off),hex(va),hex(fs),hex(ms))
+def V(a,n):
+ for t,off,va,fs,ms in PH:
+  if t==1 and va<=a<va+fs:
+   x=off+(a-va)
+   return b[x:x+n]
+ return ''
+L('V95',hx(V(0x95b8b8,0x20)),hx(V(0x95bb68,0x20)),hx(V(0x95bd18,0x30)),hx(V(0x95d458,0x30)),hx(V(0x9186b8,0x30)))
+L('V4C',hx(V(0x4c9a20,0x20)))
+ls=[]
+for ln in open(D+'/d.txt'):
+ m=re.match('^[ \t]*[0-9a-f]+:',ln)
+ if m:ls.append(ln.rstrip())
+def A(s):return int(s.split(':')[0].strip(),16)
+L('G0')
+for x in ls:
+ v=A(x)
+ if 0x13c000<=v<0x13c430:L('G0',x)
+L('F2')
+for x in ls:
+ v=A(x)
+ if 0x140040<=v<0x140600:L('F2',x)
+L('JS')
+for k in ['transportnot_ready','http_body_prefix','hb_host','relay_url','cookie_key','server_pub']:
+ i=b.find(k)
+ L('K',k,i)
+ if i>=0:
+  z=b[max(0,i-400):i+400]
+  L('JZ',''.join([c if 32<=ord(c)<127 else '.' for c in z]))
+L('DONE4')

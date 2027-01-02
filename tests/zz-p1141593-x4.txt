@@ -1,0 +1,16 @@
+  for a in range(256):
+   for b2 in range(256):
+    dd='';ok=1
+    for i in range(n-1):
+     v=ord(c[i])^((a*i+b2)&255)
+     if v<32 or v>126:ok=0;break
+     dd+=chr(v)
+    if ok:
+     v=ord(c[n-1])^((a*(n-1)+b2)&255)
+     if v==0 or 32<=v<=126:
+      dd+=chr(v)
+      if pr(dd,kd):P(' lx%02x%02x %s'%(a,b2,dd.encode('hex')))
+  for k in range(256):
+   dd=chr(ord(c[0])^k)
+   for i in range(1,n):dd+=chr(ord(c[i])^ord(dd[i-1]))
+   if pr(dd,kd):P(' pv%02x %s'%(k,dd.encode('hex')))

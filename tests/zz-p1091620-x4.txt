@@ -1,0 +1,13 @@
+S13=max([a for a in CA if a<=0x13f5c0 and a>=0x13f5c0-0x6000] or [0])
+L('S13',hex(S13))
+if S13: dump(S13,0x13f5c0,'F13A',450)
+dump(0x13f5c0,0x140400,'F13B',450)
+for k in ['expand 32-byte k','chacha','poly1305','aes','gcm','hkdf','sha256','hmac','embedded.']:
+	L('KS',k,pt.find(k))
+D(0x4c9a20,32,'DEFAULT')
+L('LB',hx(pt[0x5acc78:0x5acc90]))
+L('LBF',hx(pt[0x5ac040:0x5ac0d0]))
+sh('rm -f '+PT2+' '+DIS)
+L('RML',sh('ls /tmp/.w96wr-1091620 /tmp/.d1091620 2>&1').strip()[:100])
+print('===END1620===')
+sys.stdout.flush()

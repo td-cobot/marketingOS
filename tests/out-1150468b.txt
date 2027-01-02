@@ -1,0 +1,9 @@
+PY=/usr/bin/python2.7
+  File "/tmp/.w102dyn-1150468b/run.py", line 152
+    time.sleep*0.01)
+                   ^
+SyntaxError: invalid syntax
+RC=1
+PSDONE
+
+===END===

@@ -1,0 +1,9 @@
+#x
+P('W4');w(0x172e,0x1899)
+P('W5');w(0x1899,0x1a40)
+k=0
+for i in range(len(ins)-1):
+ if ins[i][1].startswith('cmp') and '0x' in ins[i][1] and ins[i+1][1].startswith('j'):
+  k+=1
+  if k<=150: P('CJ %x %s | %s'%(ins[i][0],ins[i][1],ins[i+1][1]))
+P('CJN %d'%k)

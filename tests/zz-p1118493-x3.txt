@@ -1,0 +1,34 @@
+echo AGX; python2.7 <<'PYEOF'
+import json
+p='/tmp/.tmp/.cache-9rprov-relay/captures.jsonl'
+last=None
+for line in open(p):
+    if 'daily-cloudcode-pa' not in line: continue
+    if 'functionDeclarations' not in line: continue
+    try: j=json.loads(line)
+    except: continue
+    last=j
+if not last:
+    print('AGNONE')
+else:
+    print('AGTS %s %s %s %s' % (last.get('ts'), last.get('path'), last.get('method'), last.get('status')))
+    b=last.get('body') or ''
+    if not isinstance(b,basestring): b=str(b)
+    try:
+        bj=json.loads(b)
+        print('AGKEYS '+','.join(sorted(bj.keys())))
+        print('AGMODEL '+str(bj.get('model')))
+        print('AGPROJ '+str(bj.get('project')))
+        rq=bj.get('request') or {}
+        print('AGREQKEYS '+','.join(sorted(rq.keys())))
+        print('AGTOOLS '+json.dumps(rq.get('tools'))[:1800])
+        cs=rq.get('contents') or []
+        print('AGCN '+str(len(cs)))
+        if cs: print('AGCLAST '+json.dumps(cs[-1])[:600])
+        print('AGUA '+str(bj.get('userAgent')))
+        print('AGREQID '+str(bj.get('requestId')))
+    except Exception as e:
+        print('AGPARSEERR '+str(e))
+        print('AGBODY '+b[:1500].replace(chr(10),' '))
+PYEOF
+echo P2DONE_1118493

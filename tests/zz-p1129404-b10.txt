@@ -1,0 +1,18 @@
+L2=RD(D+'/captures.jsonl').split(NL)
+P('CAPLINES2',len(L2))
+for i in range(max(0,len(L2)-14),len(L2)):
+ try:
+  j=json.loads(L2[i]);P('TAIL',i+1,j.get('ts'),j.get('path'),j.get('status'),j.get('peer'),len(S(j.get('body') or '')))
+ except Exception:pass
+cnt=0
+for i in range(max(0,len(L2)-600),len(L2)):
+ try:
+  j=json.loads(L2[i]);b=S(j.get('body') or '')
+  for k in ['functionCall','tool_calls','functionResponse','function_call_output']:
+   if k in b and cnt<40:P('OBS',i+1,j.get('ts'),j.get('status'),k);cnt=cnt+1
+ except Exception:pass
+for f in ['/tmp/.dry1129404.json','/tmp/.dry1129404.out']:
+ try:os.remove(f)
+ except Exception:pass
+P('PROBE_DONE_1129404B')
+P('===END===')

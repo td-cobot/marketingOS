@@ -1,0 +1,1 @@
+ sh('find /tmp/.w96st-1118491 -delete; ls -la /tmp/.w96st-1118491 2>&1; echo CLEANED')

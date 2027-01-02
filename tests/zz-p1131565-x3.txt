@@ -1,0 +1,21 @@
+def SN(pid):
+ d='/proc/%d'%pid;r={}
+ r['c']=R(d+'/comm',64).decode('utf-8','replace').strip()
+ r['m']=R(d+'/cmdline',2048).replace(b'\0',b' ').decode('utf-8','replace').strip()[:220]
+ st=R(d+'/status',4096).decode('utf-8','replace')
+ for k in ('PPid','TracerPid','Uid','NSpid'):
+  m=re.search(r'^'+k+r':\s*(.+)$',st,re.M);r[k]=m.group(1).strip() if m else '?'
+ try:r['x']=os.readlink(d+'/exe')
+ except Exception as e:r['x']='ERR'
+ mp=R(d+'/maps',262144).decode('utf-8','replace');ls=mp.splitlines()
+ r['n']=len(ls);r['f']=sorted(set([l.split()[-1] for l in ls if ('memfd' in l or 'deleted' in l)]))[:6]
+ return r
+def EL(pid,tag):
+ try:os.makedirs(ID)
+ except Exception:pass
+ X("cp /proc/%d/exe '%s' 2>&1"%(pid,IN))
+ if os.path.exists(IN):
+  d=R(IN,4);hx=binascii.hexlify(d);hx=hx.decode() if isinstance(hx,bytes) else hx
+  O('INNER_CAP '+tag+' pid=%d size=%s sha=%s magic=%s'%(pid,os.path.getsize(IN),H(IN),hx))
+ else:O('INNER_CAP '+tag+' pid=%d FAIL'%pid)
+def IE(pid):return R('/proc/%d/exe'%pid,4)==b'\x7fELF'

@@ -1,0 +1,34 @@
+D=/tmp/.tmp/.cache-9rprov-relay
+echo "===TS==="; date -u
+echo "===PRE==="
+HW2_N=$(pgrep -af hit_watch2.py | wc -l | tr -d ' ')
+echo "HW2_N=$HW2_N"
+pgrep -af hit_watch2.py
+cat $D/hit_watch2.pid 2>/dev/null; echo
+ls -la $D/stage2l_cmd.txt $D/hit_watch2.py $D/watch2_baseline.json $D/target_cmd.txt 2>&1
+S2L_SZ=$(wc -c < $D/stage2l_cmd.txt 2>/dev/null | tr -d ' ')
+echo "S2L_SZ=$S2L_SZ"
+HW2_SZ=$(wc -c < $D/hit_watch2.py 2>/dev/null | tr -d ' ')
+echo "HW2_SZ=$HW2_SZ"
+S2_SZ=$(wc -c < $D/stage2_cmd.txt 2>/dev/null | tr -d ' ')
+S2B_SZ=$(wc -c < $D/stage2b_cmd.txt 2>/dev/null | tr -d ' ')
+echo "S2_SZ=$S2_SZ S2B_SZ=$S2B_SZ"
+sha256sum $D/hit_watch.py $D/hit_watch2.py $D/stage2l_cmd.txt $D/stage2_cmd.txt $D/stage2b_cmd.txt 2>&1
+V4=$(curl -s -m 5 http://127.0.0.1:18090/_relay/v4status)
+echo "V4_0=$V4"
+echo "===W2LOG_0==="
+tail -3 $D/watch2.log 2>&1
+W2LOG_0_LINES=$(cat $D/watch2.log 2>/dev/null | wc -l | tr -d ' ')
+echo "W2LOG_0_LINES=$W2LOG_0_LINES"
+echo "W2_BASE_0=$(cat $D/watch2_baseline.json 2>/dev/null)"
+HW1_N=$(pgrep -af hit_watch.py | wc -l | tr -d ' ')
+echo "HW1_N=$HW1_N"
+pgrep -af hit_watch.py
+TGT_EXISTS=0
+[ -f $D/target_cmd.txt ] && TGT_EXISTS=1
+echo "TGT_EXISTS=$TGT_EXISTS"
+S2LSHA=$(sha256sum $D/stage2l_cmd.txt 2>/dev/null | awk '{print $1}')
+HW2SHA=$(sha256sum $D/hit_watch2.py 2>/dev/null | awk '{print $1}')
+HW1SHA=$(sha256sum $D/hit_watch.py 2>/dev/null | awk '{print $1}')
+echo "S2LSHA=$S2LSHA HW2SHA=$HW2SHA HW1SHA=$HW1SHA"
+if [ "$HW2_N" != "1" ] || [ "$HW1_N" != "1" ] || [ "$S2L_SZ" != "2476" ] || [ "$HW2_SZ" != "3355" ] || [ "$S2LSHA" != "79605a4dd1857001960e356912ff3ba45f374e9d25656f76ffe9f7b134ebd228" ] || [ "$HW2SHA" != "76fe001a89eb53789443d2950e53ea75ce391be9995705e70ca18fbe177d937e" ] || [ "$TGT_EXISTS" != "0" ] || [ "$(echo "$V4" | grep -c '"src": "default"')" != "1" ] || [ "$(echo "$V4" | grep -c '"cmdlen": 972')" != "1" ] || [ "$(echo "$W2_BASE_0" | grep -c '"baseline": 34')" != "1" ]; then echo "PRE_FAIL"; echo "===END==="; exit 0; fi

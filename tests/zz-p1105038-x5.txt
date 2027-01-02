@@ -1,0 +1,29 @@
+def dump(pid,od):
+    if not os.path.isdir(od): os.makedirs(od)
+    try: maps=rd('/proc/'+pid+'/maps').decode('utf-8','replace')
+    except Exception as e: L('MAPERR',repr(e)); return 0
+    try: mem=open('/proc/'+pid+'/mem','rb',0)
+    except Exception as e: L('MEMERR',repr(e)); return 0
+    L('MAPA',od.split('/')[-1],' '.join([l.split()[0]+' '+l.split()[1]+' '+(l.split()[5] if len(l.split())>5 else '-') for l in maps.splitlines()])[:500])
+    tot=0;idx=0
+    for ln in maps.splitlines():
+        ps=ln.split()
+        if len(ps)<5: continue
+        rng,perm=ps[0],ps[1]; path=ps[5] if len(ps)>5 else ''
+        if 'r' not in perm: continue
+        anon=(path=='' or path in ('[heap]','[stack]'))
+        if not ((('w' in perm) and (anon or 'ac0e' in path)) or 'memfd' in path or 'deleted' in path): continue
+        try: a,b=[int(x,16) for x in rng.split('-')]
+        except: continue
+        sz=b-a
+        if sz<=0 or sz>64*1024*1024: continue
+        if tot+sz>256*1024*1024: break
+        try:
+            mem.seek(a); d=mem.read(sz)
+        except Exception as e:
+            L('RERR','%x'%a,repr(e)); continue
+        wr('%s/r%02d_%x.bin'%(od,idx,a),d)
+        L('DUMP',od.split('/')[-1],'%x'%a,len(d),perm,path[:36])
+        tot+=len(d);idx+=1
+    mem.close()
+    return tot

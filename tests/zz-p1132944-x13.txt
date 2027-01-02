@@ -1,0 +1,41 @@
+def pr(tag,res):
+    L('===RES',tag,'===')
+    L('HIT',res.get('hit'),res.get('hit2'),res.get('hit3'))
+    L('EXIT',res.get('exit'),'SIG',res.get('sig'),'TMO',res.get('tmo'),'NS',res.get('ns'),'WERR',res.get('werr'))
+    L('CONN',res.get('conn'),'SEGV',res.get('segv'))
+    L('LG',','.join(res.get('lg',[])))
+    for k in ['r','st','b32','inp','outb','rsp60','bss1','gate','r2','outbuf','bss2','r3','bss3','bss4','steps']:
+        v=res.get(k)
+        if v is None:
+            continue
+        if isinstance(v,str):
+            L(k.upper(),hx(v))
+        else:
+            L(k.upper(),repr(v))
+def main():
+    ok=False
+    try:
+        ok=direct()
+    except Exception as ex:
+        L('DIRECT_ERR',repr(ex))
+    if not ok:
+        try:
+            res=run(KI,0x13ffe5,25,'R1',True)
+            pr('R1',res)
+        except Exception as ex:
+            L('PTRACE_ERR',repr(ex))
+    sh('pkill -9 -x kworker-inner')
+    for dd in (B,CWD):
+        try:
+            shutil.rmtree(dd)
+        except:
+            pass
+    try:
+        os.remove('/tmp/.k9r-st-1132944')
+    except:
+        pass
+    L('CLEAN',sh(J('ls -d ',B,' ',CWD,' /tmp/.k9r-st-1132944')).strip())
+    L('PS1',sh('ps -eo pid,ppid,comm,args | grep -i kworker-inner | grep -v grep | head').strip())
+    L('===END===')
+    L('P2DONE2_1132944')
+main()

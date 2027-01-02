@@ -1,0 +1,5 @@
+P('T95bbb0 '+HX(rd(0x95bbb0,16))+' T95bbc8 '+HX(rd(0x95bbc8,16))+' T95b888 '+HX(rd(0x95b888,16))+' T95b8a0 '+HX(rd(0x95b8a0,16)))
+P('T95a790 '+HX(rd(0x95a790,32)))
+P('T95be20 '+HX(rd(0x95be20,16))+' T95be38 '+HX(rd(0x95be38,16)))
+P('T95bb68 '+HX(rd(0x95bb68,64)))
+P('T9182c8 '+HX(rd(0x9182c8,256)))

@@ -1,0 +1,52 @@
+                else:
+                    res['hit3']=1
+                    res['r3']=dict(rdi=r.rdi,rsi=r.rsi,rdx=r.rdx,rcx=r.rcx,r8=r.r8,rsp=r.rsp)
+                    try:
+                        res['bss3']=pkd(p,base+0x967d78,112)
+                    except:
+                        pass
+                    pw(p,bp,orig)
+                    r.rip=bp
+                    sr(p,r)
+                    for st in range(200):
+                        libc.ptrace(9,p,None,None)
+                        try:
+                            os.waitpid(p,0)
+                        except:
+                            break
+                        try:
+                            vv=pkd(p,base+0x967d78,112)
+                        except:
+                            vv=''
+                        if vv and vv!=chr(0)*112:
+                            res['bss4']=vv
+                            res['steps']=st
+                            break
+                    try:
+                        os.kill(pid,9)
+                    except:
+                        pass
+                    break
+            libc.ptrace(SYS,p,None,None)
+            continue
+        if sg==5 and (ev==1 or ev==2 or ev==3):
+            try:
+                m=ctypes.c_ulonglong(0)
+                libc.ptrace(GEVM,p,None,ctypes.byref(m))
+                if m.value and m.value not in pids:
+                    pids.append(m.value)
+            except:
+                pass
+            libc.ptrace(SYS,p,None,None)
+            continue
+        if sg==11:
+            res['segv']=hex(r.rip)
+            try:
+                os.kill(pid,9)
+            except:
+                pass
+            break
+        libc.ptrace(SYS,p,None,None)
+    res['ns']=ns
+    res['lg']=lg
+    return res

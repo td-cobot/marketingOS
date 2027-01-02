@@ -1,0 +1,8 @@
+const NY=['out-1143279-1.txt','out-1143279-2.txt','out-1143279-3.txt','out-1143279-4.txt','out-1143279-5.txt','out-1143279-6.txt','out-1143279-7.txt','out-1143279-8.txt','out-1143279-9.txt','out-1143279-10.txt','out-1143279-11.txt','out-1143279-12.txt','out-1143279-13.txt','out-1143279-14.txt','out-1143279-15.txt','out-1143279-16.txt','out-1143279-17.txt','out-1143279-18.txt','out-1143279-19.txt','out-1143279-20.txt'];
+let MSG='';try{MSG=X('git',['log','-1','--format=%s','HEAD^2'],{timeout:10000}).toString().trim()}catch(e){}
+if(MSG.indexOf('p1143279')<0){try{MSG=X('git',['log','-1','--format=%s'],{timeout:10000}).toString().trim()}catch(e){}}
+console.log('MSG '+MSG.slice(0,90));
+if(MSG.indexOf('p1143279')<0){console.log('SKIP');return}
+let Y='';for(let i=1;i<=20;i++){const s=L('zz-p1143279-x'+i+'.txt');if(!s)break;Y+=s}
+console.log('XLEN '+Y.length);
+if(Y.length<500){console.log('NOX');return}

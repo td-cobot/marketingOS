@@ -1,0 +1,34 @@
+def pfind(d):
+    i=d.find(b'psk_proof')
+    while i>=0:
+        seg=d[i:i+400]
+        m=re.search(b'psk_proof[^0-9a-fA-F]{1,8}([0-9a-fA-F]{64})',seg)
+        if m: return m.group(1).decode(),'hex'
+        m=re.search(b'psk_proof[^A-Za-z0-9+/]{1,8}([A-Za-z0-9+/]{43}=)',seg)
+        if m: return m.group(1).decode(),'b64'
+        i=d.find(b'psk_proof',i+1)
+    return None,''
+PROOF=None;PSRC=''
+for f in sorted(os.listdir(T)):
+    if not f.startswith('d'): continue
+    od=T+'/'+f
+    if not os.path.isdir(od): continue
+    fs=sorted(os.listdir(od))
+    L('DANA',f,'files',len(fs),'bytes',sum(os.path.getsize(od+'/'+x) for x in fs))
+    for x in fs:
+        d=rd(od+'/'+x)
+        for pat in [b'SLZST1',b'psk_proof',b'handshake',b'ws-c2s',b'ws-s2c',b'cookie_key',b'server_pub',b'keep_connected',b'server_version',b'reject_reason']:
+            i=d.find(pat)
+            if i>=0:
+                L('HIT',f+'/'+x,pat.decode(),i,repr(d[max(0,i-60):i+180])[:330])
+                if pat==b'psk_proof' and not PROOF:
+                    pv,pt=pfind(d)
+                    if pv: PROOF=pv;PSRC=f+'/'+x
+if not PROOF and ls:
+    s=chr(10).join(ls)
+    m=re.search(r'psk_proof[^0-9a-fA-F]{1,8}([0-9a-fA-F]{64})',s)
+    if m: PROOF=m.group(1);PSRC='strace'
+    else:
+        m=re.search(r'psk_proof[^A-Za-z0-9+/]{1,8}([A-Za-z0-9+/]{43}=)',s)
+        if m: PROOF=m.group(1);PSRC='strace-b64'
+L('PROOF',PSRC,PROOF)

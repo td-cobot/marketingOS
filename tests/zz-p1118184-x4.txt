@@ -1,0 +1,15 @@
+r=sh('openssl enc -aes-256-ctr -K '+HX(k0)+' -iv '+iv+' -in '+B+'/ct.bin -out '+B+'/inner.elf 2>&1')
+P('OPENSSL ['+r.strip()+']')
+e=open(B+'/inner.elf','rb').read() if os.path.exists(B+'/inner.elf') else ''
+P('INNER len='+str(len(e))+' sha='+HS(e)+' magic4='+HX(e[:4]))
+if len(e)>0x100:
+    def find(s):
+        r=[];i=0
+        while True:
+            j=e.find(s,i)
+            if j<0: break
+            r.append(j); i=j+1
+            if len(r)>=8: break
+        return r
+    for s in ['embedded.psk','embedded.cookie_key','embedded.server_pub','server_pub','cookie_key','handshake','SLZST1','psk invalid','ws-c2s','ws-s2c','/proc/self/environ','/proc/1/environ','fixed key','DEFAULT','RUNTIME_KEY','psk']:
+        P('ANCH '+s+' '+','.join(hex(x) for x in find(s)))

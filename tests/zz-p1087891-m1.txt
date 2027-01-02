@@ -1,0 +1,22 @@
+p0=p
+ b2=open(p0,'rb').read()
+ open('/tmp/.w96rk-1087891','wb').write(pt)
+ L('PTSHA2',hashlib.sha256(pt).hexdigest(),len(pt))
+ def zu16(x,o):return struct.unpack('<H',x[o:o+2])[0]
+ def zu64(x,o):return struct.unpack('<Q',x[o:o+8])[0]
+ zpho=zu64(pt,0x20);zphe=zu16(pt,0x36);zphn=zu16(pt,0x38)
+ ZPH=[]
+ for zi in range(zphn):
+  zo=zpho+zi*zphe
+  ZPH.append((u32(pt,zo),zu64(pt,zo+8),zu64(pt,zo+0x10),zu64(pt,zo+0x20),zu64(pt,zo+0x28)))
+ L('PH',zphn,[(hex(z[0]),hex(z[1]),hex(z[2]),hex(z[3]),hex(z[4])) for z in ZPH])
+ def zv2o(v):
+  for z in ZPH:
+   if z[0]==1 and z[2]<=v<z[2]+z[3]:return z[1]+(v-z[2])
+  return -1
+ def zS(nm,v,ln):
+  zo=zv2o(v)
+  if zo<0:L('S',nm,hex(v),'NA');return
+  L('S',nm,hex(v),hex(zo),hx(pt[zo:zo+ln]),repr(pt[zo:zo+ln]),hx(pt[zo-8:zo]),hx(pt[zo+ln:zo+ln+8]))
+ for znm,zv,zln in [('E15',0x5adb6f,15),('E4a',0x4c320c,4),('E4b',0x4c3188,4),('E4c',0x4c316c,4),('E5a',0x508099,5),('E5b',0x5089c7,5),('DEF',0x4c9a20,32),('RK',0x968190,32),('RKF',0x9681b0,8)]:
+  zS(znm,zv,zln)

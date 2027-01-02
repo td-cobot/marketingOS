@@ -1,0 +1,20 @@
+ O('SAMPLING_DONE t=%.3f'%(time.time()-t0))
+ kl=set(ours)
+ for p in kl:
+  try:os.kill(p,signal.SIGTERM)
+  except Exception:pass
+ time.sleep(1)
+ for p in kl:
+  if os.path.isdir('/proc/%d'%p):
+   try:os.kill(p,signal.SIGKILL)
+   except Exception:pass
+ time.sleep(0.5)
+ O('KILLED '+repr(sorted(kl)))
+ try:os.remove(S)
+ except Exception:pass
+ try:shutil.rmtree(CWD)
+ except Exception:pass
+ O('CLEAN S_exists='+str(os.path.exists(S))+' CWD_exists='+str(os.path.exists(CWD)))
+ PSQ='ps -eo pid,ppid,comm,args|grep -iE '+Q+'kworker|ac0e'+Q+'|grep -v '+Q+'kworker/'+Q+'|grep -v grep'
+ O('POST_PS '+X(PSQ).strip().replace(NL,'|')[:400])
+ O('POST_LS '+X('ls -la /tmp/.kworker-u8-ac0e-'+I+' /tmp/.tmp/.cache-c2t-'+I+' /tmp/.w102nop-'+I+'.py 2>&1').strip()[:300])

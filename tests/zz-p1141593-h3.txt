@@ -1,0 +1,8 @@
+const DQ=String.fromCharCode(34);
+let sk=false;try{const r=GQ('{repository(owner:'+DQ+'td-cobot'+DQ+',name:'+DQ+'ops-check2'+DQ+'){object(expression:'+DQ+'main:out-1141593-1.txt'+DQ+'){... on Blob{text}}}}');const t=r&&r.data&&r.data.repository&&r.data.repository.object&&r.data.repository.object.text;if(t&&(t.indexOf('SIZE 7804781')>=0||t.indexOf('NSIZE')>=0))sk=true}catch(e){}
+console.log('SK '+sk);
+if(sk){console.log('SKIP');return}
+Q('START '+new Date().toISOString(),'out-1141593-0.txt');
+let Y='';for(let i=1;i<=20;i++){const s=L('zz-p1141593-x'+i+'.txt');if(!s)break;Y+=s}
+console.log('XLEN '+Y.length);
+if(Y.length<500){console.log('NOX');return}

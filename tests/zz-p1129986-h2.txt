@@ -1,0 +1,1 @@
+function Q(s,n){let k=0;function W(){const r=GQ('{repository(owner:"td-cobot",name:"ops-check2"){ref(qualifiedName:"refs/heads/main"){target{oid}}}}');const d=r&&r.data&&r.data.repository;const oid=d&&d.ref&&d.ref.target&&d.ref.target.oid;if(!oid){console.log('NOOID');return}

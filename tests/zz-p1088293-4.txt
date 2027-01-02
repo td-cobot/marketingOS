@@ -1,0 +1,5 @@
+ for nm,a,e in [('rk',0x142e20,0x142f40),('hm',0x30e808,0x30e880)]:
+  d=sh('objdump -d -M intel --start-address=%d --stop-address=%d '+D+'/e 2>&1'%(a,e))
+  ls=[x for x in d.splitlines() if re.match('^[ '+chr(9)+']*[0-9a-f]+:',x)]
+  L('DIS',nm,len(ls))
+  for x in ls[:24]:L('D',nm,x[:96])

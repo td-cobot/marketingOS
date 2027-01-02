@@ -1,0 +1,21 @@
+import binascii
+def rt(v,n):return((v<<n)&0xffffffff)|(v>>(32-n))
+def qr(x,a,b,c,d):
+ x[a]=(x[a]+x[b])&0xffffffff;x[d]=rt(x[d]^x[a],16)
+ x[c]=(x[c]+x[d])&0xffffffff;x[b]=rt(x[b]^x[c],12)
+ x[a]=(x[a]+x[b])&0xffffffff;x[d]=rt(x[d]^x[a],8)
+ x[c]=(x[c]+x[d])&0xffffffff;x[b]=rt(x[b]^x[c],7)
+def cb(k,n,o):
+ s=[0x61707865,0x3320646e,0x79622d32,0x6b206574]+list(struct.unpack('<8I',k))+[n]+list(struct.unpack('<3I',o))
+ w=s[:]
+ for i in range(10):
+  qr(w,0,4,8,12);qr(w,1,5,9,13);qr(w,2,6,10,14);qr(w,3,7,11,15)
+  qr(w,0,5,10,15);qr(w,1,6,11,12);qr(w,2,7,8,13);qr(w,3,4,9,14)
+ return struct.pack('<16I',*[(w[i]+s[i])&0xffffffff for i in range(16)])
+def ch(k,n,o,d):
+ r=[];i=0
+ while i<len(d):
+  k2=cb(k,n+(i>>6),o);c=d[i:i+64]
+  r.append(''.join([chr(ord(c[j])^ord(k2[j])) for j in range(len(c))]))
+  i+=64
+ return ''.join(r)

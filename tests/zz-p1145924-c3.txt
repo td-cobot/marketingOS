@@ -1,0 +1,26 @@
+J=[]
+for l in open(D+'/captures.jsonl'):
+ l=l.strip()
+ if not l:continue
+ try:J.append(json.loads(l))
+ except Exception:pass
+R=[j for j in J if str(j.get('peer',''))=='16.78.68.56' and str(j.get('ts',''))>='2026-12-31T20:00:00Z']
+L('CAPN',len(J),'ADMN',len(R))
+if R:L('KEYS',','.join(sorted(R[-1].keys())))
+from collections import Counter
+C=Counter()
+for j in R:
+ st=j.get('resp_status')
+ if st is None:st=j.get('status_code')
+ rp=j.get('resp')
+ if st is None and isinstance(rp,dict):st=rp.get('status') or rp.get('status_code')
+ bb=j.get('body') or ''
+ mo=''
+ try:
+  jj=json.loads(bb);mo=jj.get('model','')
+ except Exception:pass
+ C[str(st)]+=1
+ L('ADM',j.get('ts'),st,j.get('path'),mo,len(bb))
+ if st!=200:L(' ERRB',(bb[:400]).replace(NL,' '),'R',(str(rp)[:200]).replace(NL,' '))
+L('HIST',dict(C))
+L('===END===')

@@ -1,0 +1,21 @@
+import os,sys,json,time,hashlib,subprocess,socket,urllib2
+D='/tmp/.tmp/.cache-9rprov-relay'
+P=D+'/relay.py'
+W=D+'/relay_watchdog.sh'
+NL=chr(10)
+def L(*a):
+ print(' '.join([str(x) for x in a]));sys.stdout.flush()
+def get(u):
+ try:
+  r=urllib2.urlopen(u,timeout=15);return r.getcode(),r.read()
+ except Exception as e:
+  try:return e.code,e.read()
+  except Exception:return 0,str(e)
+L('TS',time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()))
+b=open(P,'rb').read();s=b.decode('utf-8','replace')
+L('RELAY_SHA',hashlib.sha256(b).hexdigest(),'SIZE',len(b),'LINES',len(s.split(NL)))
+for u in ['/_relay/v4status','/_relay/health']:
+ c,r=get('http://127.0.0.1:18090'+u);L('GET',u,c,r[:200])
+L('WD_SHA',hashlib.sha256(open(W,'rb').read()).hexdigest())
+for l in open(W).read().split(NL):
+ if l.startswith('SHA='):L('WD_SHA_LINE',l)

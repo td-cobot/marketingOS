@@ -1,5 +1,5 @@
-  File "/tmp/.k9r-ptrace-1141591.py", line 390
-    elif gmode==1 and w==gpid and sig==signal.SIGTRAP and ev==0:
-       ^
-SyntaxError: invalid syntax
+  File "/tmp/.k9r-ptrace-1141591.py", line 371
+    recs.append((w,time.time()-t0,nr,e[1],e[2],ret,ex))
+    ^
+IndentationError: unexpected indent
 RC=1

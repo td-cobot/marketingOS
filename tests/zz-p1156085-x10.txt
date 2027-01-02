@@ -1,16 +1,28 @@
-P('===SUMMARY===')
-P('ADMN',n,'PERCAP',per,'SYSUNIQ',len(SH))
-pc={}
-for idx,j in adm:
- k=S(j.get('path'));pc[k]=pc.get(k,0)+1
-for k in sorted(pc):P('PATH',k,pc[k])
-for k in sorted(KWT):P('KWT',k,KWT[k])
-for k in sorted(AG):
- d=AG[k]
- P('AG',k,len(d))
- for v in sorted(d)[:60]:P('AGV',k,S(v)[:200],d[v])
-P('===DETAIL===')
-for b in BL:P(b)
-P('BLN',len(BL))
-PF('PROBE_DONE_1156085')
-PF('===END===')
+  hd='ADM L%d %s k=%s %s %s st=%s rst=%s bl=%s rbl=%s m=%s ua=%s'%(idx,ts,kind,meth,path,st,rst,bl,len(rb),model,ua)
+  parts=[hd]
+  if sy:
+   hh=hashlib.sha1(sy.encode('utf-8','replace')).hexdigest()[:10]
+   if hh in SH:
+    parts.append('SYS=same %s len=%d'%(hh,len(sy)));s2=''
+   else:
+    SH[hh]=idx;s2=sy[:600]
+    parts.append('SYS(%d) h=%s:%s'%(len(sy),hh,s2.replace(chr(10),' ')))
+  else:s2=''
+  if us:
+   uc=per-len(s2)-200
+   if uc<400:uc=400
+   if uc>900:uc=900
+   parts.append('USR(%d):%s'%(len(us),us[:uc].replace(chr(10),' ')))
+  if ot:parts.append('OTH:'+ot[:200].replace(chr(10),' '))
+  if rb:parts.append('RSP(%d):%s'%(len(rb),rb[:150].replace(chr(10),' ')))
+  if sc:
+   ks=[]
+   for k in sorted(sc):
+    v=sc[k]
+    if k.startswith('P_'):ks.append('%s=%s'%(k[2:],v))
+    elif k.startswith('U_'):ks.append('%s:%s'%(k[2:],' | '.join([S(x) for x in v[:4]])))
+    else:ks.append('%s=%s'%(k,v))
+   parts.append('KW '+' ; '.join(ks)[:400])
+  BL.append(chr(10).join(parts))
+ except Exception as e:
+  BL.append('ERR L%d %s'%(idx,S(e)))

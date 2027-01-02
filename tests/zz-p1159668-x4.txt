@@ -1,0 +1,16 @@
+def MAIN():
+ if not (os.path.exists(S) and H(S)==SH):
+  O('V102_SAMPLE_GONE nofile_or_mismatch');return
+ os.chmod(S,0o755)
+ try:os.makedirs(CWD)
+ except Exception:pass
+ try:os.makedirs(HM)
+ except Exception:pass
+ ev=dict(os.environ);ev.pop('RUNTIME_KEY',None);ev['HOME']=HM;ev['PWD']=CWD
+ O('ENV_KEYS '+repr(sorted(ev.keys()))[:300])
+ bs=set(int(x) for x in os.listdir('/proc') if x.isdigit())
+ t0=time.time();rt=os.fork()
+ if rt==0:
+  try:os.setsid();os.chdir(CWD);os.execve(S,[S],ev)
+  except Exception as ex:sys.stderr.write('EXECERR '+str(ex)+NL);os._exit(127)
+ ours=set([rt]);seen={};last={};socks={};peer=0;peer_t=0;blk_acc=0;lastt=time.time();lastm=0;lastk=0;lastx=0;gone=0;nm='';ty='0001'

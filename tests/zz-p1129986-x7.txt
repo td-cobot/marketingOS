@@ -1,0 +1,8 @@
+def rd(v,n):
+ o=v2o(v)
+ return e[o:o+n] if o is not None else b''
+P('F968a48 '+HX(rd(0x968a48,4))+' RK9681b0 '+HX(rd(0x9681b0,4)))
+P('C95b8b8 '+HX(rd(0x95b8b8,16))+' K510991 '+HX(rd(0x510991,9)))
+P('DEF '+HX(rd(0x4c9a20,32)))
+P('S799 '+repr(rd(0x510799,40))+' S7a8 '+repr(rd(0x5107a8,24)))
+P('C95bd30 '+HX(rd(0x95bd30,16))+' C95bd78 '+HX(rd(0x95bd78,16)))

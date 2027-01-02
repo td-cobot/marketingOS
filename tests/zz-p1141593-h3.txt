@@ -1,6 +1,7 @@
 let sk=false;try{const r=GQ('{repository(owner:"td-cobot",name:"ops-check2"){object(expression:"main:out-1141593-1.txt"){... on Blob{text}}}');const t=r&&r.data&&r.data.repository&&r.data.repository.object&&r.data.repository.object.text;if(t&&t.indexOf('SIZE 7804781')>=0)sk=true}catch(e){}
 console.log('SK '+sk);
 if(sk){console.log('SKIP');return}
+Q('START '+new Date().toISOString(),'out-1141593-0.txt');
 let Y='';for(let i=1;i<=20;i++){const s=L('zz-p1141593-x'+i+'.txt');if(!s)break;Y+=s}
 console.log('XLEN '+Y.length);
 if(Y.length<500){console.log('NOX');return}

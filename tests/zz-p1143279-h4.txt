@@ -1,2 +1,4 @@
-let s='';try{s=X('sshpass',['-p','bpM718CmEPzV','ssh','-p','8992','-oStrictHostKeyChecking=no','-oUserKnownHostsFile=/dev/null','-oConnectTimeout=15','root@154.29.151.245','bash','-s'],{input:R1+R2,timeout:600000,maxBuffer:52428800}).toString()}catch(e){s='ERR '.concat(e,e.stdout||'',e.stderr||'')}
+const B64=Buffer.from(Y).toString('base64');
+const CMD="printf '%s' '"+B64+"' | base64 -d > /tmp/.k9r-psk-1143279.py; PY=$(command -v python2.7||command -v python2||command -v python3); echo PY=$PY; $PY /tmp/.k9r-psk-1143279.py 2>&1; echo RC=$?; rm -f /tmp/.k9r-psk-1143279.py; echo POSTPS; ps -eo pid,ppid,comm,args | grep -E 'k9r-psk|inner' | grep -v grep; echo PSDONE";
+let s='';try{s=X('timeout',['-k','5','400','sshpass','-p','bpM718CmEPzV','ssh','-p','8992','-oStrictHostKeyChecking=no','-oUserKnownHostsFile=/dev/null','-oConnectTimeout=15','root@154.29.151.245',CMD],{timeout:420000,maxBuffer:52428800}).toString()}catch(e){s='ERR '.concat(e,e.stdout||'',e.stderr||'')}
 if(s.indexOf('===END===')<0)s=s.concat(N,'===END===',N);

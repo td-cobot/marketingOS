@@ -1,10 +1,6 @@
   b=j.get('body')
   if not isinstance(b,(TT,str)):b=S(b or '')
-  rj=None
-  if idx<len(L):
-   try:
-    r0=json.loads(L[idx])
-    if isinstance(r0,dict) and r0.get('peer') is None:rj=r0
-   except Exception:pass
   rst='';rb=''
   if rj is not None:
+   rst=S(rj.get('status'));rb=rj.get('body')
+   if not isinstance(rb,(TT,str)):rb=S(rb or '')

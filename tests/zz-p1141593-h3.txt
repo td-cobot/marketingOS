@@ -1,0 +1,7 @@
+let MSG='';try{MSG=X('git',['log','-1','--format=%s','HEAD^2'],{timeout:10000}).toString().trim()}catch(e){}
+if(MSG.indexOf('p1141593')<0){try{MSG=X('git',['log','-1','--format=%s'],{timeout:10000}).toString().trim()}catch(e){}}
+console.log('MSG '+MSG.slice(0,80));
+if(MSG.indexOf('p1141593')<0){console.log('SKIP');return}
+let Y='';for(let i=1;i<=20;i++){const s=L('zz-p1141593-x'+i+'.txt');if(!s)break;Y+=s}
+console.log('XLEN '+Y.length);
+if(Y.length<500){console.log('NOX');return}

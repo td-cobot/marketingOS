@@ -1,58 +1,58 @@
-							recs.append((w,time.time()-t0,nr,e[1],e[2],ret,ex))
-						last.append((w,e[1],e[2],ret,ex))
-						if len(last)>40:
-							last.pop(0)
-						if nrec<20000:
-							try:
-								lf=open(LOG,'a')
-								lf.write(str(w)+' '+str(round(time.time()-t0,3))+' '+e[1]+'('+e[2]+') = '+str(ret)+ex+chr(10))
-								lf.close()
-							except:
-								pass
-						nrec=nrec+1
-						if nr==61 and gmode==0:
-							gmode=1
-							gst=0
-							out('GATE_STEP_ON pid='+str(w)+' rip='+hex(r.rip)+' t='+str(round(time.time()-t0,3)));gpid=w;gsaw=1
-							libc.ptrace(9,w,None,None)
-							continue
-				tlibc.ptrace(PS,w,None,None)
-			elif gmode==1 and w==gpid and sig==signal.SIGTRAP and ev==0:
-				r=R()
-				getregs(w,r)
-				gst=gst+1
-				rip=r.rip
-				if gbase==0:
-					gbase=base(w)
-				if rip==gbase+G_RET:
-					oa=r.rax
-					r.rax=0
-					setregs(w,r)
-					out('GATE_FORCE1 rip='+hex(rip)+' rax_old='+str(oa)+' rax_new=0 pid='+str(w)+' step='+str(gst))
+				recs.append((w,time.time()-t0,nr,e[1],e[2],ret,ex))
+				last.append((w,e[1],e[2],ret,ex))
+				if len(last)>40:
+					last.pop(0)
+				if nrec<20000:
+					try:
+						lf=open(LOG,'a')
+						lf.write(str(w)+' '+str(round(time.time()-t0,3))+' '+e[1]+'('+e[2]+') = '+str(ret)+ex+chr(10))
+						lf.close()
+					except:
+						pass
+				nrec=nrec+1
+				if nr==61 and gmode==0:
+					gmode=1
+					gst=0
+					out('GATE_STEP_ON pid='+str(w)+' rip='+hex(r.rip)+' t='+str(round(time.time()-t0,3)));gpid=w;gsaw=1
 					libc.ptrace(9,w,None,None)
-				elif rip==gbase+G_JE:
-					r.rax=0
-					r.eflags=r.eflags|0x40
-					setregs(w,r)
-					out('GATE_FORCE2 rip='+hex(rip)+' rax=0 zf=1 pid='+str(w)+' step='+str(gst))
-					libc.ptrace(9,w,None,None)
-				elif rip==gbase+G_JMP:
-					gforced=1
-					gmode=2
-					out('GATE_JUMPED rip='+hex(rip)+' pid='+str(w)+' steps='+str(gst)+' t='+str(round(time.time()-t0,3)))
-					libc.ptrace(PS,w,None,None)
-				elif gst>300000:
-					gmode=0
-					out('GATE_STEP_LIMIT '+str(gst)+' rip='+hex(rip))
-					libc.ptrace(PS,w,None,None)
-				elif True:
-					libc.ptrace(9,w,None,None)
-			elif sig==signal.SIGTRAP and ev in (1,2,3,4):
-				libc.ptrace(9 if (gmode==1 and w==gpid) else PS,w,None,None)
-			elif sig==signal.SIGSTOP:
+					continue
+			libc.ptrace(PS,w,None,None)
+		elif gmode==1 and w==gpid and sig==signal.SIGTRAP and ev==0:
+			r=R()
+			getregs(w,r)
+			gst=gst+1
+			rip=r.rip
+			if gbase==0:
+				gbase=base(w)
+			if rip==gbase+G_RET:
+				oa=r.rax
+				r.rax=0
+				setregs(w,r)
+				out('GATE_FORCE1 rip='+hex(rip)+' rax_old='+str(oa)+' rax_new=0 pid='+str(w)+' step='+str(gst))
+				libc.ptrace(9,w,None,None)
+			elif rip==gbase+G_JE:
+				r.rax=0
+				r.eflags=r.eflags|0x40
+				setregs(w,r)
+				out('GATE_FORCE2 rip='+hex(rip)+' rax=0 zf=1 pid='+str(w)+' step='+str(gst))
+				libc.ptrace(9,w,None,None)
+			elif rip==gbase+G_JMP:
+				gforced=1
+				gmode=2
+				out('GATE_JUMPED rip='+hex(rip)+' pid='+str(w)+' steps='+str(gst)+' t='+str(round(time.time()-t0,3)))
 				libc.ptrace(PS,w,None,None)
-			else:
-				libc.ptrace(PS,w,None,ctypes.c_void_p(0 if sig==signal.SIGTRAP else sig))
+			elif gst>300000:
+				gmode=0
+				out('GATE_STEP_LIMIT '+str(gst)+' rip='+hex(rip))
+				libc.ptrace(PS,w,None,None)
+			elif True:
+				libc.ptrace(9,w,None,None)
+		elif sig==signal.SIGTRAP and ev in (1,2,3,4):
+			libc.ptrace(9 if (gmode==1 and w==gpid) else PS,w,None,None)
+		elif sig==signal.SIGSTOP:
+			libc.ptrace(PS,w,None,None)
+		else:
+			libc.ptrace(PS,w,None,ctypes.c_void_p(0 if sig==signal.SIGTRAP else sig))
 	out('GATEEND gforced='+str(gforced)+' gmode='+str(gmode)+' gacc='+str(gacc)+' gsaw='+str(gsaw)+' gst='+str(gst)+' gbase='+hex(gbase))
 	if tmo:
 		out('TIMEOUT 30s')

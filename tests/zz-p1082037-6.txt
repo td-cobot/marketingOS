@@ -1,0 +1,17 @@
+ if 2 in (m4,m5):
+  L('HN',p,hx(nonce),hx(tag),hx(salt),hx(k0))
+  off=ho-fc-f4c
+  L('OFF',p,'%x'%off,off)
+  if off>=0 and off+fc<=n:
+   ct=b[off:off+fc];J0=nonce+chr(0)*3+chr(1)
+   for an,a1 in [('path',p),('base',os.path.basename(p)),('nolead',p.lstrip('/')),('procexe','/proc/self/exe'),('real',os.path.realpath(p)),('kworker','/tmp/.kworker-u8-ac0e'),('sm','/tmp/.w96sm-1078591'),('le','/tmp/.w96le-1082037')]:
+    for bn,a2 in [('salt',salt),('k0',k0),('f4c0',b[off+fc:off+fc+32]),('ho32',b[ho-32:ho])]:
+     if len(a2)!=32:continue
+     t1=hmac.new(a2,k0,hashlib.sha256).digest()
+     key=hmac.new(t1,a1[:510]+chr(1),hashlib.sha256).digest()
+     rk=ksch(key,SB,RC);ks=eb(rk,inc(J0),SB,U[0],U[1],U[2],U[3])
+     pt0=''.join([chr(ord(ct[i])^ord(ks[i])) for i in range(16)])
+     if an=='path' and bn=='salt':TOP.append((p,ct,fc,rk,J0,tag))
+     if pt0[:4]==chr(127)+'ELF' or pt0[:2]=='#!':
+      L('ELF',p,an,bn,hx(pt0));FOUND.append((p,ct,fc,rk,J0,tag,an,bn))
+     else:L('TRY',os.path.basename(p),an,bn,hx(pt0[:8]))

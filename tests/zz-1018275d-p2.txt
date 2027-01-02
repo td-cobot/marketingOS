@@ -1,0 +1,37 @@
+def main():
+ T=''
+ B=''
+ data=''
+ base={}
+ rnd=''.join(random.choice(string.ascii_lowercase+string.digits) for _ in range(8))
+ T='/tmp/.k9s'+rnd
+ sh('mkdir -p '+T)
+ L('TAG','1018275e')
+ L('TS',time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()))
+ for nm in BL:
+  z,h=fs(nm);base[nm]=(z,h)
+ L('BASE_LT',sh('ss -ltnp | grep -E '+Q+':(18090|443) '+Q+' | head -10').strip()[:300])
+ cand=sh('find / -xdev -maxdepth 6 -type f -size 7804806c 2>/dev/null | head -20',200).strip().split(chr(10))
+ L('CAND_N',len(cand))
+ B=''
+ for p in cand:
+  p=p.strip()
+  if not p: continue
+  z,h=fs(p)
+  m=''
+  try:
+   f=open(p,'rb');m=f.read(4);f.close()
+  except Exception as e:
+   m='ERR'
+  L('C',p,z,h,m.encode('hex'))
+  if not B and m==chr(127)+'ELF':
+   B=p
+ if not B:
+  L('NO_SAMPLE',1)
+  shutil.rmtree(T,ignore_errors=True)
+  L('TMP_GONE',0 if os.path.exists(T) else 1)
+  E()
+ L('B',B)
+ data=open(B,'rb').read()
+ L('DSZ',len(data),data[:4].encode('hex'))
+ L('TOOLS',sh('for x in objdump od hexdump readelf strings; do command -v $x || echo NO-$x; done').strip()[:300])

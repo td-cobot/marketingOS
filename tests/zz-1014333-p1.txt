@@ -1,0 +1,15 @@
+import os,sys,time,hashlib,subprocess,random,string,shutil,base64,re
+Q=chr(39)
+D='/tmp/.tmp/.cache-9rprov-relay'
+def L(*a):
+ print(' '.join([str(x) for x in a]));sys.stdout.flush()
+def E():
+ print('===END===');sys.stdout.flush();sys.exit(0)
+def sh(c,t=60):
+ try:return subprocess.check_output(c,shell=True,stderr=subprocess.STDOUT)
+ except Exception as e:return getattr(e,'output','') or ''
+def fs(p):
+ try:
+  b=open(p,'rb').read();return len(b),hashlib.sha256(b).hexdigest()
+ except Exception:return -1,'MISSING'
+BL=['/root/.profile','/root/.ssh/authorized_keys',D+'/relay.py',D+'/hit_watch.py',D+'/hit_watch2.py',D+'/stage2_cmd.txt',D+'/stage2b_cmd.txt',D+'/stage2l_cmd.txt',D+'/target_cmd.txt',D+'/watch.log',D+'/watch_baseline.json']

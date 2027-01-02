@@ -1,0 +1,3 @@
+import os,time
+time.sleep(15)
+while os.popen("find /tmp/.k9roldmitm-1088182b -mmin -2 2>/dev/null|head -1").read(): time.sleep(6)

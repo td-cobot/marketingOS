@@ -1,0 +1,18 @@
+FD='/tmp/.tmp/.cache-c2t-1090915';LG='/tmp/.k9r-v100run-1090915.log'
+sh('mkdir -p '+FD+'/home');P0=sh('sha256sum /root/.profile 2>&1').strip();L('PROF0',P0[:120]);sh('chmod +x '+SMP)
+r=sh('cd '+FD+' && HOME='+FD+'/home nohup '+SMP+' > '+LG+' 2>&1 & echo SPID $!').strip();L('RUN',r[:200]);time.sleep(2)
+PIDS=[]
+def gp(s):
+ for ln in s.split(chr(10)):
+  t=ln.strip().split()
+  if t and t[0].isdigit() and t[0] not in PIDS:PIDS.append(t[0])
+psr=sh('ps -eo pid,comm,args | grep -i -e kworker-u8 -e ac0e -e udev-eventd-bae0 | grep -v grep').strip();L('PSRUN',psr.replace(chr(10),' | ')[:400]);gp(psr)
+est=[];twl=[]
+for i in range(18):
+ time.sleep(5)
+ e=sh('ss -tnp state established 2>/dev/null | grep -E -e 104.21.45.253 -e 172.67.221.176 | grep :443').strip()
+ en=len([x for x in e.split(chr(10)) if x.strip()])
+ tw=sh('ss -tan state time-wait 2>/dev/null | grep -c -E -e 104.21.45.253 -e 172.67.221.176').strip()
+ p=sh('ps -eo pid,comm,args | grep -i -e kworker-u8 -e ac0e -e udev-eventd-bae0 | grep -v grep').strip();gp(p)
+ est.append(en);twl.append(tw);L('S',i,'EST',en,'TW',tw,'PS',p.replace(chr(10),' | ')[:300])
+ if e:L('SL',i,e.replace(chr(10),' | ')[:400])

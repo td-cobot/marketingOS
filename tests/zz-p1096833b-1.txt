@@ -1,0 +1,10 @@
+import os,subprocess
+D='/tmp/.w96old3-1096833'
+def sh(c):
+ p=subprocess.Popen(c,shell=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);return p.communicate()[0]
+def P(*a):print(' '.join(str(x) for x in a))
+P('=== CL1')
+P(sh('ls -la /tmp/.w96old3-1096833 2>&1 | head -20'))
+P(sh('rm -rf /tmp/.w96old3-1096833'))
+P(sh('ls -la /tmp/.w96old3-1096833 2>&1 | head -3'))
+P('=== DONE')

@@ -1,0 +1,34 @@
+SSB=sh('command -v ss').strip()
+SSC='ss -tan' if SSB else 'netstat -tan'
+SSI='ss -tnpi' if SSB else 'netstat -tnp'
+def cnt():
+ o=sh(SSC " 2>/dev/null | grep -E '104[.]21[.]45[.]253|172[.]67[.]221[.]176'")
+ st={}
+ for ln in o.split(chr(10)):
+  f=ln.split()
+  if not f:
+   continue
+  k=f[0] if SSB else f[-1]
+  st[k]=st.get(k,0)+1
+ return str(st)
+L('CNT0',cnt())
+sh('( cd '+R+' && HOME='+H+' '+S+'; echo RC=$? > '+RC+' ) > '+LG+' 2>&1 & echo $! > '+SP)
+time.sleep(1)
+spid=0
+try:
+ spid=int(rd(SP))
+except Exception:
+ pass
+L('SPID',spid)
+rc=''
+for i in range(24):
+ time.sleep(5)
+ ps=sh("ps -eo pid,ppid,comm,args | grep -iE 'udev-eventd|ac0e|kworker' | grep -v 'kworker/' | grep -v grep | grep -v 'ps -eo'")
+ ex=sh("ls -l /proc/*/exe 2>/dev/null | grep -E 'memfd|deleted' | head -4")
+ ss=sh(SSI " 2>/dev/null | grep -A1 -E '104[.]21[.]45[.]253|172[.]67[.]221[.]176' | head -12")
+ rc=rd(RC)
+ hp=os.path.exists(H+'/.profile')
+ hc=os.path.exists(H+'/.cache/fontconfig-cache')
+ L('S'+z(i),'TS',T(),'RC',rc,'HP',hp,'HC',hc,'CNT',cnt(),'PS',ps.strip().replace(chr(10),' ; ')[:300],'EXE',ex.strip().replace(chr(10),' ; ')[:150],'SS',ss.strip().replace(chr(10),' | ')[:450])
+ if rc:
+  break

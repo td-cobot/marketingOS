@@ -1,0 +1,5 @@
+try:
+ L('V100','CL',sh('rm -rf /tmp/.w100psk-1101416; ls -la /tmp/.w100psk-1101416 2>&1; ls -d /tmp/.w100psk-* 2>&1'))
+except Exception as e:
+ L('V100ERR4',repr(e))
+L('V100DONE4')

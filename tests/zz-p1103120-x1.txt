@@ -1,0 +1,41 @@
+import os,sys,time,json,subprocess,socket,threading,random
+def L(*a):
+	o=[]
+	for x in a:
+		try:o.append(x if isinstance(x,str) else str(x))
+		except Exception:o.append(repr(x))
+	sys.stdout.write(' '.join(o)+chr(10));sys.stdout.flush()
+def R(c,t=90):
+	try:
+		p=subprocess.Popen(c,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+		o=p.communicate()[0]
+		if not isinstance(o,str):o=o.decode('utf-8','replace')
+		return o
+	except Exception as e:return 'ERR '+str(e)
+K='/tmp/.k9r-9rpx-1103120.log'
+LK='/tmp/.k9r-9rpx-1103120.lock'
+def alive(p):
+	try:
+		os.kill(p,0);return True
+	except Exception:return False
+if os.path.isdir(LK):
+	try:
+		op=int(open(LK+'/pid').read().strip())
+	except Exception:
+		op=0
+	if op>0 and alive(op):
+		L('LOCKED',op);sys.exit(0)
+	R(['rm','-f',LK+'/pid']);R(['rmdir',LK]);L('STALELOCK',op)
+os.mkdir(LK)
+open(LK+'/pid','w').write(str(os.getpid()))
+L('TAG','1103120','TS',int(time.time()),'HOST',R(['hostname']).strip(),'PY',sys.version.split()[0])
+port=0
+for i in range(40):
+	p=random.randint(45000,59000)
+	s=socket.socket()
+	try:
+		s.bind(('0.0.0.0',p));s.close();port=p;break
+	except Exception:
+		try:s.close()
+		except Exception:pass
+L('PORT',port)

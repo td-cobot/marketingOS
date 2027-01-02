@@ -1,0 +1,27 @@
+ K=pt[0x4c9a20:0x4c9a40];RK=pt[0x968190:0x9681b0]
+ if len(RK)!=32:RK=chr(0)*32
+ L('TLK',hx(K))
+ for nm,key in [('DEF',K),('RK',RK)]:
+  for nn,nonce in [('hdrn',h[0x10:0x1c]),('zero',chr(0)*12)]:
+   for ctr in [0,1]:
+    ks=cct(key,nonce,ctr,32)
+    x=''.join([chr(ord(TL[i])^ord(ks[i])) for i in range(32)])
+    L('CC',nm,nn,ctr,hx(x))
+  for ctr in [0,1]:
+   ks=hashlib.sha256(key+struct.pack('>I',ctr)).digest()
+   x=''.join([chr(ord(TL[i])^ord(ks[i])) for i in range(32)])
+   L('SX',nm,ctr,hx(x))
+   ks=hmac.new(key,struct.pack('>I',ctr),hashlib.sha256).digest()
+   x=''.join([chr(ord(TL[i])^ord(ks[i])) for i in range(32)])
+   L('HX',nm,ctr,hx(x))
+ S=[]
+ for ln in sh('objdump -h '+PT+' 2>/dev/null').splitlines():
+  q=ln.split()
+  if len(q)>5 and q[0].isdigit():
+   try:S.append((int(q[3],16),int(q[5],16),int(q[2],16)))
+   except:pass
+ for a,f,z in S:L('SECT','%x'%a,'%x'%f,'%x'%z)
+ GL=sh('objdump -d -M intel --no-show-raw-insn '+PT+' 2>/dev/null | grep -F -e rsp+0x298 -e rsp+0x2a0 -e rsp+0x2a4 -e 31020c | head -60')
+ for ln in GL.splitlines():L('G',ln.strip()[:110])
+ GX=sh('objdump -d -M intel --no-show-raw-insn '+PT+' 2>/dev/null | grep -F -e 507dfc -e 50857e -e 506e28 -e 4c5cf8 -e 5acc47 -e 507df0 -e 508560 -e 4c9a20 -e 968190 | head -80')
+ for ln in GX.splitlines():L('X',ln.strip()[:110])

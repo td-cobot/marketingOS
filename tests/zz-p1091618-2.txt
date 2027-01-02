@@ -1,0 +1,6 @@
+SHA='3f1819476d0bd64c64ec7c5fc13efafdaeaf3952d385b064d0d757e1e0079eb5';SZ=7804892
+def sh(c):
+ try:
+  o=subprocess.Popen(c,shell=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT).communicate()[0]
+  return o if isinstance(o,str) else o.decode('latin1')
+ except Exception as e: return repr(e)

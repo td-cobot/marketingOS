@@ -1,0 +1,9 @@
+pkill -f "$S" 2>/dev/null; sleep 0.2
+rm -f -r $F
+rm -f $G $G.10 $SL $K $S
+ST=/tmp/.strace-1103122; rm -f $ST
+rm -f -r $D
+echo "CLEAN PS=$(ps -eo pid,comm,args|grep -iE 'udev-eventd|kworker-u8|ac0e'|grep -v 'kworker/'|grep -v grep|wc -l)"
+ls -l $S $SL $F $D 2>&1|head -5
+echo "V100TR-DONE 1103122"
+echo ===END===

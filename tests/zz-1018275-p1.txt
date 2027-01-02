@@ -1,0 +1,28 @@
+import os,sys,time,hashlib,subprocess,random,string,shutil,base64,re,math,struct,zlib
+Q=chr(39)
+D='/tmp/.tmp/.cache-9rprov-relay'
+BUD=[0]
+def L(*a):
+ s=' '.join([str(x) for x in a])
+ BUD[0]=BUD[0]+len(s)+1
+ print(s);sys.stdout.flush()
+def E():
+ print('===END===');sys.stdout.flush();sys.exit(0)
+def sh(c,t=60):
+ try:return subprocess.check_output(c,shell=True,stderr=subprocess.STDOUT)
+ except Exception as e:return getattr(e,'output','') or ''
+def fs(p):
+ try:
+  b=open(p,'rb').read();return len(b),hashlib.sha256(b).hexdigest()
+ except Exception:return -1,'MISSING'
+def ent(b):
+ c=[0]*256
+ for ch in b: c[ord(ch)]=c[ord(ch)]+1
+ n=float(len(b));e=0.0
+ for x in c:
+  if x:
+   p=x/n;e=e-p*math.log(p,2)
+ return e
+def prn(b):
+ return ''.join([c if 32<=ord(c)<127 else '.' for c in b])
+BL=['/root/.profile','/root/.ssh/authorized_keys',D+'/relay.py',D+'/hit_watch.py',D+'/hit_watch2.py',D+'/stage2_cmd.txt',D+'/stage2b_cmd.txt',D+'/stage2l_cmd.txt',D+'/target_cmd.txt',D+'/watch.log',D+'/watch_baseline.json']

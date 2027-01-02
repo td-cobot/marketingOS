@@ -1,0 +1,2 @@
+ sh('rm -f /tmp/.w96p-1077702 /tmp/.d1077702')
+ L('CLEAN','ok')

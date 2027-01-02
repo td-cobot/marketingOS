@@ -1,0 +1,32 @@
+import struct
+def hx(b): return ''.join('%02x'%ord(c) for c in b)
+def v2o(x):
+	phoff=struct.unpack('<Q',pt[0x20:0x28])[0]
+	phentsize=struct.unpack('<H',pt[0x36:0x38])[0]
+	phnum=struct.unpack('<H',pt[0x38:0x3a])[0]
+	for i in range(phnum):
+		o=phoff+i*phentsize
+		p=struct.unpack('<IIQQQQQQ',pt[o:o+56])
+		if p[0]==1 and p[3]<=x<p[3]+p[5]:
+			return p[2]+(x-p[3])
+	return None
+o=v2o(0x918660)
+L('V2O',hex(o) if o else 'NONE')
+if o: L('HX1',hx(pt[o:o+0xc0]))
+o2=v2o(0x918668)
+if o2:
+	for i in range(0,0xd8,8):
+		L('P',hex(0x918668+i),hex(struct.unpack('<Q',pt[o2+i:o2+i+8])[0]))
+e_shoff=struct.unpack('<Q',pt[0x28:0x30])[0]
+e_shentsize=struct.unpack('<H',pt[0x3a:0x3c])[0]
+e_shnum=struct.unpack('<H',pt[0x3c:0x3e])[0]
+e_shstrndx=struct.unpack('<H',pt[0x3e:0x40])[0]
+sh=[]
+for i in range(e_shnum):
+	o=e_shoff+i*e_shentsize
+	sh.append(struct.unpack('<IIQQQQIIQQ',pt[o:o+64]))
+stroff=sh[e_shstrndx][4]
+for i,s in enumerate(sh):
+	nm=pt[stroff+s[0]:].split('\0')[0]
+	L('S',i,nm,hex(s[3]),hex(s[4]),hex(s[5]),hex(s[2]))
+L('===END1620E===')

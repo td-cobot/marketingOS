@@ -1,0 +1,11 @@
+mx=0;c=0
+for x in est:
+ if x>=1:c+=1;mx=max(mx,c)
+ else:c=0
+L('SUSTAIN','YES' if mx>=12 else 'NO','MAXCONS',mx,'N',len(est),'HIST',','.join(map(str,est)),'TWH',','.join(twl))
+lgs=sh('stat -c %s '+LG+' 2>/dev/null').strip();L('LOGSZ',lgs)
+if lgs and lgs!='0':L('LOG',sh('head -c 800 '+LG).strip()[:800])
+L('HOMEART',sh('ls -la '+FD+'/home 2>&1 | head -20').strip()[:400])
+L('PROFART',sh('head -c 400 '+FD+'/home/.profile 2>&1').strip()[:400])
+m=sh('curl -s -m 15 -o /dev/null -w %{http_code} https://ddoo.tmptmptmpdd222.com:8443/api/v1/agents 2>&1').strip();L('MGMT',m)
+L('PIDS',','.join(PIDS))

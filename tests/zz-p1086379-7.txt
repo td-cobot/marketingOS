@@ -1,0 +1,23 @@
+ def D(o,n,name):
+  bb=pt[o:o+n]
+  L('D',name,hex(o),hx(bb),''.join([ch if 32<=ord(ch)<127 else '.' for ch in bb]))
+ D(0x4c9a20,32,'DEFAULT');D(0x968190,32,'RKGLB');D(0x9681b0,8,'RKFLG')
+ D(0x5adb6f,16,'ENVNM')
+ D(0x4c320c,8,'N1');D(0x4c3188,8,'N2');D(0x4c316c,8,'N3');D(0x508099,8,'N4');D(0x5089c7,8,'N5')
+ D(0x5106e6,8,'RUNTIME');D(0x510799,0x30,'MSG1');D(0x5107c3,0x40,'MSG2')
+ D(0x507df0,0x70,'STAB1');D(0x508560,0x60,'STAB2')
+ D(0x506e20,0x30,'C2S');D(0x4c5cf0,0x30,'SNIS');D(0x5acc40,0x50,'SLZ')
+ D(0x5ac040,0x90,'FLD')
+ def dd(o,n,tag):
+  L('DD',tag,hex(o),hex(n))
+  for i in range(0,n,64):
+   bb=pt[o+i:o+i+64]
+   L('S',hex(o+i),''.join([ch if 32<=ord(ch)<127 else '.' for ch in bb]))
+ dd(0x507d80,0x200,'EMTAB');dd(0x508540,0x100,'CFTAB')
+ f4c=u32(h,0x4c)
+ L('HD',hx(h[:0x50]))
+ TL=b[ho-f4c:ho]
+ L('TL',f4c,hex(ho-f4c),hx(TL[:64]))
+ L('TLF',hx(TL))
+ for k in ['expand 32-byte k','chacha','poly1305','aes','gcm','hkdf','HMAC','sha256']:
+  L('K',k,pt.find(k))

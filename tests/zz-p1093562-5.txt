@@ -1,0 +1,6 @@
+if V96:
+ l9=od(V96[0]).splitlines()
+ L('D96N',len(l9))
+ for x in l9:
+  a=ad(x)
+  if a>=0 and 0x2800<=a<0x2c00:L('R96',x[:110])

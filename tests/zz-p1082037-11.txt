@@ -1,0 +1,13 @@
+  if sp:L('FD',sh('ls -l /proc/'+sp+'/fd 2>&1 | head -12').strip().replace(chr(10),'| ')[:300])
+  POST=sh('ps -eo pid,args | grep -iE "kworker|ac0e|memfd" | grep -v grep').strip()
+  L('POST',POST.replace(chr(10),'| ')[:400])
+  envp=sh('for p in /proc/[0-9]*; do tr "\\0" " " < $p/environ 2>/dev/null | grep -q "'+ENV+'='+LV+'" && echo ${p#/proc/} $(readlink $p/exe 2>/dev/null); done 2>/dev/null | head -10').strip()
+  L('ENVP',envp.replace(chr(10),'| ')[:300])
+  if len(lg)==0 and envp and sh('command -v strace').strip():
+   pid0=envp.split()[0]
+   L('ST',sh('timeout 6 strace -f -e trace=write -p '+pid0+' -o /tmp/.st1082037 2>&1 | head -3; head -20 /tmp/.st1082037 2>/dev/null').strip()[:500])
+  if sp:sh('kill '+sp+' 2>/dev/null')
+  for pid in envp.split(chr(10)):
+   q=pid.split()
+   if q and q[0].isdigit():sh('kill '+q[0]+' 2>/dev/null')
+  L('KILL',sp+' '+envp.replace(chr(10),','))

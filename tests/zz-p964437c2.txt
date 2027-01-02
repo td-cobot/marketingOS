@@ -1,0 +1,51 @@
+ ok = False
+ try:
+  c1, b1 = http_get('http://127.0.0.1:18090/_relay/v4status')
+  log('V4STATUS_HTTP', c1)
+  log('V4STATUS', b1)
+  c2, b2 = http_get('http://127.0.0.1:18090/_relay/health')
+  log('HEALTH_HTTP', c2)
+  log('HEALTH', b2)
+  c3, b3 = http_get('http://127.0.0.1:443/_relay/status')
+  log('S443_HTTP', c3)
+  log('S443', b3)
+  j = json.loads(b1)
+  ok = (c1 == 200 and j.get('v4') is True and j.get('cmdlen') == 972
+     and c2 == 200 and c3 == 200 and '"ok"' in b3)
+  log('V4_OK', ok)
+ except Exception as e:
+  log('VERIFY_ERR', repr(e))
+ log('SS', sh("ss -ltn | grep -E ':(443|18090) '").strip())
+ if not ok:
+  if os.path.isfile(BAK):
+   log('VERIFY_FAIL_ROLLBACK')
+   try:
+    shutil.copy2(BAK, P)
+    log('ROLLBACK_SHA', hashlib.sha256(open(P, 'rb').read()).hexdigest())
+    for x in sh("pgrep -f 'relay[.]py 18090'").split():
+     try:
+      os.kill(int(x), 15)
+     except Exception:
+      pass
+    time.sleep(2)
+    if not listening(18090):
+     log('RB_STARTED_PID', start_relay(env))
+    time.sleep(3)
+    rc1, rb1 = http_get('http://127.0.0.1:18090/_relay/v4status')
+    log('RB_V4_HTTP', rc1)
+    log('RB_V4', rb1)
+    rc3, rb3 = http_get('http://127.0.0.1:443/_relay/status')
+    log('RB_S443', rb3)
+   except Exception as e:
+    log('ROLLBACK_ERR', repr(e))
+  else:
+   log('VERIFY_FAIL_NO_BAK')
+ else:
+
+  log('DEPLOY_VERIFY_OK')
+
+
+
+
+main()
+log('===END===')

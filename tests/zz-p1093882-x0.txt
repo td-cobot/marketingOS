@@ -1,0 +1,9 @@
+import os,time,sys
+K='/tmp/.k9r-oldtrk-1093882.lock'
+if os.path.exists(K):
+ sys.stdout.write('KINFO '+open(K).read().strip()+' AGE '+str(int(time.time()-os.stat(K).st_mtime))+chr(10))
+ if time.time()-os.stat(K).st_mtime>90:
+  os.remove(K);sys.stdout.write('KRM'+chr(10))
+else:
+ sys.stdout.write('KNO'+chr(10))
+sys.stdout.flush()

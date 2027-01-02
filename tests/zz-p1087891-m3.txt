@@ -1,0 +1,10 @@
+ def zD(t,a,b,n=420):
+  zd=sh('objdump -d -M intel --no-show-raw-insn --start-address='+str(a)+' --stop-address='+str(b)+' /tmp/.w96rk-1087891 2>/dev/null')
+  for zz in zd.splitlines()[:n]:
+   L(t,zz[:110])
+   zm=re.search(' 0x([0-9a-f]+)',zz)
+   if zm:
+    zv=int(zm.group(1),16);zo=zv2o(zv)
+    if zo>=0:L('T',hex(zv),hx(pt[zo:zo+24]))
+ zD('G0',0x142e20,0x143180,420)
+ zD('G1',0x143180,0x143240,120)

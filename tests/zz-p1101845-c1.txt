@@ -1,0 +1,25 @@
+function CAND(o){
+const cr=process.getBuiltinModule('node:crypto');
+const g1=re=>{const m=o.match(re);return m?m[1]:''};
+const th=g1(/^W100 TLHEX ([0-9a-f]+)$/m);
+if(!th)return 'NOCAND';
+const tl=Buffer.from(th,'hex');
+const k0h=g1(/^W100 K0 ([0-9a-f]+)$/m);
+const k0=Buffer.from(k0h,'hex');
+const hn=Buffer.from(g1(/^W100 NC ([0-9a-f]+)$/m),'hex');
+const sh=x=>cr.createHash('sha256').update(x).digest();
+const ks={k0:k0,h1:Buffer.from(k0h.slice(0,32),'ascii'),h2:Buffer.from(k0h.slice(32),'ascii'),sh1:sh(Buffer.from(k0h,'ascii')),sh2:sh(k0)};
+const ns={z:Buffer.alloc(12),hdr:hn,a:k0.subarray(0,12),b:k0.subarray(20,32),t0:tl.subarray(0,12),t16:tl.subarray(16,28)};
+const ls={end:[tl.subarray(0,tl.length-16),tl.subarray(tl.length-16)],head:[tl.subarray(16),tl.subarray(0,16)],n12:[tl.subarray(12,tl.length-16),tl.subarray(tl.length-16)]};
+const R=[];
+for(const kn in ks){const kv=ks[kn];if(kv.length!==32)continue;
+for(const nn in ns){const nv=ns[nn];if(nv.length!==12)continue;
+for(const ln in ls){const ct=ls[ln][0],tg=ls[ln][1];
+for(const alg of ['aes-256-gcm','chacha20-poly1305']){
+try{const d=cr.createDecipheriv(alg,kv,nv,{authTagLength:16});d.setAuthTag(tg);
+const p=Buffer.concat([d.update(ct),d.final()]);
+R.push('HIT '+alg+' '+kn+' '+nn+' '+ln+' len='+p.length+' hex='+p.subarray(0,48).toString('hex')+' asc='+p.subarray(0,48).toString('latin1').replace(/[^ -~]/g,'.'));
+}catch(e){}
+}}}}
+return R.length?R.join(String.fromCharCode(10)):'NOHIT';
+}

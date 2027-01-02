@@ -1,0 +1,24 @@
+print '===A2013==='
+for i in range(len(L)):
+ j=g(L[i]);ts=j.get('ts') or ''
+ if j.get('method')=='POST' and '2026-12-31T20:13:20'<=ts<='2026-12-31T20:13:55':
+  s=bd(j);u=ua(j);m=md(s);x=g(s);c,seq=cs(x)
+  r=x.get('request') if isinstance(x,dict) and isinstance(x.get('request'),dict) else {}
+  print 'Q',i,ts,j.get('peer'),j.get('path'),'len',len(s),'ua',u[:44],'m',m
+  print 'Q2 sid',unicode(r.get('sessionId')),'cont',c,'seq',seq,'fr',s.count('functionResponse'),'fr2',s.count('function_response'),'tools',('tools' in r),'tcfg',('toolConfig' in r),'sysi',('systemInstruction' in r)
+  q,jj=rsp(i)
+  if q>=0:
+   rb=bd(jj)
+   print 'R',q,jj.get('ts'),jj.get('path'),'ST',jj.get('status'),'LEN',len(rb),'SSE',('data:' in rb)
+   print 'RC fc',rb.count('functionCall'),'rc',rb.count('run_command'),'wh',rb.count('webhookinbox'),'ob',rb.count('obs9c4e2b'),'tsig',rb.count('thoughtSignature'),'fin',rb.count('finishReason'),'cwd',rb.count('Cwd'),'cl',rb.count('CommandLine')
+   for it in fcs(rb):
+    if it[0]=='fin':print 'FIN',it[1]
+    else:
+     f=it[1];a=f.get('args') if isinstance(f.get('args'),dict) else {}
+     cl=a.get('CommandLine') or ''
+     print 'FC',f.get('name'),'akeys',','.join(sorted(a.keys())),'clen',len(cl),'wh',('webhookinbox' in cl),'ob',('obs9c4e2b' in cl),'cwd',unicode(a.get('Cwd')),'tsig',it[2]
+     print 'FCSNIP',unicode(cl[:160]).replace(N,' ')
+   p=rb.find('usageMetadata')
+   if p>=0:print 'UM',unicode(rb[p:p+260]).replace(N,' ')
+   if rb.find('functionCall')<0:print 'RHEAD',unicode(rb[:300]).replace(N,' ')
+  else:print 'R_NONE'

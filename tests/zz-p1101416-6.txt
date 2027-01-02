@@ -1,0 +1,10 @@
+ L('V100','XREFN',len(hits))
+ for ln,nm,s in hits[:80]:L('V100','XREF',nm,ln,s)
+ for ln,nm,s in hits[:10]:
+  L('V100','XC',nm,ln)
+  for x in ctx[ln]:L('V100','Xl',x)
+  L('V100','Xh',s)
+ for v,nm in TV.items():
+  if not any(h[1]==nm for h in hits):
+   g=sh('grep -m 10 -n %x '%v+' '+D+'/d.txt')
+   L('V100','GR',nm,'%x'%v,g[:600])

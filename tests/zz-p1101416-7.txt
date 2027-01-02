@@ -1,0 +1,6 @@
+ iv=binascii.unhexlify('6a09e667bb67ae853c6ef372a54ff53a510e527f9b05688c1f83d9ab5be0cd19')
+ kk=binascii.unhexlify('428a2f9871374491b5c0fbcfe9b5dba3')
+ for nm,bb in [('sha256iv',iv),('sha256k',kk)]:
+  i=pt.find(bb)
+  L('V100','CONST',nm,'%x'%i,('%x'%o2v(i)) if i>=0 else '-')
+ KW=re.compile('wss?://|https?://|:2083|:443|:8443|[.]com|[.]id|[.]net|[.]io|sni|SNI|certificate|unknown_ca|dns|DNS|resolve|refused|timed out|RUNTIME_KEY|DEFAULT|EMBEDDED|embedded|config|Config|[.]json|/proc|environ|HOME|USER|TLANG|argv|stdin|psk|PSK|handshake|Handshake|mismatch|invalid|abort|exit|fail|Fail|error|Error|panic|assert|tungstenite|rustls|webpki|openssl|http|Host|host|xxad|ddoo|tmptmp')

@@ -1,0 +1,28 @@
+t0=time.time();seen=''
+for i in range(12):
+	time.sleep(5)
+	try:cur=open(K).read()
+	except Exception:cur=''
+	if cur!=seen:
+		seen=cur;L('OBS',int(time.time()-t0),'LOG',cur.replace(chr(10),' ; ')[:1500])
+	if i>=6 and ('CONNECT' in cur or 'HTTP ' in cur):break
+L('OBSEND',int(time.time()-t0),'LOGLEN',len(seen))
+time.sleep(6)
+def rv(k,d):
+	v=o0.get(k,'MISS')
+	return d if v=='MISS' else v
+body2=json.dumps({'outboundProxyEnabled':rv('outboundProxyEnabled',False),'outboundProxyUrl':rv('outboundProxyUrl',''),'outboundNoProxy':rv('outboundNoProxy','')})
+p2=C(['-X','PATCH','-H','Content-Type: application/json','--data-binary',body2,B+'/api/settings'])
+j2=J(p2)
+L('PATCH2','LEN',len(p2),'VAL',S3(j2) if j2 else p2[:300])
+time.sleep(6)
+g2=C([B+'/api/settings'])
+L('SET2','LEN',len(g2),'VAL',S3(J(g2)))
+try:LOG.close()
+except Exception:pass
+try:SRV.close()
+except Exception:pass
+R(['rm','-f',K]);R(['rm','-f',LK+'/pid']);R(['rmdir',LK])
+time.sleep(1)
+L('CLEAN','SS',R(['ss','-lnt']).count(':'+str(port)+' '),'LOGEX',os.path.exists(K),'PS',R(['ps','-eo','args']).count('k9r-9rpx-1103120'))
+L('DONE',int(time.time()))

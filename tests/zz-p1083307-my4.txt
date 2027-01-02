@@ -1,0 +1,14 @@
+ def dc0(ct0,key,c0):
+  rk2=ksch(key,SB,RC);c=c0;o=[]
+  for i in range(0,len(ct0),16):
+   c=inc(c);ks=eb(rk2,c,SB,U[0],U[1],U[2],U[3]);blk=ct0[i:i+16];m=len(blk)
+   if m<16:blk+=chr(0)*(16-m)
+   x=struct.unpack('<IIII',blk);y=struct.unpack('<IIII',ks)
+   o.append(struct.pack('<IIII',x[0]^y[0],x[1]^y[1],x[2]^y[2],x[3]^y[3])[:m])
+  return ''.join(o)
+ t1=hmac.new(salt,k0,hashlib.sha256).digest()
+ ky=hmac.new(t1,p[:510]+chr(1),hashlib.sha256).digest()
+ K=[('ovky',ky),('ovrk',hmac.new(t1,'RUNTIME_KEY'+chr(1),hashlib.sha256).digest()),('ovdf',hmac.new(t1,'DEFAULT'+chr(1),hashlib.sha256).digest()),('hmk0',hmac.new(k0,'RUNTIME_KEY',hashlib.sha256).digest()),('hmsl',hmac.new(salt,'RUNTIME_KEY',hashlib.sha256).digest()),('shr',hashlib.sha256('RUNTIME_KEY').digest()),('shd',hashlib.sha256('DEFAULT').digest())]
+ for nm,k in K:
+  for jn,c0 in [('a',J0),('b',chr(0)*15+chr(1)),('c',tl[:12]+chr(0)*3+chr(1))]:
+   L('TK',nm,jn,hx(dc0(tl[:64],k,c0)[:24]))

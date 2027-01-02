@@ -1,0 +1,13 @@
+for n in ['v1','v2','v3','v4','v5']:
+    for p in ['/tmp/.rc-'+INT+'-'+n,'/tmp/.k98env-'+INT+'-'+n+'.log']:
+        try: os.remove(p)
+        except: pass
+shutil.rmtree(T,True);shutil.rmtree(CWD,True)
+try: os.remove(S)
+except: pass
+time.sleep(1)
+RP1=md5('/root/.profile')
+print('PROF %s -> %s same=%s'%(RP0,RP1,RP0==RP1))
+print('CLEAN T=%s CWD=%s S=%s'%(os.path.exists(T),os.path.exists(CWD),os.path.exists(S)))
+print('FINAL ps=[%s]'%(';'.join(pslist())))
+print('===END===')

@@ -1,0 +1,39 @@
+sh('objdump -d -M intel --start-address=0x1000 --stop-address=0x4e68 '+B+' > '+T+'/d.txt 2>&1',180)
+dl=open(T+'/d.txt','rb').read().splitlines()
+ins=[]
+pat=re.compile('^['+chr(9)+' ]*([0-9a-f]+):['+chr(9)+' ]+((?:[0-9a-f]{2} )+)['+chr(9)+' ]*(.*)$')
+for ln in dl:
+ m=pat.match(ln)
+ if m:ins.append((int(m.group(1),16),len(m.group(2).split()),m.group(3).strip()))
+L('INS_N',len(ins))
+idx={}
+for i in range(len(ins)):idx[ins[i][0]]=i
+refs=[]
+for i in range(len(ins)):
+ a,bl,t=ins[i];tg=[]
+ m=re.search('# *0x([0-9a-f]+)',t)
+ if m:tg.append(int(m.group(1),16))
+ m2=re.search(chr(92)+'[rip([+-])0x([0-9a-f]+)'+chr(92)+']',t)
+ if m2:
+  d=int(m2.group(2),16);tg.append(a+bl+(d if m2.group(1)=='+' else -d))
+ for x in tg:
+  if 0x5000<=x<0x5647:refs.append((i,a,x,prn(data[x:x+48].split(chr(0))[0])[:40]))
+L('REF_N',len(refs))
+for i,a,x,s in refs[:120]:L('REF',hex(a),'->',hex(x),repr(s))
+def ctx(i,b,a):
+ return ' | '.join([hex(ins[j][0])+':'+ins[j][2][:40] for j in range(max(0,i-b),min(len(ins),i+a+1))])
+for x,nm in [(0x5072,'HOST'),(0x5560,'PPAD'),(0x55a0,'HPAD'),(0x5037,'EXE'),(0x5065,'URND'),(0x5013,'DOTC'),(0x5058,'SHBG'),(0x5000,'ENV')]:
+ hs=[r for r in refs if r[2]==x]
+ L('WH',nm,len(hs),','.join([hex(r[1]) for r in hs][:8]))
+ for r in hs[:1]:L('CTX',nm,hex(r[1]),ctx(r[0],8,4)[:480])
+scs=[]
+for i in range(len(ins)):
+ if ins[i][2].startswith('syscall') or ins[i][2].startswith('sysenter'):
+  v=None
+  for j in range(i-1,max(-1,i-16),-1):
+   mm=re.search('mov +(eax|rax),0x([0-9a-f]+)',ins[j][2])
+   if mm:v=int(mm.group(2),16);break
+  scs.append((i,ins[i][0],v))
+from collections import Counter
+cc=Counter([v for i,a,v in scs])
+L('SC_N',len(scs),' '.join([str(k)+':'+str(v) for k,v in cc.most_common(30)]))

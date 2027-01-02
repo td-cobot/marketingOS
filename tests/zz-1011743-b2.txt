@@ -1,0 +1,31 @@
+        s2=s.replace(AJ,AJR,1).replace(AK,AKR,2)
+        L('NEW_SIZE',len(s2));L('NEW_SHA',hashlib.sha256(s2).hexdigest());L('EXPECT_SIZE',len(s)+12)
+        if len(s2)!=len(s)+12:
+            L('GATE_FAIL_EXPECT_SIZE');return
+        d1=s2.count(AJ);d2=s2.count(AK);d3=s2.count(AJR);d4=s2.count(AKR);d5=s2.count(AG)
+        L('POST_ANCHOR',d1,d2,d3,d4,d5)
+        if (d1!=0) or (d2!=0) or (d3!=1) or (d4!=2) or (d5!=1):
+            L('GATE_FAIL_POST_ANCHOR');return
+        open(N,'wb').write(s2)
+        rc=subprocess.call(['python2.7','-m','py_compile',N])
+        L('PYCOMPILE_RC',rc)
+        try:os.remove(N+'c')
+        except Exception:pass
+        if rc!=0:
+            L('COMPILE_FAIL_KEEP_LIVE');return
+        if hashlib.sha256(open(P,'rb').read()).hexdigest()!=h:
+            L('ABORT_CONCURRENT_CHANGE')
+            try:os.remove(N)
+            except Exception:pass
+            return
+        shutil.copy2(P,BAK);L('BACKUP',BAK)
+        os.rename(N,P)
+        newsha=hashlib.sha256(open(P,'rb').read()).hexdigest()
+        L('SIZE_AFTER',os.path.getsize(P));L('SHA_AFTER',newsha)
+        if rp:
+            try:os.kill(rp,15)
+            except Exception:pass
+        time.sleep(3)
+        if lst(18090):L('AUTO_RESTART',1)
+        else:L('AUTO_RESTART',0);L('STARTED_PID',start(env))
+        time.sleep(3)

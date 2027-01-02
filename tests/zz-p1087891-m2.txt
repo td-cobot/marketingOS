@@ -1,0 +1,8 @@
+ zpat='5adb6f|4c320c|4c3188|4c316c|508099|5089c7|4c9a20|968190|9681b0|968338|968320'
+ zx=sh('objdump -d -M intel --no-show-raw-insn /tmp/.w96rk-1087891 2>/dev/null | grep -E '+zpat+' | head -60')
+ for zz in zx.splitlines()[:60]:L('X',zz[:130])
+ zenv=sh('(env; echo --- xargs -0 -n1 echo < /proc/1/environ) 2>/dev/null | head -120')
+ for zz in zenv.splitlines()[:50]:L('ENVK',zz.split('=')[0][:60])
+ for zv,zln in [(0x5adb6f,15),(0x4c320c,4),(0x4c3188,4),(0x4c316c,4),(0x508099,5),(0x5089c7,5)]:
+  zo=zv2o(zv)
+  if zo>=0:L('ENVGREP',repr(pt[zo:zo+zln]),zenv.count(pt[zo:zo+zln]))

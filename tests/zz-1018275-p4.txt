@@ -1,0 +1,21 @@
+ sh('objdump -d -M intel --start-address=0x1000 --stop-address=0x4e68 '+B+' > '+T+'/dis.txt 2>&1',120)
+ try:
+  dl=open(T+'/dis.txt','rb').read().splitlines()
+ except Exception:
+  dl=[]
+ L('DIS_LINES',len(dl))
+ ins=[]
+ pat=re.compile('^[ '+chr(9)+']*([0-9a-f]+):[ '+chr(9)+']+((?:[0-9a-f]{2} )+)[ '+chr(9)+']*(.*)$')
+ for ln in dl:
+  m=pat.match(ln)
+  if m: ins.append((int(m.group(1),16),len(m.group(2).split()),m.group(3).strip()))
+ L('INS_N',len(ins))
+ def ctx(i,b,a):
+  r=[]
+  for j in range(max(0,i-b),min(len(ins),i+a+1)):
+   r.append(hex(ins[j][0])+':'+ins[j][2][:52])
+  return ' | '.join(r)
+ scs=[i for i in range(len(ins)) if ins[i][2].startswith('syscall') or ins[i][2].startswith('sysenter') or ins[i][2].startswith('int ')]
+ L('SC_N',len(scs))
+ for i in scs[:22]:
+  if BUD[0]<30000: L('SC',ctx(i,4,0))

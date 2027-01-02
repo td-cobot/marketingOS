@@ -1,0 +1,4 @@
+ sh('objdump -d -M intel '+D+'/e > '+D+'/d.txt 2>/dev/null')
+ for pat in ['142e20','30e808','5acc78','5ac04e','2f64fc','1c6e7e','510778','510817','4c5d28','4c9a20']:
+  r=sh('grep -m 8 '+pat+' '+D+'/d.txt 2>/dev/null')
+  for ln in r.splitlines()[:8]:L('X',pat,ln[:96])

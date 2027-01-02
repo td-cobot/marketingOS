@@ -1,0 +1,12 @@
+S=set();L=[]
+for p in [D+'/captures.jsonl','/root/captures-9rprov-20261231.jsonl']:
+ if os.path.exists(p):
+  for x in open(p).read().splitlines():
+   if x not in S:S.add(x);L.append(x)
+L.sort(key=lambda x:g(x).get('ts') or '')
+print 'CAP',len(L),(g(L[0]).get('ts') if L else ''),(g(L[-1]).get('ts') if L else '')
+def rsp(i):
+ for q in range(i+1,min(i+8,len(L))):
+  jj=g(L[q])
+  if 'status' in jj:return q,jj
+ return -1,{}

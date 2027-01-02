@@ -1,0 +1,26 @@
+L('TAG','1096694',T(),'HOST',sh('hostname').strip())
+if os.path.exists(K):
+ al=False
+ try:
+  kv=open(K).read().split();os.kill(int(kv[1]),0);al=(time.time()-os.path.getmtime(K)<900)
+ except:
+  al=False
+ if al:
+  L('ALREADY',sh('cat '+K).strip()[:200]);L('===END===');sys.exit(0)
+ sh('rm -f '+G+' '+R);shutil.rmtree(F,ignore_errors=True)
+open(K,'w').write('1096694 '+str(os.getpid())+' '+T())
+L('IPT0',ipt()[:300])
+L('L9443',sh("ss -tlnp 2>/dev/null|grep 9443|head -3").strip()[:200])
+b=ps();be=ex();bp=set(pids(b));seen=set()
+L('BASE',b.replace(chr(10),' | ')[:300],'EXE',' ; '.join(be)[:160],'CNT',cnt(),'FL',fl())
+L('LSH',sh('ls -la '+HM+' 2>&1').strip()[:200])
+ok=0
+for i in range(5):
+ c=ps();ce=[x for x in ex() if x not in be];it=ipt()
+ if not c and not ce and (not it or i>=3):
+  ok=1;break
+ L('WAIT',i,T(),c.replace(chr(10),' | ')[:200],' ; '.join(ce)[:120],'IPT',it[:120])
+ time.sleep(60)
+if not ok:
+ L('BUSY',T());L('===END===');sys.exit(0)
+L('FREE',T(),'IPT',ipt()[:200])

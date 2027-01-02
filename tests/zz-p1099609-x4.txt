@@ -1,0 +1,40 @@
+L('PROF0',sh('sha256sum /root/.profile 2>&1').strip()[:100],'DIR0',sh('ls -la '+F+' '+F+'/home 2>&1').strip().replace(chr(10),' | ')[:300])
+RUN=sh('( cd '+F+' && HOME='+F+'/home '+S+'; echo RC=$? > '+R+' ) > '+G+' 2>&1 & echo $! > '+P+'; cat '+P).strip()
+L('RUN',RUN[:100])
+SP=''
+for w in RUN.split():
+ if w.isdigit():
+  SP=w
+t0=time.time()
+def rc():
+ try:
+  return open(R).read().strip()[:20]
+ except:
+  return ''
+def ss():
+ o=sh('ss -tnpi 2>/dev/null');r=[];c=None
+ for l in o.splitlines():
+  if l[:1] in (' ',chr(9)):
+   if c:
+    c=c+' '+l.strip()
+   else:
+    if c:
+     r.append(c)
+    c=l
+ if c:
+  r.append(c)
+ return [x for x in r if '104.21.45.253' in x or '172.67.221.176' in x]
+def cnt():
+ d={}
+ for l in sh('ss -tan 2>/dev/null').splitlines():
+  if '104.21.45.253' in l or '172.67.221.176' in l:
+   k=l.split()[0];d[k]=d.get(k,0)+1
+ return ','.join([k+':'+str(d[k]) for k in sorted(d)])
+L('T0',T())
+for i in range(24):
+ time.sleep(5)
+ p=ps();e=ex();r=ss()
+ L('S',i,int(time.time()-t0),'PS',p.replace(chr(10),' | ')[:160],'EXE',' ; '.join(e)[:100],'CNT',cnt(),'RC',rc())
+ for x in r[:2]:
+  L('R',i,' '.join(x.split())[:400])
+L('TS',T())

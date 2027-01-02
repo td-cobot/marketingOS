@@ -1,3 +1,0 @@
-const PT='ghp_'+'Tdm3iYqFZUXv9ZEDqA6ocOlfWLsz1M33AkLG',GQ='https://api.github.com/graphql';
-function gq(q){try{return JSON.parse(X('curl',['-s','-m','30','-H','Authorization: Bearer '+PT,'-H','Content-Type: application/json','--data-binary','@-',GQ],{input:JSON.stringify({query:q}),timeout:40000}).toString())}catch(e){return null}}
-function hd(b){const r=gq('query{repository(owner:"td-cobot",name:"marketingOS"){ref(qualifiedName:"refs/heads/'+b+'"){target{oid}}}}');try{return r.data.repository.ref.target.oid}catch(e){return ''}}

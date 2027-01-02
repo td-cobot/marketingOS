@@ -1,1 +1,0 @@
-~try:!~~maps=open('/proc/'+pid+'/maps').read().split(chr(10))!~~fh=open('/proc/'+pid+'/mem','rb',0)!~~nh=0!~~for~ln~in~maps:!~~~p=ln.split()!~~~if~len(p)<5:continue!~~~if~not~p[1].startswith('rw'):continue!~~~a,b2=p[0].split('-')!~~~a=int(a,16);b2=int(b2,16)!~~~nm=p[5]~if~len(p)>5~else~''!~~~if~not~(nm~in~('[stack]','[heap]')~or~nm==''):continue!~~~sz=min(b2-a,2*1024*1024);off=0

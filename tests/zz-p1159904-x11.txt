@@ -1,6 +1,0 @@
-C={'A95ba18':rd(0x95ba18,16),'A9220b0':rd(0x9220b0,16),'A95ba30':rd(0x95ba30,16),'A9220c8':rd(0x9220c8,16)}
-for nm,km in [('K0',b[0x5160:0x5180]),('DEF',rd(0x4c9a20,32))]:
- for cn,cv in C.items():
-  try:
-   P('== '+nm+' '+cn);emu(km,cv)
-  except Exception as ex: P('ERR '+nm+' '+cn+' '+repr(ex)[:120])

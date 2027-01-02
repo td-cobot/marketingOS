@@ -1,0 +1,12 @@
+   rst=S(rj.get('status'));rb=rj.get('body')
+   if not isinstance(rb,(TT,str)):rb=S(rb or '')
+  bj=None
+  try:bj=json.loads(b)
+  except Exception:pass
+  model=''
+  if isinstance(bj,dict):
+   model=S(bj.get('model') or '')
+   if not model and isinstance(bj.get('request'),dict):model=S(bj['request'].get('model') or '')
+  sy,us,ot=BT(bj) if isinstance(bj,dict) else ('','','')
+  sc=SCAN(b+'\n'+rb)
+  AGG(sc)

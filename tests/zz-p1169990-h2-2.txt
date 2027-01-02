@@ -1,0 +1,10 @@
+p=p.replace('recs.append((w,time.time()-t0,nr,e[1],e[2],ret,ex))',"if gj[0]==0 or nr in (59,322,319,42,44,45,43,41,49) or (nr in (0,1) and iw(e[2])):recs.append((w,time.time()-t0,nr,e[1],e[2],ret,ex))");
+p=p.replace('elif nr==43 or nr==288:',"elif nr==41 and ret>=0:\n\t\t\t\t\t\tsfd.add(ret)\n\t\t\t\t\t\tex=' newfd='+str(ret)\n\t\t\t\t\t\telif nr==43 or nr==288:");
+p=p.replace("a='fd='+str(r.rdi)+' '+repr(rd(w,r.rsi,64))[:140]","a='fd='+str(r.rdi)+' '+((rd(w,r.rsi,256).encode('hex')[:512]) if ((w,r.rdi) in sfd or r.rdi==255) else repr(rd(w,r.rsi,64))[:140])");
+p=p.replace("ex=' data='+repr(dd[:300])[:260]","ex=' data='+repr(dd[:300])[:260]+(' hex='+dd[:256].encode('hex')[:512] if ((w,r.rdi) in sfd or r.rdi==255) else '')");
+p=p.replace("ex=' data='+repr(rd(w,r.rsi,min(ret,128)))[:180]","ex=' data='+repr(rd(w,r.rsi,min(ret,128)))[:180]+' hex='+rd(w,r.rsi,min(ret,256)).encode('hex')[:512]");
+p=p.replace('if n<400:','if n<4000:').replace("out('SHOWN '+str(min(n,400))+' OF '+str(n))","out('SHOWN '+str(min(n,4000))+' OF '+str(n))");
+p=p.replace("if x[2] in keys or (x[2]==0 and (x[6] or 'environ' in x[4])) or (x[2]==1 and x[6]):","if x[2] in keys or x[2] in (43,1,0) or (x[2]==0 and (x[6] or 'environ' in x[4])) or (x[2]==1 and x[6]):");
+p=p.replace("+x[6])[:260])","+x[6])[:600])");
+p=p.replace('def summ():',MS+'def summ():');
+return p}

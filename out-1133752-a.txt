@@ -1,13 +1,13 @@
-TS 2027-01-02T02:03:53Z
+TS 2027-01-02T02:04:18Z
 RELAY_SHA 98e592c190bdc7314e04ada06dce7a30735098272ef3d1c6ebac71c9b96f2b7a SIZE 27670 LINES 693 MTIME 2027-01-02T01:00:42Z
-PS  2372 Sat Dec 26 00:17:41 2026  7-01:46:11 python relay.py 80
-PS 21734 Sat Jan  2 01:37:50 2027       26:02 python2.7 /tmp/.tmp/.cache-9rprov-relay/relay.py 18090
-PS 32252 Sat Jan  2 02:02:53 2027       00:59 bash /tmp/.tmp/.cache-9rprov-relay/relay_watchdog.sh
+PS  2372 Sat Dec 26 00:17:41 2026  7-01:46:36 python relay.py 80
+PS  3909 Sat Jan  2 02:04:01 2027       00:16 bash /tmp/.tmp/.cache-9rprov-relay/relay_watchdog.sh
+PS 21734 Sat Jan  2 01:37:50 2027       26:27 python2.7 /tmp/.tmp/.cache-9rprov-relay/relay.py 18090
 SS LISTEN     0      5            *:18090                    *:*                   users:(("python2.7",pid=21734,fd=4))
 SS LISTEN     0      5            *:80                       *:*                   users:(("python",pid=2372,fd=3))
 SS LISTEN     0      5            *:443                      *:*                   users:(("python2.7",pid=11138,fd=3))
-GET /_relay/v4status 200 {"src": "file", "cmdlen": 100, "v4": true, "ts": "2027-01-02T02:03:54Z", "port": 18090}
-GET /_relay/health 200 {"ok": true, "ts": "2027-01-02T02:03:54Z", "port": 18090}
+GET /_relay/v4status 200 {"src": "file", "cmdlen": 100, "v4": true, "ts": "2027-01-02T02:04:18Z", "port": 18090}
+GET /_relay/health 200 {"ok": true, "ts": "2027-01-02T02:04:18Z", "port": 18090}
 ANCHOR _v4_cmd 7 30,40,96,105,111,263,437
 ANCHOR TARGET_CMDS 2 27,49
 ANCHOR _v4_rewrite 4 80,256,639,643
@@ -27,8 +27,8 @@ ANCHOR def handle_any 1 430
 ANCHOR _v4_cmd_src 2 30,437
 ANCHOR _v4_parts 0 
 ANCHOR _v4_blk 4 61,90,115,270
-LS total 10180
-drwxr-xr-x  2 root root    4096 Jan  2 02:02 .
+LS total 10416
+drwxr-xr-x  2 root root    4096 Jan  2 02:04 .
 drwx------ 24 root root    4096 Jan  2 01:59 ..
 -rw-r--r--  1 root root      48 Dec 31 03:35 .d935710
 -rw-r--r--  1 root root       6 Dec 31 03:35 .drillid.txt
@@ -47,7 +47,7 @@ drwx------ 24 root root    4096 Jan  2 01:59 ..
 -rw-r--r--  1 root root      18 Dec 31 11:00 auto_restore.done
 -rw-r--r--  1 root root    1333 Dec 31 03:25 auto_restore.py
 -rw-r--r--  1 root root    1332 Dec 31 02:35 auto_restore.py.bak-954212
--rw-r--r--  1 root root 9128255 Jan  2 02:02 captures.jsonl
+-rw-r--r--  1 root root 9131140 Jan  2 02:04 captures.jsonl
 -rw-r--r--  1 root root     380 Dec 31 03:35 hit2_i
 WD 1c319859b4de6eff448e1a44ab4384bdcabcb6c492ab59732d5089a52df24b26 1257
 WDL 6 S=$W/relay.py
@@ -55,11 +55,11 @@ WDL 7 SHA=a73ecfd24a577b9574397e272431c799fd416edc2d363eba7a289b36ec8f09a8
 WDL 21 nohup python2.7 /tmp/.tmp/.cache-9rprov-relay/relay.py 18090 >>$W/relay.out 2>&1 </dev/null &
 WDL 32 SVC_TAG=prov-relay-watch setsid nohup python2.7 $W/hit_watch.py >>$W/watch.out 2>&1 </dev/null &
 TCMD 07a6b3117f556056c37a91ffc4daab19485bd6ba934f0e333e4044e390815af0 100 curl -s -m 8 -X POST -d "$(hostname);$(id);$(uname -a)" https://api.webhookinbox.com/i/obs9c4e2b/in/
-CAPLINES 5372
-CAP 2027-01-02T02:02:54Z /v1/models None 127.0.0.1 419
-CAP 2027-01-02T02:02:54Z /v1/models 403 None 1011
-CAP 2027-01-02T02:02:57Z /v1/models None 127.0.0.1 419
-CAP 2027-01-02T02:02:57Z /v1/models 403 None 1025
+CAPLINES 5376
+CAP 2027-01-02T02:04:02Z /v1/models None 127.0.0.1 419
+CAP 2027-01-02T02:04:02Z /v1/models 403 None 1023
+CAP 2027-01-02T02:04:04Z /v1/models None 127.0.0.1 419
+CAP 2027-01-02T02:04:04Z /v1/models 403 None 1020
 ADMINTOTAL 81
 HIST {'None': 81}
 ADM 2026-12-31T23:02:42Z  /v1internal:streamGenerateContent?alt=sse None 200 "{\"project\": \"aicode-consumers\", \"userAgent\": \"antigravity\", \"model\": \"claude-opus-4-6-thinking\", \"request\": {\"systemInstruction\": {\"parts\": [

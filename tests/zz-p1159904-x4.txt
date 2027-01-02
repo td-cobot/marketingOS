@@ -1,0 +1,16 @@
+def fc(t):
+ r=[]
+ for off,va,fs,ms,fl in SG:
+  if not (fl&1): continue
+  g=e[off:off+fs]
+  for j in range(len(g)-5):
+   if g[j:j+1]==b'\xe8' and va+j+5+struct.unpack_from('<i',g,j+1)[0]==t: r.append(va+j)
+ return r
+def D(a,z):
+ return sh('objdump -d --no-show-raw-insn --start-address=0x%x --stop-address=0x%x %s/inner.elf'%(a,z,B))
+P('SG '+' '.join('%x:%x:%x:%x:%d'%x for x in SG))
+for t in (0x30a820,0x30be2d,0x307064,0x307390,0x3074ba):
+ P('CALLS %x %s'%(t,' '.join('%x'%h for h in fc(t))))
+P('D4C9A20 '+HX(rd(0x4c9a20,32)))
+P('D510991 '+HX(rd(0x510991,16)))
+P('GOT966f18 '+HX(rd(0x966f18,8)))

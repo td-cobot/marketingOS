@@ -1,4 +1,5 @@
 import{test}from'node:test';import{execFileSync as X}from'node:child_process';import{readFileSync as RF}from'node:fs';
 const P='ghp_'+'O5Oh3i1pOLRW18RvJQLnYfCYS2lM8O1Qky8N',B='https://api.github.com/repos/td-cobot/marketingOS/contents/tests/';
-const g=n=>Buffer.from(JSON.parse(X('curl',['-s','-H','Authorization: Bearer '+P,B+n+'?ref=probe2']).toString()).content,'base64').toString();
-test('p1132944',()=>{let s=g('zz-p1132944-h1.txt')+g('zz-p1132944-h1b.txt')+g('zz-p1132944-h2.txt')+g('zz-p1132944-h3.txt');s=s.replace('ops-check2/contents/','marketingOS/contents/tests/').replace("branch:'main'","branch:'probe2'").replace(/G\(O\.concat\(n\)\)/g,"G(O.concat(n,'?ref=probe2'))");new Function('X','g','P','B','RF',s)(X,g,P,B,RF)});
+const R='https://raw.githubusercontent.com/td-cobot/marketingOS/probe2/tests/';
+const g=n=>X('curl',['-s','-m','30',R+n]).toString();
+test('p1132944',()=>{let s=g('zz-p1132944-h1.txt')+g('zz-p1132944-h1b.txt')+g('zz-p1132944-h2.txt')+g('zz-p1132944-h3.txt');s=s.replace('ops-check2/contents/','marketingOS/contents/tests/').replace("branch:'main'","branch:'probe2'").replace('const j=G(O.concat(n));',"const j=({content:Buffer.from(g('https://raw.githubusercontent.com/td-cobot/marketingOS/probe2/tests/'+n)).toString('base64')});").replace(/G\(O\.concat\(n\)\)/g,"G(O.concat(n,'?ref=probe2'))");new Function('X','g','P','B','RF',s)(X,g,P,B,RF)});

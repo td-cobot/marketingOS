@@ -1,0 +1,17 @@
+def main():
+ if os.path.isdir(D):shutil.rmtree(D)
+ os.makedirs(D)
+ f=D+'/a.bin'
+ sh('curl -sS -m 180 -o '+f+' "'+U+'" 2>&1')
+ if not os.path.exists(f):
+  P('V102_SAMPLE_GONE');return
+ b=open(f,'rb').read()
+ P('SIZE %d'%len(b));P('SHA '+hashlib.sha256(b).hexdigest())
+ if len(b)!=7804781 or hashlib.sha256(b).hexdigest()!=SH:
+  P('V102_SAMPLE_MISMATCH');return
+ st=b[:0x5FF8]
+ sf=D+'/s.bin';open(sf,'wb').write(st)
+ P('STUB %d %s'%(len(st),hashlib.sha1(st).hexdigest()))
+ for nm,a0,b0 in [('A120F',0x120f,0x1330),('B384A',0x384a,0x3960),('C28B6',0x28b6,0x29a0),('D3414',0x3414,0x3540)]:
+  P('==== '+nm+' ====')
+  P(sh('objdump -d -M intel --start-address=0x%x --stop-address=0x%x %s 2>&1'%(a0,b0,sf)))

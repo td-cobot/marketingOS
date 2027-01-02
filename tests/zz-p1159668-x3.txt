@@ -1,0 +1,31 @@
+def UX():
+ d={}
+ try:ls=open('/proc/net/unix').read().splitlines()[1:]
+ except Exception:return d
+ for ln in ls:
+  p=ln.split()
+  if len(p)<7:continue
+  d[p[6]]=(p[7] if len(p)>7 else '',p[3],p[4],p[5])
+ return d
+def TBL():
+ d={}
+ for f in ('/proc/net/tcp','/proc/net/tcp6'):
+  try:ls=open(f).read().splitlines()[1:]
+  except Exception:continue
+  for ln in ls:
+   p=ln.split()
+   if len(p)<10:continue
+   d[p[9]]=(p[1],p[2],p[3])
+ return d
+def PEER(nm,ty):
+ tp={'0001':socket.SOCK_STREAM,'0002':socket.SOCK_DGRAM,'0005':socket.SOCK_SEQPACKET}.get(ty,socket.SOCK_STREAM)
+ try:
+  s=socket.socket(socket.AF_UNIX,tp);s.settimeout(3);s.connect(chr(0)+nm[1:])
+  s.settimeout(2)
+  try:d=s.recv(4096)
+  except Exception as e:d=b''
+  O('PEER name=%s type=%s recv_len=%d hex=%s'%(nm,ty,len(d),binascii.hexlify(d).decode()[:2400]))
+  try:s.close()
+  except Exception:pass
+ except Exception as e:O('PEER_ERR name=%s type=%s err=%s'%(nm,ty,str(e)))
+BLK=('43','288','0','45','47','7','232','281','23','270','35','230','202','34','42','50','49','61')

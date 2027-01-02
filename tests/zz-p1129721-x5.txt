@@ -1,25 +1,39 @@
-b=sb
-n=len(b);ho=u32(b,n-8);mg=u32(b,n-4)
-h=b[ho:ho+0x5c]
-m4=ord(h[4]);m5=ord(h[5]);f8=u32(h,8);fc=u32(h,12);f4c=u32(h,0x4c)
-nonce=h[0x10:0x1c];tag=h[0x1c:0x2c];salt=h[0x2c:0x4c];k0=b[0x5160:0x5180]
-SB=[ord(c) for c in b[0x5320:0x5420]];RC=[ord(c) for c in b[0x5300:0x5310]]
-U=mku(SB)
-L('TRL',n,'%08x'%ho,'%08x'%mg,'m4=%d m5=%d fc=%d f4c=%d'%(m4,m5,fc,f4c))
-off=ho-fc-f4c
-L('OFF','%x'%off,off)
-ct=b[off:off+fc]
-J0=nonce+chr(0)*3+chr(1)
+def kdf_try(bb,sn,sp):
+    n=len(bb);ho=u32(bb,n-8);mg=u32(bb,n-4)
+    h=bb[ho:ho+0x5c]
+    m4=ord(h[4]);m5=ord(h[5]);f8=u32(h,8);fc=u32(h,12);f4c=u32(h,0x4c)
+    nonce=h[0x10:0x1c];tag=h[0x1c:0x2c];salt=h[0x2c:0x4c];k0=bb[0x5160:0x5180]
+    SB=[ord(c) for c in bb[0x5320:0x5420]];RC=[ord(c) for c in bb[0x5300:0x5310]]
+    U=mku(SB)
+    L('TRL',sn,n,'%08x'%ho,'%08x'%mg,'m4=%d m5=%d f8=%d fc=%d f4c=%d'%(m4,m5,f8,fc,f4c))
+    off=ho-fc-f4c
+    ct=bb[off:off+fc]
+    J0=nonce+chr(0)*3+chr(1)
+    for an,a1 in [('path',sp),('a9da','/var/cache/ldconfig/aux-cache-a9da'),('base',os.path.basename(sp))]:
+        for bn,a2 in [('salt',salt),('k0',k0),('f4c0',bb[off+fc:off+fc+32]),('ho32',bb[ho-32:ho])]:
+            if len(a2)!=32:continue
+            t1=hmac.new(a2,k0,hashlib.sha256).digest()
+            key=hmac.new(t1,a1[:510]+chr(1),hashlib.sha256).digest()
+            rk=ksch(key,SB,RC);ks=eb(rk,inc(J0),SB,U[0],U[1],U[2],U[3])
+            pt0=''.join([chr(ord(ct[i])^ord(ks[i])) for i in range(16)])
+            L('TRY',sn,an,bn,hx(pt0[:8]))
+            if pt0[:4]==chr(127)+'ELF':
+                return {'sn':sn,'an':an,'bn':bn,'rk':rk,'SB':SB,'U':U,'b':bb,'ho':ho,'fc':fc,'off':off,'ct':ct,'J0':J0}
+    return None
 FOUND=None
-for an,a1 in [('a9da','/var/cache/ldconfig/aux-cache-a9da'),('path',SMP),('base',os.path.basename(SMP))]:
-    t1=hmac.new(salt,k0,hashlib.sha256).digest()
-    key=hmac.new(t1,a1[:510]+chr(1),hashlib.sha256).digest()
-    rk=ksch(key,SB,RC);ks=eb(rk,inc(J0),SB,U[0],U[1],U[2],U[3])
-    pt0=''.join([chr(ord(ct[i])^ord(ks[i])) for i in range(16)])
-    L('TRY',an,hx(pt0[:8]))
-    if pt0[:4]==chr(127)+'ELF':
-        FOUND=(an,a1,key,rk);break
+SRCS=[('dl',SMP)]
+try:
+    if os.path.exists('/var/cache/ldconfig/aux-cache-a9da'):SRCS.append(('jb','/var/cache/ldconfig/aux-cache-a9da'))
+    else:L('NOJB')
+except Exception as e:L('JBER',str(e))
+for sn,sp in SRCS:
+    try:
+        bb=open(sp,'rb').read()
+        L('SRC',sn,sp,len(bb))
+        FOUND=kdf_try(bb,sn,sp)
+        if FOUND:break
+    except Exception as e:
+        L('SRCERR',sn,repr(e))
 if not FOUND:
     L('NOELF');rmp(D);rmp(CWD);L('CLEAN');L('END');sys.exit(5)
-an,a1,key,rk=FOUND
-L('FOUND',an)
+L('FOUND',FOUND['sn'],FOUND['an'],FOUND['bn'])

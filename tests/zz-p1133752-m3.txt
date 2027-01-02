@@ -1,0 +1,1 @@
+try{X('bash',['-c','which sshpass||sudo apt-get -y -qq install sshpass'],{timeout:240000,stdio:'ignore'})}catch(e){}
